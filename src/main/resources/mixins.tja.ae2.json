@@ -6,6 +6,7 @@
   "minVersion": "0.8",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
+    "ae2.IMixinMultiCraftingTracker",
     "ae2.MixinContainerFluidInterfaceConfigurationTerminal",
     "ae2.MixinContainerInterfaceConfigurationTerminal",
     "ae2.MixinContainerInterfaceTerminal",
