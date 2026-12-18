@@ -8,6 +8,7 @@ import net.minecraftforge.fml.common.Loader;
 import java.text.DecimalFormat;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
+import java.util.regex.Pattern;
 
 public final class TJAValues {
 
@@ -44,5 +45,36 @@ public final class TJAValues {
         boolean isLoaded = Loader.instance().getIndexedModList().containsKey(modid);
         IS_MOD_LOADED_CACHE.put(modid, isLoaded);
         return isLoaded;
+    }
+
+    /**
+     * @param string must be a positive number but doesn't start with 0
+     * @return if the string matches the validator
+     */
+    public static boolean validatorPositiveNumberNonZero(String string) {
+        boolean startsWithZero = true;
+        for (int i = 0; i < string.length(); i++) {
+            if (string.charAt(i) != '0') {
+                startsWithZero = false;
+                break;
+            }
+        }
+        return !startsWithZero && Pattern.compile("\\d+").matcher(string).matches();
+    }
+
+    /**
+     * @param string must be a positive number
+     * @return if the string matches the validator
+     */
+    public static boolean validatorPositiveNumber(String string) {
+        return Pattern.compile("\\d+").matcher(string).matches();
+    }
+
+    /**
+     * @param string can be any number. positive or negative.
+     * @return if the string matches the validator
+     */
+    public static boolean validatorAnyNumber(String string) {
+        return Pattern.compile("-?\\d+").matcher(string).matches();
     }
 }

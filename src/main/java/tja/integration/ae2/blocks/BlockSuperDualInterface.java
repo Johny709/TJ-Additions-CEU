@@ -47,10 +47,7 @@ import tja.integration.ae2.tile.TileSuperDualInterface;
 import tja.mui.MUIUtils;
 import tja.mui.TJAGuiTextures;
 import tja.mui.slot.TJAModularSlot;
-import tja.mui.sync.PagedWidgetSyncHandler;
-import tja.mui.sync.SelectionWidgetGroupSH;
-import tja.mui.sync.TJAPhantomFluidSlotSH;
-import tja.mui.sync.TJAPhantomItemSlotSH;
+import tja.mui.sync.*;
 import tja.mui.widget.SelectionWidgetGroup;
 import tja.mui.widget.TJAPhantomFluidSlotWidget;
 import tja.mui.widget.TJAPhantomItemSlotWidget;
@@ -393,7 +390,7 @@ public class BlockSuperDualInterface extends BlockInterface {
                                         .size(162, iface.getDualityFluidInterface().getConfig().getSlots() * 18 / 9)
                                         .gridOfSizeWidth(iface.getDualityFluidInterface().getConfig().getSlots(), 9, (x, y, i) -> new TJAPhantomFluidSlotWidget()
                                                 .background(TJAGuiTextures.SLOT_DOWN)
-                                                .syncHandler(new TJAPhantomFluidSlotSH((IMultiFluidTankHandler) iface.getDualityFluidInterface().getConfig(), i)))
+                                                .syncHandler(new TJAPhantomAEFluidSlotSH(iface.getDualityFluidInterface().getConfig(), i)))
                                         .syncHandler("selection_2"))
                                 .child(new Grid()
                                         .pos(7,85)

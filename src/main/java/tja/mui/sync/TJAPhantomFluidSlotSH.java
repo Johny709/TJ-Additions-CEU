@@ -17,15 +17,15 @@ import java.util.function.Predicate;
 
 public class TJAPhantomFluidSlotSH extends SyncHandler {
 
-    private final Consumer<FluidStack> onUpdate;
-    private final Consumer<FluidStack> onExtracted;
+    protected final Consumer<FluidStack> onUpdate;
+    protected final Consumer<FluidStack> onExtracted;
     private final IMultiFluidTankHandler tanks;
-    private final int slotIndex;
+    protected final int slotIndex;
     @Nullable
-    private FluidStack fluidStack;
-    private boolean specialDrainingMode;
-    private Predicate<FluidStack> putFluidsPredicate;
-    private Predicate<FluidStack> takeFluidsPredicate;
+    protected FluidStack fluidStack;
+    protected boolean specialDrainingMode;
+    protected Predicate<FluidStack> putFluidsPredicate;
+    protected Predicate<FluidStack> takeFluidsPredicate;
 
     public TJAPhantomFluidSlotSH(IMultipleTankHandler tanks, int slotIndex) {
         this(tanks, slotIndex, null);
