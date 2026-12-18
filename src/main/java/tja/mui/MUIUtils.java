@@ -359,43 +359,43 @@ public final class MUIUtils {
                                                      SelectionWidgetGroupSH selectionWidgetGroupSH) {
         syncManager.syncValue("item_add_1", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex() + 1),
+                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex()) + 1L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("item_add_10", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex() + 10),
+                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex()) + 10L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("item_add_100", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex() + 100),
+                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex()) + 100L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("item_add_1000", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex() + 1000),
+                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex()) + 1000L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("item_multiply_2", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex() * 2),
+                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex()) * 2L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("item_sub_1", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex() - 1),
+                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex()) - 1L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("item_sub_10", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex() - 10),
+                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex()) - 10L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("item_sub_100", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex() - 100),
+                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex()) - 100L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("item_sub_1000", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex() - 1000),
+                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex()) - 1000L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("item_divide_2", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex() / 2),
+                        config.setItemCount(config.getItemCount(selectionWidgetGroupSH.getSelectedIndex()) / 2L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
 
         return ModularPanel.defaultPanel("item_config.panel", 198, 100)
@@ -479,43 +479,43 @@ public final class MUIUtils {
                                                      SelectionWidgetGroupSH selectionWidgetGroupSH) {
         syncManager.syncValue("fluid_add_1", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex() + 1),
+                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex()) + 1L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("fluid_add_10", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex() + 10),
+                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex()) + 10L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("fluid_add_100", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex() + 100),
+                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex()) + 100L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("fluid_add_1000", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex() + 1000),
+                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex()) + 1000L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("fluid_multiply_2", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex() * 2),
+                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex()) * 2L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("fluid_sub_1", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex() - 1),
+                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex()) - 1L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("fluid_sub_10", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex() - 10),
+                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex()) - 10L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("fluid_sub_100", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex() - 100),
+                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex()) - 100L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("fluid_sub_1000", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex() - 1000),
+                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex()) - 1000L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
         syncManager.syncValue("fluid_divide_2", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData ->
-                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex() / 2),
+                        config.setFluidCount(config.getFluidCount(selectionWidgetGroupSH.getSelectedIndex()) / 2L,
                                 selectionWidgetGroupSH.getSelectedIndex())));
 
         return ModularPanel.defaultPanel("fluid_config.panel", 198, 100)
@@ -599,11 +599,14 @@ public final class MUIUtils {
         final NBTTagCompound invTag = compound.getCompoundTag("inv");
         final NBTTagCompound upgradeTag = compound.getCompoundTag("upgrades");
         final FilteredItemStackHandler multiPatternSlots = new FilteredItemStackHandler(isUpgraded ? 72 : 36, 64)
-                .setItemStackPredicate((slot, itemStack) -> itemStack.isItemEqual(Api.INSTANCE.definitions().materials().blankPattern().maybeStack(1).orElse(ItemStack.EMPTY)) ||
-                        itemStack.isItemEqual(Api.INSTANCE.definitions().items().encodedPattern().maybeStack(1).orElse(ItemStack.EMPTY)) || itemStack.isItemEqual(TJAItemUtils.getItemStackFromName("ae2fc:dense_encoded_pattern")));
+                .setItemStackPredicate((slot, itemStack) ->
+                        itemStack.isItemEqual(Api.INSTANCE.definitions().materials().blankPattern().maybeStack(1).orElse(ItemStack.EMPTY)) ||
+                        itemStack.isItemEqual(Api.INSTANCE.definitions().items().encodedPattern().maybeStack(1).orElse(ItemStack.EMPTY)) ||
+                        itemStack.isItemEqual(TJAItemUtils.getItemStackFromName("ae2fc:dense_encoded_pattern")));
         multiPatternSlots.setOnContentsChangedPost((slot, itemStack) -> writePatternMultiToolToNBT(multiPatternSlots, invTag));
         final FilteredItemStackHandler multiUpgradeSlots = new FilteredItemStackHandler(isUpgraded ? 7 : 3, 1)
-                .setItemStackPredicate((slot, itemStack) -> itemStack.isItemEqual(Api.INSTANCE.definitions().materials().cardCapacity().maybeStack(1).orElse(ItemStack.EMPTY)));
+                .setItemStackPredicate((slot, itemStack) ->
+                        itemStack.isItemEqual(Api.INSTANCE.definitions().materials().cardCapacity().maybeStack(1).orElse(ItemStack.EMPTY)));
         multiUpgradeSlots.setOnContentsChangedPost((slot, itemStack) -> writePatternMultiToolToNBT(multiUpgradeSlots, upgradeTag));
 
         syncManager.syncValue("pattern_multiply_2", new InteractionSyncHandler()
@@ -776,7 +779,8 @@ public final class MUIUtils {
         for (int i = 0; i < tagList.tagCount(); i++) {
             final NBTTagCompound compound = tagList.getCompoundTagAt(i);
             if (compound.hasKey("Slot")) {
-                final ItemStack patternStack = TJAItemUtils.getItemStackFromName(compound.getString("id"), compound.getInteger("Count"), compound.getShort("Damage"));
+                final ItemStack patternStack = TJAItemUtils.getItemStackFromName(compound.getString("id"),
+                        compound.getInteger("Count"), compound.getShort("Damage"));
                 if (compound.hasKey("tag", Constants.NBT.TAG_COMPOUND))
                     patternStack.setTagCompound(compound.getCompoundTag("tag"));
                 itemHandler.setStackInSlot(compound.getInteger("Slot"), patternStack);
