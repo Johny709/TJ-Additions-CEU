@@ -3,6 +3,7 @@ package tja;
 import codechicken.lib.texture.TextureUtils;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import net.minecraftforge.fml.common.event.FMLServerStoppingEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import tja.blocks.TJAAE2Blocks;
 import tja.capability.TJASimpleCapabilityManager;
@@ -68,5 +69,10 @@ public class TJA {
             if (event.getSide() == Side.CLIENT)
                 TJAAE2Blocks.registerItemModels();
         }
+    }
+
+    @Mod.EventHandler
+    public void onServerStopping(FMLServerStoppingEvent event) {
+        RenderEventHandler.clear();
     }
 }
