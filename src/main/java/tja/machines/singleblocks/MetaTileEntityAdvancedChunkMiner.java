@@ -40,7 +40,6 @@ import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.client.resources.I18n;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -50,6 +49,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
+import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
@@ -139,7 +139,7 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
                 this.importFluids.getTankAt(0).getFluid().getLocalizedName() : "");
         syncManager.syncValue("fluid_name", fluidName);
         final BooleanSyncValue renderBox = new BooleanSyncValue(() -> this.playersSeeBoundingBox.contains(data.getPlayer().getUniqueID()),
-                bool -> this.addPlayerToSeeBoundingBox(bool, data.getPlayer().getUniqueID()));
+                bool -> this.setPlayerToSeeBoundingBox(bool, data.getPlayer().getUniqueID()));
         syncManager.syncValue("render_box", renderBox);
         syncManager.syncValue("reset", new BooleanSyncValue(this.workableHandler::isReset, this.workableHandler::setReset));
         syncManager.syncValue("done", new BooleanSyncValue(this.workableHandler::isDone, this.workableHandler::setDone));
@@ -313,33 +313,33 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
         this.filterInventory.deserializeNBT(data.getCompoundTag("filterInventory"));
     }
 
-    private void addPlayerToSeeBoundingBox(boolean value, UUID uuid) {
+    private void setPlayerToSeeBoundingBox(boolean value, UUID uuid) {
+        boolean removeBox = true;
         if (!value && this.playersSeeBoundingBox.contains(uuid)) {
             this.playersSeeBoundingBox.remove(uuid);
-        } else if (value)
+        } else if (value) {
             this.playersSeeBoundingBox.add(uuid);
-        this.writeCustomData(TJADataCodes.RENDER_BOX, buffer -> buffer.writeUniqueId(uuid)
-                .writeBoolean(value));
+            removeBox = false;
+        }
+        if (!this.getWorld().isRemote) {
+            this.writeCustomData(TJADataCodes.RENDER_BOX, buffer -> {
+                buffer.writeBoolean(value);
+                buffer.writeUniqueId(uuid);
+            });
+            this.markDirty();
+        } else if (removeBox) {
+            this.removeMiningAreaBoundingBox();
+        } else this.initializeMiningAreaBoundingBox();
     }
 
     @Override
     public void receiveCustomData(int dataId, @Nonnull PacketBuffer buf) {
         super.receiveCustomData(dataId, buf);
         if (dataId == TJADataCodes.RENDER_BOX) {
-            final UUID uuid = buf.readUniqueId();
             final boolean value = buf.readBoolean();
-            if (!value && this.playersSeeBoundingBox.contains(uuid)) {
-                this.playersSeeBoundingBox.remove(uuid);
-            } else if (value)
-                this.playersSeeBoundingBox.add(uuid);
+            final UUID uuid = buf.readUniqueId();
+            this.setPlayerToSeeBoundingBox(value, uuid);
         }
-    }
-
-    @Override
-    public void onPlacement(@Nullable EntityLivingBase placer) {
-        super.onPlacement(placer);
-        if (this.getWorld().isRemote)
-            this.initializeMiningAreaBoundingBox();
     }
 
     @Override
@@ -354,26 +354,31 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
         final String key = this.getMetaFullName() + "." + this.getPos() + "." + this.getWorld().provider.getDimension();
         RenderEventHandler.addToRenderWorldLastEvent(key, event -> {
             final EntityPlayer player = Minecraft.getMinecraft().player;
-            if (player == null) return;
-            if (!this.playersSeeBoundingBox.contains(player.getUniqueID())) return;
+            if (player == null || !this.playersSeeBoundingBox.contains(player.getUniqueID())) return;
+            if (player.getEntityWorld().provider.getDimension() != this.getWorld().provider.getDimension()) return;
 
             GlStateManager.pushMatrix();
+            GlStateManager.pushAttrib();
             GlStateManager.disableCull();
             GlStateManager.disableTexture2D();
             GlStateManager.disableLighting();
             GlStateManager.enableBlend();
 
-            final Chunk chunk = this.getWorld().getChunk(this.getPos());
+            final BlockPos pos = this.getPos();
+            final Chunk chunk = this.getWorld().getChunk(pos);
             final float partialTicks = Minecraft.getMinecraft().getRenderPartialTicks();
             final double playerX = player.lastTickPosX + (player.posX - player.lastTickPosX) * partialTicks;
             final double playerY = player.lastTickPosY + (player.posY - player.lastTickPosY) * partialTicks;
             final double playerZ = player.lastTickPosZ + (player.posZ - player.lastTickPosZ) * partialTicks;
             // offset rendering position relative to player camera position
-            GlStateManager.translate(-playerX + chunk.x * 16, -playerY, -playerZ + chunk.z * 16);
+            GlStateManager.translate(-playerX, -playerY, -playerZ);
             GlStateManager.color(1.0f, 1.0f, 1.0f, 0.3f);
 
+            GlStateManager.translate(pos.getX(), 0, pos.getZ());
             TJARenderUtils.drawCube(2, 0, 256);
+            GlStateManager.translate(-pos.getX(), 0, -pos.getZ());
 
+            GlStateManager.translate(chunk.x * 16, 0, chunk.z * 16);
             GlStateManager.disableBlend();
             GlStateManager.glLineWidth(4);
             GlStateManager.scale(16f, 16f, 16f);
@@ -428,8 +433,15 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
                 }
             }
             tessellator.draw();
+            GlStateManager.popAttrib();
             GlStateManager.popMatrix();
         });
+    }
+
+    @SideOnly(Side.CLIENT)
+    private void removeMiningAreaBoundingBox() {
+        final String key = this.getMetaFullName() + "." + this.getPos() + "." + this.getWorld().provider.getDimension();
+        RenderEventHandler.removeFromRenderWorldLastEvent(key);
     }
 
     @Override
@@ -438,12 +450,6 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
         final IItemHandler itemHandler = tileEntity != null ?
                 tileEntity.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, this.getOutputFacing()) : null;
         return itemHandler instanceof IItemHandlerModifiable ? (IItemHandlerModifiable) itemHandler : super.getExportItemInventory();
-    }
-
-    @SideOnly(Side.CLIENT)
-    private void removeMiningAreaBoundingBox() {
-        final String key = this.getMetaFullName() + "." + this.getPos() + "." + this.getWorld().provider.getDimension();
-        RenderEventHandler.removeFromRenderWorldLastEvent(key);
     }
 
     private String getDoneText() {

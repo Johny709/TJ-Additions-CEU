@@ -158,7 +158,7 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
         final BooleanSyncValue itemAutoOutput = new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput);
         syncManager.syncValue("item_auto_output", itemAutoOutput);
         syncManager.syncValue("render_box", new BooleanSyncValue(() -> this.playersSeeBoundingBox.contains(data.getPlayer().getUniqueID()),
-                bool -> this.addPlayerToSeeBoundingBox(bool, data.getPlayer().getUniqueID())));
+                bool -> this.setPlayerToSeeBoundingBox(bool, data.getPlayer().getUniqueID())));
         syncManager.registerSlotGroup(new SlotGroup("tool_input", 1, 1, true));
         syncManager.registerSlotGroup(new SlotGroup("fertilizer_input", 2, 2, true));
         syncManager.registerSlotGroup(new SlotGroup("seed_input", 2, 3, true));
@@ -235,33 +235,33 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
             Textures.FLUID_OUTPUT_OVERLAY.renderSided(this.getOutputFacing(), renderState, translation, pipeline);
     }
 
-    private void addPlayerToSeeBoundingBox(boolean value, UUID uuid) {
+    private void setPlayerToSeeBoundingBox(boolean value, UUID uuid) {
+        boolean removeBox = true;
         if (!value && this.playersSeeBoundingBox.contains(uuid)) {
             this.playersSeeBoundingBox.remove(uuid);
-        } else if (value)
+        } else if (value) {
             this.playersSeeBoundingBox.add(uuid);
-        this.writeCustomData(TJADataCodes.RENDER_BOX, buffer -> buffer.writeUniqueId(uuid)
-                .writeBoolean(value));
+            removeBox = false;
+        }
+        if (!this.getWorld().isRemote) {
+            this.writeCustomData(TJADataCodes.RENDER_BOX, buffer -> {
+                buffer.writeBoolean(value);
+                buffer.writeUniqueId(uuid);
+            });
+            this.markDirty();
+        } else if (removeBox) {
+            this.removeHarvestRangeBox();
+        } else this.initializeHarvestRangeBox();
     }
 
     @Override
     public void receiveCustomData(int dataId, @Nonnull PacketBuffer buf) {
         super.receiveCustomData(dataId, buf);
         if (dataId == TJADataCodes.RENDER_BOX) {
-            final UUID uuid = buf.readUniqueId();
             final boolean value = buf.readBoolean();
-            if (!value && this.playersSeeBoundingBox.contains(uuid)) {
-                this.playersSeeBoundingBox.remove(uuid);
-            } else if (value)
-                this.playersSeeBoundingBox.add(uuid);
+            final UUID uuid = buf.readUniqueId();
+            this.setPlayerToSeeBoundingBox(value, uuid);
         }
-    }
-
-    @Override
-    public void onPlacement(@Nullable EntityLivingBase placer) {
-        super.onPlacement(placer);
-        if (this.getWorld().isRemote)
-            this.initializeHarvestRangeBox();
     }
 
     @Override
@@ -276,10 +276,11 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
         final String key = this.getMetaFullName() + "." + this.getPos() + "." + this.getWorld().provider.getDimension();
         RenderEventHandler.addToRenderWorldLastEvent(key, event -> {
             final EntityPlayer player = Minecraft.getMinecraft().player;
-            if (player == null) return;
-            if (!this.playersSeeBoundingBox.contains(player.getUniqueID())) return;
+            if (player == null || !this.playersSeeBoundingBox.contains(player.getUniqueID())) return;
+            if (player.getEntityWorld().provider.getDimension() != this.getWorld().provider.getDimension()) return;
 
             GlStateManager.pushMatrix();
+            GlStateManager.pushAttrib();
             GlStateManager.disableCull();
             GlStateManager.disableTexture2D();
             GlStateManager.disableLighting();
@@ -292,10 +293,12 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
             final double playerZ = player.lastTickPosZ + (player.posZ - player.lastTickPosZ) * partialTicks;
             // offset rendering position relative to player camera position
             GlStateManager.translate(-playerX + pos.getX(), -playerY + pos.getY(), -playerZ + pos.getZ());
-            GlStateManager.color(0, 0, 1.0f, 0.3f);
+            final int color = TJAValues.VC[this.getTier()];
+            GlStateManager.color((color >> 16) / 255f, (color >> 8) / 255f, color / 255f, 0.3f);
 
             final int radius = (int) (9 + (2L * this.getTier())) / 2;
             TJARenderUtils.drawCube(radius, -1, radius + 1);
+            GlStateManager.popAttrib();
             GlStateManager.popMatrix();
         });
     }
