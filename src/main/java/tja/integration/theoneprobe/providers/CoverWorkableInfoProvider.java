@@ -10,9 +10,9 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.capabilities.Capability;
 import tja.integration.theoneprobe.impl.ElementProgressBar;
 import tja.integration.theoneprobe.impl.ElementTJAText;
-import tja.util.Color;
 
 import javax.annotation.Nonnull;
+import java.awt.*;
 
 public class CoverWorkableInfoProvider extends CoverCapabilityInfo<IWorkable> {
 
@@ -29,7 +29,7 @@ public class CoverWorkableInfoProvider extends CoverCapabilityInfo<IWorkable> {
 
         final IProbeInfo progressInfo = probeInfo.vertical(probeInfo.defaultLayoutStyle().alignment(ElementAlignment.ALIGN_TOPLEFT));
         progressInfo.element(new ElementProgressBar("{*tja.top.progress*}", String.valueOf(progress), String.valueOf(maxProgress),
-                "s", "s", Color.GREEN.toString(), ",##0.00"));
+                "s", "s", String.valueOf(new Color(0xFF00FF00, true).getRGB()), ",##0.00"));
         if (!workable.isWorkingEnabled())
             progressInfo.element(new ElementTJAText("{*gregtech.multiblock.work_paused*}"));
         else if (workable.isActive()) {

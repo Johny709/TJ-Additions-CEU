@@ -13,6 +13,7 @@ import tja.capability.IHeatInfo;
 import tja.capability.TJACapabilities;
 
 import javax.annotation.Nonnull;
+import java.awt.*;
 import java.util.List;
 
 public class HeatInfoDataProvider extends CapabilityInfoDataProvider<IHeatInfo> {
@@ -42,7 +43,7 @@ public class HeatInfoDataProvider extends CapabilityInfoDataProvider<IHeatInfo> 
         final long maxHeat = compound.getLong("maxHeat");
         final long heat = Math.min(maxHeat, compound.getLong("heat"));
         tooltip.add(SpecialChars.getRenderString("tja.progressinfo", I18n.format("tja.top.progress.heat"),
-                String.valueOf(heat), String.valueOf(maxHeat), "°C", "°C", "RED", ",###"));
+                String.valueOf(heat), String.valueOf(maxHeat), "°C", "°C", String.valueOf(new Color(0xFFFF0000, true).getRGB()), ",###"));
         return tooltip;
     }
 

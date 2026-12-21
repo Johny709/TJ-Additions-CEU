@@ -20,15 +20,7 @@ public final class TJAGuiTextures {
     public static final UITexture MACHINE_LABEL = UITexture.builder().location(resource("textures/gui/base/machine_label"))
             .imageSize(18, 18).adaptable(1).build();
 
-    public static final UITexture BAR_BLUE = UITexture.builder().location(resource("textures/gui/bar/bar_blue"))
-            .imageSize(16, 16).adaptable(1).build();
-    public static final UITexture BAR_GREEN = UITexture.builder().location(resource("textures/gui/bar/bar_green"))
-            .imageSize(16, 16).adaptable(1).build();
-    public static final UITexture BAR_ORANGE = UITexture.builder().location(resource("textures/gui/bar/bar_orange"))
-            .imageSize(16, 16).adaptable(1).build();
-    public static final UITexture BAR_RED = UITexture.builder().location(resource("textures/gui/bar/bar_red"))
-            .imageSize(16, 16).adaptable(1).build();
-    public static final UITexture BAR_YELLOW = UITexture.builder().location(resource("textures/gui/bar/bar_yellow"))
+    public static final UITexture BASIC_BAR = UITexture.builder().location(resource("textures/gui/bar/basic_bar"))
             .imageSize(16, 16).adaptable(1).build();
 
     public static final UITexture TOGGLE_BLOCKING_MODE = UITexture.fullImage(resource("textures/gui/widgets/block_mode_toggle"));
@@ -53,16 +45,6 @@ public final class TJAGuiTextures {
     public static final IDrawable CLOCK = new ItemDrawable(new ItemStack(Objects.requireNonNull(Item.getByNameOrId("minecraft:clock"))));
 
     private TJAGuiTextures() {}
-
-    public static UITexture getBarByColor(String color) {
-        switch (color) {
-            case "§b": return BAR_BLUE;
-            case "§e": return BAR_YELLOW;
-            case "§a": return BAR_GREEN;
-            case "§6": return BAR_ORANGE;
-            default: return BAR_RED;
-        }
-    }
 
     private static ResourceLocation resource(String path) {
         return new ResourceLocation(TJA.MOD_ID, path);

@@ -10,9 +10,9 @@ import net.minecraftforge.common.capabilities.Capability;
 import tja.capability.IHeatInfo;
 import tja.capability.TJACapabilities;
 import tja.integration.theoneprobe.impl.ElementProgressBar;
-import tja.util.Color;
 
 import javax.annotation.Nonnull;
+import java.awt.*;
 
 
 public class HeatInfoProvider extends CapabilityInfoProvider<IHeatInfo> {
@@ -29,7 +29,8 @@ public class HeatInfoProvider extends CapabilityInfoProvider<IHeatInfo> {
         final String maxHeat = String.valueOf(heatInfo.maxHeat());
 
         final IProbeInfo pageInfo = probeInfo.horizontal(probeInfo.defaultLayoutStyle().alignment(ElementAlignment.ALIGN_TOPLEFT));
-        pageInfo.element(new ElementProgressBar("{*tja.top.progress.heat*}", heat, maxHeat, "°C", "°C", Color.RED.toString(), ",###"));
+        pageInfo.element(new ElementProgressBar("{*tja.top.progress.heat*}", heat, maxHeat, "°C", "°C",
+                String.valueOf(new Color(0xFFFF0000, true).getRGB()), ",###"));
     }
 
     @Override
