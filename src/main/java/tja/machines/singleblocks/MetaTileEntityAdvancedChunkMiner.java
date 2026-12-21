@@ -343,9 +343,9 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
     }
 
     @Override
-    public void onRemoval() {
-        super.onRemoval();
-        if (this.getWorld().isRemote)
+    public void invalidate() {
+        super.invalidate();
+        if (this.getWorld() != null && this.getWorld().isRemote)
             this.removeMiningAreaBoundingBox();
     }
 

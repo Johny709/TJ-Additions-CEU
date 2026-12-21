@@ -37,7 +37,6 @@ import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.resources.I18n;
-import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemDye;
@@ -265,9 +264,9 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
     }
 
     @Override
-    public void onRemoval() {
-        super.onRemoval();
-        if (this.getWorld().isRemote)
+    public void invalidate() {
+        super.invalidate();
+        if (this.getWorld() != null && this.getWorld().isRemote)
             this.removeHarvestRangeBox();
     }
 

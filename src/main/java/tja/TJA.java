@@ -70,9 +70,4 @@ public class TJA {
                 TJAAE2Blocks.registerItemModels();
         }
     }
-
-    @Mod.EventHandler
-    public void onServerStopping(FMLServerStoppingEvent event) {
-        RenderEventHandler.clear();
-    }
 }
