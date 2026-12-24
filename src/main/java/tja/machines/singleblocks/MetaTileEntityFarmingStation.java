@@ -154,8 +154,8 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
         syncManager.syncValue("progress", new DoubleSyncValue(() -> this.workableHandler.getProgress() == 0 ? 0 :
                 1.0 * this.workableHandler.getProgress() / this.workableHandler.getMaxProgress()));
-        final BooleanSyncValue itemAutoOutput = new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput);
-        syncManager.syncValue("item_auto_output", itemAutoOutput);
+        syncManager.syncValue("item_auto_output", new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput));
+        syncManager.syncValue("item_voiding", new BooleanSyncValue(this.workableHandler::isVoidOutputs, this.workableHandler::setVoidOutputs));
         syncManager.syncValue("render_box", new BooleanSyncValue(() -> this.playersSeeBoundingBox.contains(data.getPlayer().getUniqueID()),
                 bool -> this.setPlayerToSeeBoundingBox(bool, data.getPlayer().getUniqueID())));
         syncManager.registerSlotGroup(new SlotGroup("tool_input", 1, 1, true));
@@ -203,16 +203,22 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
                 .child(new ToggleButton()
                         .pos(7, 78)
                         .overlay(GTGuiTextures.BUTTON_ITEM_OUTPUT)
-                        .tooltipDynamic(richTooltip -> richTooltip.addLine(IKey.lang(itemAutoOutput.getBoolValue() ?
-                                "gregtech.gui.item_auto_input.tooltip.enabled" : "gregtech.gui.item_auto_input.tooltip.disabled"))
-                                .addLine(IKey.lang("tja.machine.universal.auto_output")
-                                        .style(TextFormatting.GRAY)))
+                        .addTooltip(false, IKey.lang("gregtech.gui.item_auto_output.tooltip.disabled"))
+                        .addTooltip(true, IKey.lang("gregtech.gui.item_auto_output.tooltip.enabled"))
+                        .addTooltipLine(IKey.lang("tja.machine.universal.auto_output")
+                                .style(TextFormatting.GRAY))
                         .syncHandler("item_auto_output"))
                 .child(new ToggleButton()
                         .pos(133, 78)
                         .overlay(GTGuiTextures.BOX_OVERLAY)
                         .addTooltipLine(IKey.lang("tja.machine.farming_station.harvest_area_box"))
                         .syncHandler("render_box"))
+                .child(new ToggleButton()
+                        .pos(151, 78)
+                        .overlay(GTGuiTextures.ITEM_VOID_OVERLAY)
+                        .addTooltip(false, IKey.lang("tja.machine.universal.toggle.item_voiding.disabled"))
+                        .addTooltip(true, IKey.lang("tja.machine.universal.toggle.item_voiding.enabled"))
+                        .syncHandler("item_voiding"))
                 .child(new ProgressWidget()
                         .pos(77, 39)
                         .size(22)

@@ -330,6 +330,8 @@ tja.machine.universal.auto_output=Click to toggle for the machine to auto output
 tja.machine.universal.reset=Reset
 tja.machine.universal.slot_amount.item=Set stack size in slot %s
 tja.machine.universal.slot_amount.fluid=Set fluid amount in slot %s
+tja.machine.universal.toggle.item_voiding.enabled=Item Voiding: §a[True]
+tja.machine.universal.toggle.item_voiding.disabled=Item Voiding: §c[False]
 
 gregtech.multiblock.large_chemical_reactor.coil_bonus=Every coil after §6Cupronickel§7 reduces energy usage by §f5%%§7.
 
