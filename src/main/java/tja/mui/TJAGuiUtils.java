@@ -18,6 +18,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import org.lwjgl.opengl.GL11;
 import tja.TJAValues;
 
+import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
 import java.awt.*;
@@ -153,33 +154,38 @@ public final class TJAGuiUtils {
 
     @SideOnly(Side.CLIENT)
     public static void drawItemStack(int x, int y, ItemStack itemStack, long amount) {
-        drawItemStack(x, y, itemStack, amount, null);
+        drawItemStack(x, y, itemStack, amount, 18, 18, null);
     }
 
     @SideOnly(Side.CLIENT)
-    public static void drawItemStack(int x, int y, ItemStack itemStack, long amount, @Nullable String altTxt) {
+    public static void drawItemStack(int x, int y, ItemStack itemStack, long amount, int width, int height) {
+        drawItemStack(x, y, itemStack, amount, width, height, null);
+    }
+
+    @SideOnly(Side.CLIENT)
+    public static void drawItemStack(int x, int y, @Nonnull ItemStack itemStack, long amount, int width, int height, @Nullable String altTxt) {
         final Minecraft mc = Minecraft.getMinecraft();
         final RenderItem itemRender = mc.getRenderItem();
         final int prevAmount = itemStack.getCount();
+        final double scaleWidth = width / 18.0;
+        final double scaleHeight = height / 18.0;
+        x = (int) Math.round((x + 1) / scaleWidth);
+        y = (int) Math.round((y + 1) / scaleHeight);
         itemStack.setCount(1);
         GlStateManager.pushMatrix();
-        GlStateManager.translate(0.0F, 0.0F, 32.0F);
         GlStateManager.color(1F, 1F, 1F, 1F);
-        GlStateManager.enableRescaleNormal();
-        GlStateManager.enableLighting();
-        GlStateManager.disableBlend();
         RenderHelper.enableGUIStandardItemLighting();
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240.0f, 240.0f);
+        GlStateManager.scale(scaleWidth, scaleHeight, 1);
         itemRender.renderItemAndEffectIntoGUI(itemStack, x, y);
         itemRender.renderItemOverlayIntoGUI(mc.fontRenderer, itemStack, x, y, altTxt);
-        GlStateManager.disableRescaleNormal();
-        GlStateManager.disableLighting();
         GlStateManager.disableDepth();
-        GlStateManager.scale(0.5, 0.5, 1);
+        GlStateManager.scale(0.6, 0.6, 1.2);
+        GlStateManager.translate(4, 18, 0);
         if (amount > 1) {
             final FontRenderer fontRenderer = mc.fontRenderer;
             final String s = NumberFormat.AMOUNT_TEXT.format(amount);
-            fontRenderer.drawStringWithShadow(s, (x + 6) * 2 - fontRenderer.getStringWidth(s) + 21, (y + 12) * 2, 0xFFFFFF);
+            fontRenderer.drawStringWithShadow(s, x / 0.6f - fontRenderer.getStringWidth(s) + 21, y / 0.6f, 0xFFFFFF);
         }
         GlStateManager.enableDepth();
         GlStateManager.popMatrix();
@@ -187,13 +193,21 @@ public final class TJAGuiUtils {
     }
 
     @SideOnly(Side.CLIENT)
-    public static void drawFluidStack(int x, int y, FluidStack fluidStack, long amount) {
+    public static void drawFluidStack(int x, int y, @Nullable FluidStack fluidStack, long amount) {
+        drawFluidStack(x, y, fluidStack, amount, 18, 18);
+    }
+
+    @SideOnly(Side.CLIENT)
+    public static void drawFluidStack(int x, int y, @Nullable FluidStack fluidStack, long amount, int width, int height) {
         final FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
         GlStateManager.pushMatrix();
-        TJAGuiUtils.drawFluidForGui(fluidStack, amount, amount, x + 1, y + 1, 18 - 1, 18 - 2);
-        GlStateManager.scale(0.5, 0.5, 1);
+        if (fluidStack != null)
+            TJAGuiUtils.drawFluidForGui(fluidStack, amount, amount, x + 1, y + 1, width - 1, height - 2);
+        GlStateManager.translate(width - 18, height - 18, 1);
+        GlStateManager.scale(0.6, 0.6, 1.2);
         final String s = NumberFormat.AMOUNT_TEXT.format(amount) + "L";
-        fontRenderer.drawStringWithShadow(s, (x + 6) * 2 - fontRenderer.getStringWidth(s) + 21, (y + 12) * 2, 0xFFFFFF);
+        fontRenderer.drawStringWithShadow(s, (x + 6) / 0.6f - fontRenderer.getStringWidth(s) + 21, (y + 12) / 0.6f, 0xFFFFFF);
+        GlStateManager.color(1, 1, 1, 1);
         GlStateManager.popMatrix();
     }
 

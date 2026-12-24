@@ -69,7 +69,7 @@ public class TJAPhantomItemSlotWidget extends Widget<TJAPhantomItemSlotWidget> i
         final Area area = this.getArea();
         final ItemStack itemStack = this.getSyncHandler().getItemStack();
         if (!itemStack.isEmpty())
-            TJAGuiUtils.drawItemStack(1, 1, itemStack, itemStack.getCount());
+            TJAGuiUtils.drawItemStack(0, 0, itemStack, itemStack.getCount(), area.width, area.height);
         if (this.isBelowMouse())
             TJAGuiUtils.drawSelectionOverlay(1, 1, area.width - 1, area.height - 1);
     }

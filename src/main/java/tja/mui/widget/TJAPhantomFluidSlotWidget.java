@@ -80,7 +80,7 @@ public class TJAPhantomFluidSlotWidget extends Widget<TJAPhantomFluidSlotWidget>
         final Area area = this.getArea();
         final FluidStack fluidStack = this.getSyncHandler().getFluidStack();
         if (fluidStack != null)
-            TJAGuiUtils.drawFluidStack(0, 0, fluidStack, fluidStack.amount);
+            TJAGuiUtils.drawFluidStack(0, 0, fluidStack, fluidStack.amount, area.width, area.height);
         if (this.isBelowMouse())
             TJAGuiUtils.drawSelectionOverlay(1, 1, area.width - 1, area.height - 1);
     }
