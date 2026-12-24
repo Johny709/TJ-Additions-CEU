@@ -1,4 +1,4 @@
-package tja.items;
+package tja.items.item;
 
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;

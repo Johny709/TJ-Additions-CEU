@@ -367,6 +367,9 @@ item.me.part.super_ultimate_interface.name=ME Super Ultimate Interface
 item.me.part.super_interface_terminal.name=ME Super Interface Terminal
 item.me.part.cell_terminal.name=ME Cell Terminal
 
+item.unbreakable_axe.name=Unbreakable Axe
+item.unbreakable_hoe.name=Unbreakable Hoe
+item.unbreakable_shears.name=Unbreakable Shears
 item.me.part.super_pattern_multiplier.name=Super Pattern Multi-Tool
 
 tile.me.dual_interface_v2.name=ME Dual Interface V2

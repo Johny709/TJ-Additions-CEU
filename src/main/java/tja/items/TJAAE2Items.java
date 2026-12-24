@@ -17,6 +17,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.registries.IForgeRegistry;
 import tja.TJA;
 import tja.integration.ae2.items.*;
+import tja.items.item.ItemSuperPatternMultiplier;
 
 import java.util.function.Function;
 import java.util.stream.Collectors;

@@ -1,4 +1,4 @@
-package tja.items;
+package tja.items.item;
 
 import appeng.core.Api;
 import baubles.api.BaubleType;
@@ -35,6 +35,7 @@ import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.fml.common.Optional;
 import tja.TJAValues;
+import tja.items.TJAAE2Items;
 import tja.items.handlers.FilteredItemStackHandler;
 import tja.mui.MUIUtils;
 import tja.mui.TJAGuiTextures;
