@@ -80,8 +80,7 @@ public class CoverCreativeFluid extends CoverBase implements ITickable, CoverWit
 
     @Override
     public ModularPanel buildUI(SidedPosGuiData guiData, PanelSyncManager syncManager, UISettings settings) {
-        final BooleanSyncValue isWorking = new BooleanSyncValue(() -> this.isWorking, this::setWorking);
-        syncManager.syncValue("is_working", isWorking);
+        syncManager.syncValue("is_working", new BooleanSyncValue(() -> this.isWorking, this::setWorking));
         final SelectionWidgetGroupSH selectionWidgetGroupSH = new SelectionWidgetGroupSH();
         syncManager.syncValue("selection", selectionWidgetGroupSH);
 
@@ -132,10 +131,10 @@ public class CoverCreativeFluid extends CoverBase implements ITickable, CoverWit
                                 .disableHoverBackground()
                                 .overlay(true, detail, GTGuiTextures.BUTTON_POWER[1])
                                 .overlay(false, detail, GTGuiTextures.BUTTON_POWER[0])
-                                .tooltipDynamic(richTooltip -> richTooltip.addLine(IKey.lang(isWorking.getBoolValue() ?
-                                                "tja.machine.universal.power_on" : "tja.machine.universal.power_off"))
-                                        .addLine(IKey.lang("tja.machine.universal.power_toggle")
-                                                .style(TextFormatting.GRAY)))
+                                .addTooltip(false, IKey.lang("tja.machine.universal.power_off"))
+                                .addTooltip(true, IKey.lang("tja.machine.universal.power_on"))
+                                .addTooltipLine(IKey.lang("tja.machine.universal.power_toggle")
+                                        .style(TextFormatting.GRAY))
                                 .syncHandler("is_working")))
                 .child(SlotGroupWidget.playerInventory(false)
                         .left(7).bottom(7));

@@ -125,8 +125,7 @@ public class MetaTileEntityCrafter extends TJATieredWorkableMetaTileEntity imple
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
         syncManager.syncValue("progress", new DoubleSyncValue(() -> this.recipeLogic.getProgress() == 0 ? 0 :
                 1.0 * this.recipeLogic.getProgress() / this.recipeLogic.getMaxProgress()));
-        final BooleanSyncValue itemAutoOutput = new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput);
-        syncManager.syncValue("item_auto_output", itemAutoOutput);
+        syncManager.syncValue("item_auto_output", new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput));
         syncManager.syncValue("clear_recipe", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData -> {
                     this.clearCraftingResult();
@@ -183,10 +182,10 @@ public class MetaTileEntityCrafter extends TJATieredWorkableMetaTileEntity imple
                 .child(new ToggleButton()
                         .pos(7, 112)
                         .overlay(GTGuiTextures.BUTTON_ITEM_OUTPUT)
-                        .tooltipDynamic(richTooltip -> richTooltip.addLine(IKey.lang(itemAutoOutput.getBoolValue() ?
-                                "gregtech.gui.item_auto_input.tooltip.enabled" : "gregtech.gui.item_auto_input.tooltip.disabled"))
-                                .addLine(IKey.lang("tja.machine.universal.auto_output")
-                                        .style(TextFormatting.GRAY)))
+                        .addTooltip(false, IKey.lang("gregtech.gui.item_auto_output.tooltip.disabled"))
+                        .addTooltip(true, IKey.lang("gregtech.gui.item_auto_output.tooltip.enabled"))
+                        .addTooltipLine(IKey.lang("tja.machine.universal.auto_output")
+                                .style(TextFormatting.GRAY))
                         .syncHandler("item_auto_output"))
                 .child(new ButtonWidget<>()
                         .pos(62, 14)

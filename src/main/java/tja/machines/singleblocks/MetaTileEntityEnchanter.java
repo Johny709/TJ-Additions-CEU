@@ -97,8 +97,7 @@ public class MetaTileEntityEnchanter extends TJATieredWorkableMetaTileEntity {
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
         syncManager.syncValue("progress", new DoubleSyncValue(() -> this.workableHandler.getProgress() == 0 ? 0 :
                 1.0 * this.workableHandler.getProgress() / this.workableHandler.getMaxProgress()));
-        final BooleanSyncValue itemAutoOutput = new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput);
-        syncManager.syncValue("item_auto_output", itemAutoOutput);
+        syncManager.syncValue("item_auto_output", new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput));
         syncManager.registerSlotGroup(new SlotGroup("item_input", 2, 1, true));
 
         return ModularPanel.defaultPanel("architect_workbench.gui", 176, 166)
@@ -122,10 +121,10 @@ public class MetaTileEntityEnchanter extends TJATieredWorkableMetaTileEntity {
                 .child(new ToggleButton()
                         .pos(7, 62)
                         .overlay(GTGuiTextures.BUTTON_ITEM_OUTPUT)
-                        .tooltipDynamic(richTooltip -> richTooltip.addLine(IKey.lang(itemAutoOutput.getBoolValue() ?
-                                "gregtech.gui.item_auto_input.tooltip.enabled" : "gregtech.gui.item_auto_input.tooltip.disabled"))
-                                .addLine(IKey.lang("tja.machine.universal.auto_output")
-                                        .style(TextFormatting.GRAY)))
+                        .addTooltip(false, IKey.lang("gregtech.gui.item_auto_output.tooltip.disabled"))
+                        .addTooltip(true, IKey.lang("gregtech.gui.item_auto_output.tooltip.enabled"))
+                        .addTooltipLine(IKey.lang("tja.machine.universal.auto_output")
+                                .style(TextFormatting.GRAY))
                         .syncHandler("item_auto_output"))
                 .child(new ProgressWidget()
                         .leftRel(0.5f)
