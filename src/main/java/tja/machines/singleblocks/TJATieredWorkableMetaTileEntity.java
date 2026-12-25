@@ -25,6 +25,7 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
         IControllable {
 
     protected final ItemStackHandler chargerInventory;
+    protected VoidingMode voidingMode = VoidingMode.VOID_NONE;
     private EnumFacing outputFacing = this.getInitialFacing();
     private boolean allowInputFromOutputSide;
     private boolean isItemAutoOutput;
@@ -99,6 +100,8 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
             case 101: this.isItemAutoOutput = buf.readBoolean(); break;
             case 102: this.isFluidAutoOutput = buf.readBoolean(); break;
         }
+        if (dataId == GregtechDataCodes.UPDATE_IS_VOIDING)
+            this.voidingMode = VoidingMode.values()[buf.readInt()];
         this.scheduleRenderUpdate();
     }
 
@@ -109,6 +112,7 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
         buf.writeBoolean(this.isFluidAutoOutput);
         buf.writeInt(this.outputFacing.getIndex());
         buf.writeBoolean(this.allowInputFromOutputSide);
+        buf.writeInt(this.voidingMode.ordinal());
     }
 
     @Override
@@ -118,6 +122,7 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
         this.isFluidAutoOutput = buf.readBoolean();
         this.outputFacing = EnumFacing.VALUES[buf.readInt()];
         this.allowInputFromOutputSide = buf.readBoolean();
+        this.voidingMode = VoidingMode.values()[buf.readInt()];
     }
 
     @Override
@@ -127,6 +132,7 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
         data.setBoolean("isFluidAutoOutput", this.isFluidAutoOutput);
         data.setBoolean("allowInputFromOutputSide", this.allowInputFromOutputSide);
         data.setInteger("outputFacing", this.outputFacing.getIndex());
+        data.setInteger("voidingMode", this.voidingMode.ordinal());
         return data;
     }
 
@@ -137,6 +143,7 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
         this.isFluidAutoOutput = data.getBoolean("isFluidAutoOutput");
         this.allowInputFromOutputSide = data.getBoolean("allowInputFromOutputSide");
         this.outputFacing = EnumFacing.VALUES[data.getInteger("outputFacing")];
+        this.voidingMode = VoidingMode.values()[data.getInteger("voidingMode")];
     }
 
     protected void setOutputFacing(EnumFacing outputFacing) {
@@ -199,6 +206,17 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
     @Override
     public boolean isAutoOutputFluids() {
         return isFluidAutoOutput;
+    }
+
+    public void setVoidingMode(int voidingMode) {
+        this.voidingMode = VoidingMode.values()[voidingMode];
+        this.writeCustomData(GregtechDataCodes.UPDATE_IS_VOIDING, buffer -> buffer.writeInt(this.voidingMode.ordinal()));
+        this.markDirty();
+    }
+
+    @Override
+    public int getVoidingModeInt() {
+        return this.voidingMode.ordinal();
     }
 
     /**

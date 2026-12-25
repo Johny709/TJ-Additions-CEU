@@ -10,15 +10,9 @@ import com.cleanroommc.modularui.drawable.Icon;
 import com.cleanroommc.modularui.drawable.ItemDrawable;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.UISettings;
-import com.cleanroommc.modularui.value.sync.BooleanSyncValue;
-import com.cleanroommc.modularui.value.sync.DoubleSyncValue;
-import com.cleanroommc.modularui.value.sync.PanelSyncManager;
-import com.cleanroommc.modularui.value.sync.StringSyncValue;
+import com.cleanroommc.modularui.value.sync.*;
 import com.cleanroommc.modularui.widget.scroll.VerticalScrollData;
-import com.cleanroommc.modularui.widgets.ButtonWidget;
-import com.cleanroommc.modularui.widgets.ProgressWidget;
-import com.cleanroommc.modularui.widgets.RichTextWidget;
-import com.cleanroommc.modularui.widgets.ToggleButton;
+import com.cleanroommc.modularui.widgets.*;
 import com.cleanroommc.modularui.widgets.layout.Grid;
 import com.cleanroommc.modularui.widgets.slot.ItemSlot;
 import com.cleanroommc.modularui.widgets.slot.ModularSlot;
@@ -143,12 +137,10 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
         syncManager.syncValue("render_box", renderBox);
         syncManager.syncValue("reset", new BooleanSyncValue(this.workableHandler::isReset, this.workableHandler::setReset));
         syncManager.syncValue("done", new BooleanSyncValue(this.workableHandler::isDone, this.workableHandler::setDone));
-        final BooleanSyncValue silktouch = new BooleanSyncValue(this.workableHandler::isSilkTouch, this.workableHandler::setSilkTouch);
-        syncManager.syncValue("silktouch", silktouch);
-        final BooleanSyncValue itemAutoOutput = new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput);
-        syncManager.syncValue("item_auto_output", itemAutoOutput);
-        final BooleanSyncValue isWorking = new BooleanSyncValue(this.workableHandler::isWorkingEnabled, this::setWorkingEnabled);
-        syncManager.syncValue("is_working", isWorking);
+        syncManager.syncValue("silktouch", new BooleanSyncValue(this.workableHandler::isSilkTouch, this.workableHandler::setSilkTouch));
+        syncManager.syncValue("voiding_mode", new IntSyncValue(this::getVoidingModeInt, this::setVoidingMode));
+        syncManager.syncValue("item_auto_output", new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput));
+        syncManager.syncValue("is_working", new BooleanSyncValue(this.workableHandler::isWorkingEnabled, this::setWorkingEnabled));
         syncManager.registerSlotGroup(new SlotGroup("item_input", 1, 1, true));
 
         final IPanelHandler oreDictPanel = syncManager.syncedPanel("ore_dict.panel", true,
@@ -232,28 +224,39 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
                 .child(new ToggleButton()
                         .pos(97, 82)
                         .overlay(new ItemDrawable(Blocks.WEB))
-                        .tooltipDynamic(richTooltip -> richTooltip.addLine(IKey.lang(silktouch.getBoolValue() ?
-                                "tja.multiblock.advanced_large_miner.silktouch_true" : "tja.multiblock.advanced_large_miner.silktouch_false"))
-                                .addLine(IKey.lang("tja.multiblock.advanced_large_miner.silktouch")
-                                        .style(TextFormatting.GRAY)))
+                        .addTooltip(false, IKey.lang("tja.multiblock.advanced_large_miner.silktouch_false"))
+                        .addTooltip(true, IKey.lang("tja.multiblock.advanced_large_miner.silktouch_true"))
+                        .addTooltipLine(IKey.lang("tja.multiblock.advanced_large_miner.silktouch")
+                                .style(TextFormatting.GRAY))
                         .syncHandler("silktouch"))
+                .child(new CycleButtonWidget()
+                        .pos(115, 82)
+                        .stateOverlay(0, GTGuiTextures.MULTIBLOCK_VOID[0])
+                        .stateOverlay(1, GTGuiTextures.MULTIBLOCK_VOID[1])
+                        .stateOverlay(2, GTGuiTextures.MULTIBLOCK_VOID[2])
+                        .stateOverlay(3, GTGuiTextures.MULTIBLOCK_VOID[3])
+                        .addTooltip(0, IKey.lang("gregtech.gui.multiblock_no_voiding"))
+                        .addTooltip(1, IKey.lang("gregtech.gui.multiblock_item_voiding"))
+                        .addTooltip(2, IKey.lang("gregtech.gui.multiblock_fluid_voiding"))
+                        .addTooltip(3, IKey.lang("gregtech.gui.multiblock_item_fluid_voiding"))
+                        .syncHandler("voiding_mode"))
                 .child(new ToggleButton()
                         .pos(133, 82)
                         .overlay(GTGuiTextures.BUTTON_ITEM_OUTPUT)
-                        .tooltipDynamic(richTooltip -> richTooltip.addLine(IKey.lang(itemAutoOutput.getBoolValue() ?
-                                "gregtech.gui.item_auto_input.tooltip.enabled" : "gregtech.gui.item_auto_input.tooltip.disabled"))
-                                .addLine(IKey.lang("tja.machine.universal.auto_output")
-                                        .style(TextFormatting.GRAY)))
+                        .addTooltip(false, IKey.lang("gregtech.gui.item_auto_output.tooltip.disabled"))
+                        .addTooltip(true, IKey.lang("gregtech.gui.item_auto_output.tooltip.enabled"))
+                        .addTooltipLine(IKey.lang("tja.machine.universal.auto_output")
+                                .style(TextFormatting.GRAY))
                         .syncHandler("item_auto_output"))
                 .child(new ToggleButton()
                         .pos(151, 82)
                         .disableHoverBackground()
                         .overlay(true, detail, GTGuiTextures.BUTTON_POWER[1])
                         .overlay(false, detail, GTGuiTextures.BUTTON_POWER[0])
-                        .tooltipDynamic(richTooltip -> richTooltip.addLine(IKey.lang(isWorking.getBoolValue() ?
-                                "tja.machine.universal.power_on" : "tja.machine.universal.power_off"))
-                                .addLine(IKey.lang("tja.machine.universal.power_toggle")
-                                        .style(TextFormatting.GRAY)))
+                        .addTooltip(false, IKey.lang("tja.machine.universal.power_off"))
+                        .addTooltip(true, IKey.lang("tja.machine.universal.power_on"))
+                        .addTooltipLine(IKey.lang("tja.machine.universal.power_toggle")
+                                .style(TextFormatting.GRAY))
                         .syncHandler("is_working"))
                 .bindPlayerInventory();
     }
