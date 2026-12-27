@@ -3,6 +3,7 @@ package tja.recipes;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.item.crafting.Ingredient;
+import net.minecraft.item.crafting.ShapedRecipes;
 import net.minecraft.item.crafting.ShapelessRecipes;
 import net.minecraft.util.NonNullList;
 import net.minecraftforge.registries.IForgeRegistry;
@@ -112,10 +113,16 @@ public class AE2Recipes {
                 NonNullList.from(Ingredient.EMPTY, Ingredient.fromStacks(TJAAE2Blocks.DUAL_INTERFACE_V2.maybeStack(1).orElse(ItemStack.EMPTY))))
                 .setRegistryName(resource("me.dual_interface_v2.part")));
         if (TJAValues.isModLoaded(TJAValues.AE2FC_MOD_ID)) {
-            recipes.register(new ShapelessRecipes(resource("me.dual_interface_v2").toString(),
-                    TJAAE2Blocks.DUAL_INTERFACE_V2.maybeStack(1).orElse(ItemStack.EMPTY),
-                    NonNullList.from(Ingredient.EMPTY, Ingredient.fromStacks(TJAItemUtils.getItemStackFromName("ae2fc:dual_interface"))))
+            recipes.register(new ShapedRecipes(resource("me.dual_interface_v2").toString(), 1, 2,
+                    NonNullList.from(Ingredient.EMPTY, Ingredient.fromStacks(TJAItemUtils.getItemStackFromName("ae2fc:dual_interface")),
+                            Ingredient.fromStacks(TJAItemUtils.getItemStackFromName("ae2fc:dual_interface"))),
+                            TJAAE2Blocks.DUAL_INTERFACE_V2.maybeStack(2).orElse(ItemStack.EMPTY))
                     .setRegistryName(resource("me.dual_interface_v2")));
+            recipes.register(new ShapedRecipes(resource("me.dual_interface_v2.back").toString(), 1, 2,
+                    NonNullList.from(Ingredient.EMPTY, Ingredient.fromStacks(TJAAE2Blocks.DUAL_INTERFACE_V2.maybeStack(1).orElse(ItemStack.EMPTY)),
+                            Ingredient.fromStacks(TJAAE2Blocks.DUAL_INTERFACE_V2.maybeStack(1).orElse(ItemStack.EMPTY))),
+                    TJAItemUtils.getItemStackFromName("ae2fc:dual_interface", 2))
+                    .setRegistryName(resource("me.dual_interface_v2.back")));
         }
     }
 }
