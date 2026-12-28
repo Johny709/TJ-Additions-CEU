@@ -6,7 +6,6 @@ import codechicken.lib.vec.Matrix4;
 import com.cleanroommc.modularui.api.drawable.IKey;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.UISettings;
-import com.cleanroommc.modularui.value.sync.BooleanSyncValue;
 import com.cleanroommc.modularui.value.sync.DoubleSyncValue;
 import com.cleanroommc.modularui.value.sync.InteractionSyncHandler;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
@@ -123,9 +122,8 @@ public class MetaTileEntityCrafter extends TJATieredWorkableMetaTileEntity imple
 
     @Override
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
-        syncManager.syncValue("progress", new DoubleSyncValue(() -> this.recipeLogic.getProgress() == 0 ? 0 :
+        syncManager.syncValue("progress_1", new DoubleSyncValue(() -> this.recipeLogic.getProgress() == 0 ? 0 :
                 1.0 * this.recipeLogic.getProgress() / this.recipeLogic.getMaxProgress()));
-        syncManager.syncValue("item_auto_output", new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput));
         syncManager.syncValue("clear_recipe", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData -> {
                     this.clearCraftingResult();
@@ -134,9 +132,8 @@ public class MetaTileEntityCrafter extends TJATieredWorkableMetaTileEntity imple
         syncManager.syncValue("recipe_transfer", new GTCraftingRecipeTransferSH(this::setCraftingResult));
         syncManager.registerSlotGroup(new SlotGroup("item_input", 9, 1, true));
 
-        return ModularPanel.defaultPanel("crafter.gui", 176, 216)
-                .child(IKey.lang(this.getMetaFullName()).asWidget()
-                        .pos(7, 5))
+        return super.buildUI(data, syncManager, settings)
+                .height(216)
                 .child(new Grid()
                         .pos(7, 14)
                         .size(54, 54)
@@ -179,14 +176,6 @@ public class MetaTileEntityCrafter extends TJATieredWorkableMetaTileEntity imple
                         .pos(72, 28)
                         .syncHandler(new SlotDisplayWidgetSH(this.resultInventory, 0)
                                 .onPressedConsumer((button, slot, stack) -> this.addRecipe(this.currentRecipe))))
-                .child(new ToggleButton()
-                        .pos(7, 112)
-                        .overlay(GTGuiTextures.BUTTON_ITEM_OUTPUT)
-                        .addTooltip(false, IKey.lang("gregtech.gui.item_auto_output.tooltip.disabled"))
-                        .addTooltip(true, IKey.lang("gregtech.gui.item_auto_output.tooltip.enabled"))
-                        .addTooltipLine(IKey.lang("tja.machine.universal.auto_output")
-                                .style(TextFormatting.GRAY))
-                        .syncHandler("item_auto_output"))
                 .child(new ButtonWidget<>()
                         .pos(62, 14)
                         .size(8)
@@ -197,10 +186,9 @@ public class MetaTileEntityCrafter extends TJATieredWorkableMetaTileEntity imple
                         .pos(37, 111)
                         .size(22)
                         .texture(GTGuiTextures.PROGRESS_BAR_ARROW, 22)
-                        .syncHandler("progress"))
+                        .syncHandler("progress_1"))
                 .child(new GTCraftingRecipeTransferWidget()
-                        .syncHandler("recipe_transfer"))
-                .bindPlayerInventory();
+                        .syncHandler("recipe_transfer"));
     }
 
     private void addRecipe(IRecipe recipe) {

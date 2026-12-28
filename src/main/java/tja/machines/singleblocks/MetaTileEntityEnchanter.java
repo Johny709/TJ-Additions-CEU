@@ -3,14 +3,9 @@ package tja.machines.singleblocks;
 import codechicken.lib.render.CCRenderState;
 import codechicken.lib.render.pipeline.IVertexOperation;
 import codechicken.lib.vec.Matrix4;
-import com.cleanroommc.modularui.api.drawable.IKey;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.UISettings;
-import com.cleanroommc.modularui.value.sync.BooleanSyncValue;
-import com.cleanroommc.modularui.value.sync.DoubleSyncValue;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
-import com.cleanroommc.modularui.widgets.ProgressWidget;
-import com.cleanroommc.modularui.widgets.ToggleButton;
 import com.cleanroommc.modularui.widgets.layout.Flow;
 import com.cleanroommc.modularui.widgets.layout.Grid;
 import com.cleanroommc.modularui.widgets.slot.FluidSlot;
@@ -22,7 +17,6 @@ import gregtech.api.capability.impl.NotifiableFluidTank;
 import gregtech.api.capability.impl.NotifiableItemStackHandler;
 import gregtech.api.metatileentity.MetaTileEntity;
 import gregtech.api.metatileentity.interfaces.IGregTechTileEntity;
-import gregtech.api.mui.GTGuiTextures;
 import gregtech.api.mui.MetaTileEntityGuiData;
 import gregtech.client.renderer.texture.Textures;
 import gregtech.core.sound.GTSoundEvents;
@@ -30,7 +24,6 @@ import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.fml.relauncher.Side;
@@ -95,14 +88,9 @@ public class MetaTileEntityEnchanter extends TJATieredWorkableMetaTileEntity {
 
     @Override
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
-        syncManager.syncValue("progress", new DoubleSyncValue(() -> this.workableHandler.getProgress() == 0 ? 0 :
-                1.0 * this.workableHandler.getProgress() / this.workableHandler.getMaxProgress()));
-        syncManager.syncValue("item_auto_output", new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput));
         syncManager.registerSlotGroup(new SlotGroup("item_input", 2, 1, true));
 
-        return ModularPanel.defaultPanel("architect_workbench.gui", 176, 166)
-                .child(IKey.lang(this.getMetaFullName()).asWidget()
-                        .pos(7, 5))
+        return super.buildUI(data, syncManager, settings)
                 .child(Flow.col()
                         .pos(34, 22)
                         .size(18, 36)
@@ -117,22 +105,7 @@ public class MetaTileEntityEnchanter extends TJATieredWorkableMetaTileEntity {
                                         .canPut(false))))
                 .child(new FluidSlot()
                         .pos(16, 22)
-                        .tank(this.importFluids.getTankAt(0)))
-                .child(new ToggleButton()
-                        .pos(7, 62)
-                        .overlay(GTGuiTextures.BUTTON_ITEM_OUTPUT)
-                        .addTooltip(false, IKey.lang("gregtech.gui.item_auto_output.tooltip.disabled"))
-                        .addTooltip(true, IKey.lang("gregtech.gui.item_auto_output.tooltip.enabled"))
-                        .addTooltipLine(IKey.lang("tja.machine.universal.auto_output")
-                                .style(TextFormatting.GRAY))
-                        .syncHandler("item_auto_output"))
-                .child(new ProgressWidget()
-                        .leftRel(0.5f)
-                        .topRelAnchor(0.25f, 0.5f)
-                        .size(22)
-                        .texture(GTGuiTextures.PROGRESS_BAR_ARROW, 22)
-                        .syncHandler("progress"))
-                .bindPlayerInventory();
+                        .tank(this.importFluids.getTankAt(0)));
     }
 
     @Override
@@ -150,6 +123,16 @@ public class MetaTileEntityEnchanter extends TJATieredWorkableMetaTileEntity {
             Textures.ITEM_OUTPUT_OVERLAY.renderSided(this.getOutputFacing(), renderState, translation, pipeline);
         if (this.isAutoOutputFluids())
             Textures.FLUID_OUTPUT_OVERLAY.renderSided(this.getOutputFacing(), renderState, translation, pipeline);
+    }
+
+    @Override
+    protected int getProgress() {
+        return this.workableHandler.getProgress();
+    }
+
+    @Override
+    protected int getMaxProgress() {
+        return this.workableHandler.getMaxProgress();
     }
 
     @Override

@@ -6,11 +6,7 @@ import codechicken.lib.vec.Matrix4;
 import com.cleanroommc.modularui.api.drawable.IKey;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.UISettings;
-import com.cleanroommc.modularui.value.sync.BooleanSyncValue;
-import com.cleanroommc.modularui.value.sync.DoubleSyncValue;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
-import com.cleanroommc.modularui.widgets.ProgressWidget;
-import com.cleanroommc.modularui.widgets.ToggleButton;
 import com.cleanroommc.modularui.widgets.layout.Flow;
 import com.cleanroommc.modularui.widgets.layout.Grid;
 import com.cleanroommc.modularui.widgets.slot.ItemSlot;
@@ -31,7 +27,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -91,14 +86,9 @@ public class MetaTileEntityChiselWorkbench extends TJATieredWorkableMetaTileEnti
 
     @Override
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
-        syncManager.syncValue("progress", new DoubleSyncValue(() -> this.workableHandler.getProgress() == 0 ? 0 :
-                1.0 * this.workableHandler.getProgress() / this.workableHandler.getMaxProgress()));
-        syncManager.syncValue("item_auto_output", new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput));
         syncManager.registerSlotGroup(new SlotGroup("item_input", 2, 1, true));
 
-        return ModularPanel.defaultPanel("chisel_workbench.gui", 176, 166)
-                .child(IKey.lang(this.getMetaFullName()).asWidget()
-                        .pos(7, 5))
+        return super.buildUI(data, syncManager, settings)
                 .child(Flow.row()
                         .pos(16, 22)
                         .size(54, 18)
@@ -113,28 +103,15 @@ public class MetaTileEntityChiselWorkbench extends TJATieredWorkableMetaTileEnti
                                 .slot(new ModularSlot(this.exportItems, i)
                                         .canPut(false))))
                 .child(new GhostCircuitSlotWidget()
-                        .pos(133, 62)
+                        .pos(7, 62)
                         .background(GTGuiTextures.SLOT, GTGuiTextures.INT_CIRCUIT_OVERLAY)
+                        .addTooltipLine(IKey.lang("gregtech.gui.configurator_slot.tooltip"))
                         .slot(this.circuitSlot, 0))
                 .child(new GhostCircuitSlotWidget()
-                        .pos(151, 62)
+                        .pos(25, 62)
                         .background(GTGuiTextures.SLOT, GTGuiTextures.INT_CIRCUIT_OVERLAY)
-                        .slot(this.circuitSlot1, 0))
-                .child(new ToggleButton()
-                        .pos(7, 62)
-                        .overlay(GTGuiTextures.BUTTON_ITEM_OUTPUT)
-                        .addTooltip(false, IKey.lang("gregtech.gui.item_auto_output.tooltip.disabled"))
-                        .addTooltip(true, IKey.lang("gregtech.gui.item_auto_output.tooltip.enabled"))
-                        .addTooltipLine(IKey.lang("tja.machine.universal.auto_output")
-                                .style(TextFormatting.GRAY))
-                        .syncHandler("item_auto_output"))
-                .child(new ProgressWidget()
-                        .leftRel(0.5f)
-                        .topRelAnchor(0.25f, 0.5f)
-                        .size(22)
-                        .texture(GTGuiTextures.PROGRESS_BAR_ARROW, 22)
-                        .syncHandler("progress"))
-                .bindPlayerInventory();
+                        .addTooltipLine(IKey.lang("gregtech.gui.configurator_slot.tooltip"))
+                        .slot(this.circuitSlot1, 0));
     }
 
     @Override
@@ -170,6 +147,16 @@ public class MetaTileEntityChiselWorkbench extends TJATieredWorkableMetaTileEnti
         super.readFromNBT(data);
         this.circuitSlot.read(data.getCompoundTag("ghostCircuit"));
         this.circuitSlot1.read(data.getCompoundTag("ghostCircuit1"));
+    }
+
+    @Override
+    protected int getProgress() {
+        return this.workableHandler.getProgress();
+    }
+
+    @Override
+    protected int getMaxProgress() {
+        return this.workableHandler.getMaxProgress();
     }
 
     @Override

@@ -3,15 +3,10 @@ package tja.machines.singleblocks;
 import codechicken.lib.render.CCRenderState;
 import codechicken.lib.render.pipeline.IVertexOperation;
 import codechicken.lib.vec.Matrix4;
-import com.cleanroommc.modularui.api.drawable.IKey;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.UISettings;
-import com.cleanroommc.modularui.value.sync.BooleanSyncValue;
-import com.cleanroommc.modularui.value.sync.DoubleSyncValue;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.cleanroommc.modularui.widgets.ProgressWidget;
-import com.cleanroommc.modularui.widgets.TextWidget;
-import com.cleanroommc.modularui.widgets.ToggleButton;
 import com.cleanroommc.modularui.widgets.slot.ItemSlot;
 import com.cleanroommc.modularui.widgets.slot.ModularSlot;
 import com.cleanroommc.modularui.widgets.slot.SlotGroup;
@@ -24,7 +19,6 @@ import gregtech.client.renderer.texture.Textures;
 import gregtech.core.sound.GTSoundEvents;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
-import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.items.IItemHandlerModifiable;
@@ -66,39 +60,19 @@ public class MetaTileEntityFluidSampler extends TJATieredWorkableMetaTileEntity 
 
     @Override
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
-        syncManager.syncValue("progress", new DoubleSyncValue(() -> this.workableHandler.getProgress() == 0 ? 0 :
-                1.0 * this.workableHandler.getProgress() / this.workableHandler.getMaxProgress()));
-        syncManager.syncValue("item_auto_output", new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput));
         syncManager.registerSlotGroup(new SlotGroup("item_input", 1, 1, true));
 
-        return ModularPanel.defaultPanel("mte.fluid_sampler")
-                .child(new TextWidget<>(IKey.lang(this.getMetaFullName()))
-                        .pos(7, 5))
-                .child(new ProgressWidget()
-                        .leftRel(0.5f)
-                        .topRelAnchor(0.25f, 0.5f)
-                        .size(22)
-                        .texture(GTGuiTextures.PROGRESS_BAR_ARROW, 22)
-                        .syncHandler("progress"))
+        return super.buildUI(data, syncManager, settings)
                 .child(new ItemSlot()
-                        .leftRel(0.3f)
+                        .leftRel(0.2f)
                         .topRelAnchor(0.25f, 0.5f)
                         .slot(new ModularSlot(this.importItems, 0)
                                 .slotGroup("item_input")))
                 .child(new ItemSlot()
-                        .leftRel(0.7f)
+                        .leftRel(0.6f)
                         .topRelAnchor(0.25f, 0.5f)
                         .slot(new ModularSlot(this.exportItems, 0)
-                                .canPut(false)))
-                .child(new ToggleButton()
-                        .pos(7, 62)
-                        .overlay(GTGuiTextures.BUTTON_ITEM_OUTPUT)
-                        .addTooltip(false, IKey.lang("gregtech.gui.item_auto_output.tooltip.disabled"))
-                        .addTooltip(true, IKey.lang("gregtech.gui.item_auto_output.tooltip.enabled"))
-                        .addTooltipLine(IKey.lang("tja.machine.universal.auto_output")
-                                .style(TextFormatting.GRAY))
-                        .syncHandler("item_auto_output"))
-                .bindPlayerInventory();
+                                .canPut(false)));
     }
 
     @Override
@@ -111,6 +85,16 @@ public class MetaTileEntityFluidSampler extends TJATieredWorkableMetaTileEntity 
             Textures.ITEM_OUTPUT_OVERLAY.renderSided(this.getOutputFacing(), renderState, translation, pipeline);
         if (this.isAutoOutputFluids())
             Textures.FLUID_OUTPUT_OVERLAY.renderSided(this.getOutputFacing(), renderState, translation, pipeline);
+    }
+
+    @Override
+    protected int getProgress() {
+        return this.workableHandler.getProgress();
+    }
+
+    @Override
+    protected int getMaxProgress() {
+        return this.workableHandler.getMaxProgress();
     }
 
     @Override

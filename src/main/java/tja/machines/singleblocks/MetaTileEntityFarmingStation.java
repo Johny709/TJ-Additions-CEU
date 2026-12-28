@@ -47,7 +47,6 @@ import net.minecraft.network.PacketBuffer;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
 import net.minecraft.util.math.BlockPos;
-import net.minecraft.util.text.TextFormatting;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.fluids.IFluidTank;
@@ -152,9 +151,8 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
 
     @Override
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
-        syncManager.syncValue("progress", new DoubleSyncValue(() -> this.workableHandler.getProgress() == 0 ? 0 :
+        syncManager.syncValue("progress_1", new DoubleSyncValue(() -> this.workableHandler.getProgress() == 0 ? 0 :
                 1.0 * this.workableHandler.getProgress() / this.workableHandler.getMaxProgress()));
-        syncManager.syncValue("item_auto_output", new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput));
         syncManager.syncValue("item_voiding", new BooleanSyncValue(this.workableHandler::isVoidOutputs, this.workableHandler::setVoidOutputs));
         syncManager.syncValue("render_box", new BooleanSyncValue(() -> this.playersSeeBoundingBox.contains(data.getPlayer().getUniqueID()),
                 bool -> this.setPlayerToSeeBoundingBox(bool, data.getPlayer().getUniqueID())));
@@ -162,9 +160,8 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
         syncManager.registerSlotGroup(new SlotGroup("fertilizer_input", 2, 2, true));
         syncManager.registerSlotGroup(new SlotGroup("seed_input", 2, 3, true));
 
-        return ModularPanel.defaultPanel("farming_station.gui", 176, 182)
-                .child(IKey.lang(this.getMetaFullName()).asWidget()
-                        .pos(7, 5))
+        return super.buildUI(data, syncManager, settings)
+                .height(182)
                 .child(new Grid()
                         .pos(7, 22)
                         .size(36, 54)
@@ -201,15 +198,7 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
                         .pos(105, 78)
                         .tank(this.waterTank))
                 .child(new ToggleButton()
-                        .pos(7, 78)
-                        .overlay(GTGuiTextures.BUTTON_ITEM_OUTPUT)
-                        .addTooltip(false, IKey.lang("gregtech.gui.item_auto_output.tooltip.disabled"))
-                        .addTooltip(true, IKey.lang("gregtech.gui.item_auto_output.tooltip.enabled"))
-                        .addTooltipLine(IKey.lang("tja.machine.universal.auto_output")
-                                .style(TextFormatting.GRAY))
-                        .syncHandler("item_auto_output"))
-                .child(new ToggleButton()
-                        .pos(133, 78)
+                        .pos(174, 78)
                         .overlay(GTGuiTextures.BOX_OVERLAY)
                         .addTooltipLine(IKey.lang("tja.machine.farming_station.harvest_area_box"))
                         .syncHandler("render_box"))
@@ -223,8 +212,7 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
                         .pos(77, 39)
                         .size(22)
                         .texture(GTGuiTextures.PROGRESS_BAR_ARROW, 22)
-                        .syncHandler("progress"))
-                .bindPlayerInventory();
+                        .syncHandler("progress_1"));
     }
 
     @Override

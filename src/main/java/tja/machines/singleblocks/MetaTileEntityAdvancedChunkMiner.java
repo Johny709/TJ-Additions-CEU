@@ -127,19 +127,17 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
 
     @Override
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
-        syncManager.syncValue("progress", new DoubleSyncValue(() -> this.workableHandler.getProgress() == 0 ? 0 :
+        syncManager.syncValue("progress_1", new DoubleSyncValue(() -> this.workableHandler.getProgress() == 0 ? 0 :
                 1.0 * this.workableHandler.getProgress() / this.workableHandler.getMaxProgress()));
         final StringSyncValue fluidName = new StringSyncValue(() -> this.importFluids.getTankAt(0).getFluid() != null ?
                 this.importFluids.getTankAt(0).getFluid().getLocalizedName() : "");
         syncManager.syncValue("fluid_name", fluidName);
-        final BooleanSyncValue renderBox = new BooleanSyncValue(() -> this.playersSeeBoundingBox.contains(data.getPlayer().getUniqueID()),
-                bool -> this.setPlayerToSeeBoundingBox(bool, data.getPlayer().getUniqueID()));
-        syncManager.syncValue("render_box", renderBox);
+        syncManager.syncValue("render_box", new BooleanSyncValue(() -> this.playersSeeBoundingBox.contains(data.getPlayer().getUniqueID()),
+                bool -> this.setPlayerToSeeBoundingBox(bool, data.getPlayer().getUniqueID())));
         syncManager.syncValue("reset", new BooleanSyncValue(this.workableHandler::isReset, this.workableHandler::setReset));
         syncManager.syncValue("done", new BooleanSyncValue(this.workableHandler::isDone, this.workableHandler::setDone));
         syncManager.syncValue("silktouch", new BooleanSyncValue(this.workableHandler::isSilkTouch, this.workableHandler::setSilkTouch));
         syncManager.syncValue("voiding_mode", new IntSyncValue(this::getVoidingModeInt, this::setVoidingMode));
-        syncManager.syncValue("item_auto_output", new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput));
         syncManager.syncValue("is_working", new BooleanSyncValue(this.workableHandler::isWorkingEnabled, this::setWorkingEnabled));
         syncManager.registerSlotGroup(new SlotGroup("item_input", 1, 1, true));
 
@@ -159,7 +157,8 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
                 filterPanel.openPanel();
         }));
         final Icon detail = GTGuiTextures.BUTTON_POWER_DETAIL.asIcon().size(18, 6).marginTop(24);
-        return ModularPanel.defaultPanel("advanced_chunk_miner.gui", 176, 186)
+        return super.buildUI(data, syncManager, settings)
+                .height(186)
                 .child(GTGuiTextures.DISPLAY.asWidget()
                         .pos(7, 6)
                         .size(81, 71))
@@ -167,7 +166,7 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
                         .pos(90, 33)
                         .size(22)
                         .texture(GTGuiTextures.PROGRESS_BAR_ARROW, 22)
-                        .syncHandler("progress"))
+                        .syncHandler("progress_1"))
                 .child(new GTFluidSlot()
                         .pos(69, 58)
                         .syncHandler(this.importFluids.getTankAt(0)))
@@ -201,7 +200,7 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
                                 .slot(new ModularSlot(this.exportItems, i)
                                         .canPut(false))))
                 .child(new ToggleButton()
-                        .pos(7, 82)
+                        .pos(174, 82)
                         .overlay(GTGuiTextures.BOX_OVERLAY)
                         .addTooltipLine(IKey.lang("tja.multiblock.advanced_large_miner.mining_area_bounding_box"))
                         .syncHandler("render_box"))
@@ -241,14 +240,6 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
                         .addTooltip(3, IKey.lang("gregtech.gui.multiblock_item_fluid_voiding"))
                         .syncHandler("voiding_mode"))
                 .child(new ToggleButton()
-                        .pos(133, 82)
-                        .overlay(GTGuiTextures.BUTTON_ITEM_OUTPUT)
-                        .addTooltip(false, IKey.lang("gregtech.gui.item_auto_output.tooltip.disabled"))
-                        .addTooltip(true, IKey.lang("gregtech.gui.item_auto_output.tooltip.enabled"))
-                        .addTooltipLine(IKey.lang("tja.machine.universal.auto_output")
-                                .style(TextFormatting.GRAY))
-                        .syncHandler("item_auto_output"))
-                .child(new ToggleButton()
                         .pos(151, 82)
                         .disableHoverBackground()
                         .overlay(true, detail, GTGuiTextures.BUTTON_POWER[1])
@@ -257,8 +248,7 @@ public class MetaTileEntityAdvancedChunkMiner extends TJATieredWorkableMetaTileE
                         .addTooltip(true, IKey.lang("tja.machine.universal.power_on"))
                         .addTooltipLine(IKey.lang("tja.machine.universal.power_toggle")
                                 .style(TextFormatting.GRAY))
-                        .syncHandler("is_working"))
-                .bindPlayerInventory();
+                        .syncHandler("is_working"));
     }
 
     private ModularPanel createFilterPanel(PanelSyncManager syncManager, IPanelHandler panelHandler) {
