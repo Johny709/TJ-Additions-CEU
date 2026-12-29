@@ -48,7 +48,6 @@ public class FarmingStationWorkableHandler extends AbstractWorkableHandler<IFarm
     private Harvester[] harvesters;
     private boolean initialized;
     private boolean outputTools;
-    private boolean voidOutputs;
     private boolean foundRecipe;
     private int fertilizerChance;
     private int outputIndex;
@@ -125,8 +124,9 @@ public class FarmingStationWorkableHandler extends AbstractWorkableHandler<IFarm
                 this.itemOutputs.set(i, TJAItemUtils.insertIntoItemHandler(this.handler.getImportItemInventory(), stack, false));
             }
         }
+        final boolean voidingMode = this.handler.getVoidingModeInt() == 1 || this.handler.getVoidingModeInt() == 3;
         for (int i = this.outputIndex; i < this.itemOutputs.size(); i++) {
-            if (this.voidOutputs || TJAItemUtils.insertIntoItemHandler(this.handler.getExportItemInventory(), this.itemOutputs.get(i), true).isEmpty()) {
+            if (voidingMode || TJAItemUtils.insertIntoItemHandler(this.handler.getExportItemInventory(), this.itemOutputs.get(i), true).isEmpty()) {
                 TJAItemUtils.insertIntoItemHandler(this.handler.getExportItemInventory(), this.itemOutputs.get(i), false);
                 this.outputIndex++;
             } else return false;
@@ -151,7 +151,6 @@ public class FarmingStationWorkableHandler extends AbstractWorkableHandler<IFarm
         data.setTag("outputList", outputList);
         data.setInteger("outputIndex", this.outputIndex);
         data.setBoolean("outputTools", this.outputTools);
-        data.setBoolean("voidOutputs", this.voidOutputs);
         return data;
     }
 
@@ -167,7 +166,6 @@ public class FarmingStationWorkableHandler extends AbstractWorkableHandler<IFarm
             this.itemType.put(stack.getItem(), stack);
         this.outputIndex = data.getInteger("outputIndex");
         this.outputTools = data.getBoolean("outputTools");
-        this.voidOutputs = data.getBoolean("voidOutputs");
     }
 
     @Override
@@ -192,17 +190,8 @@ public class FarmingStationWorkableHandler extends AbstractWorkableHandler<IFarm
         this.metaTileEntity.markDirty();
     }
 
-    public void setVoidOutputs(boolean voidOutputs) {
-        this.voidOutputs = voidOutputs;
-        this.metaTileEntity.markDirty();
-    }
-
     public boolean isOutputTools() {
         return this.outputTools;
-    }
-
-    public boolean isVoidOutputs() {
-        return this.voidOutputs;
     }
 
     private class Harvester {

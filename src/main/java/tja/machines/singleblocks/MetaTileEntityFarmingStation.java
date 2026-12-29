@@ -153,7 +153,6 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
         syncManager.syncValue("progress_1", new DoubleSyncValue(() -> this.workableHandler.getProgress() == 0 ? 0 :
                 1.0 * this.workableHandler.getProgress() / this.workableHandler.getMaxProgress()));
-        syncManager.syncValue("item_voiding", new BooleanSyncValue(this.workableHandler::isVoidOutputs, this.workableHandler::setVoidOutputs));
         syncManager.syncValue("render_box", new BooleanSyncValue(() -> this.playersSeeBoundingBox.contains(data.getPlayer().getUniqueID()),
                 bool -> this.setPlayerToSeeBoundingBox(bool, data.getPlayer().getUniqueID())));
         syncManager.registerSlotGroup(new SlotGroup("tool_input", 1, 1, true));
@@ -163,14 +162,14 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
         return super.buildUI(data, syncManager, settings)
                 .height(182)
                 .child(new Grid()
-                        .pos(7, 22)
+                        .pos(7, 20)
                         .size(36, 54)
                         .gridOfSizeWidth(this.seedInventory.getSlots(), 2, (x, y, i) -> new ItemSlot()
                                 .background(GTGuiTextures.SLOT, new ItemOverlayDrawable(Items.WHEAT_SEEDS))
                                 .slot(new ModularSlot(this.seedInventory, i)
                                         .slotGroup("seed_input"))))
                 .child(new Grid()
-                        .pos(105, 22)
+                        .pos(105, 20)
                         .size(64, 54)
                         .scrollable(new VerticalScrollData(false, 10) {{
                             this.setScrollSize(exportItems.getSlots() * 18 / 3);
@@ -179,7 +178,7 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
                                 .slot(new ModularSlot(this.exportItems, i)
                                         .canPut(false))))
                 .child(Flow.col()
-                        .pos(52, 22)
+                        .pos(52, 20)
                         .size(18, 54)
                         .children(this.toolInventory.getSlots(), i -> new ItemSlot()
                                 .background(GTGuiTextures.SLOT, new ItemOverlayDrawable(i == 0 ? Items.IRON_HOE
@@ -187,7 +186,7 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
                                 .slot(new ModularSlot(this.toolInventory, i)
                                         .slotGroup("tool_input"))))
                 .child(Flow.row()
-                        .pos(34, 69)
+                        .pos(34, 68)
                         .size(18, 36)
                         .children(this.fertilizerInventory.getSlots(), i -> new ItemSlot()
                                 .background(GTGuiTextures.SLOT,
@@ -195,21 +194,15 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
                                 .slot(new ModularSlot(this.fertilizerInventory, i)
                                         .slotGroup("fertilizer_input"))))
                 .child(new FluidSlot()
-                        .pos(105, 78)
+                        .pos(105, 77)
                         .tank(this.waterTank))
                 .child(new ToggleButton()
-                        .pos(174, 78)
+                        .pos(151, 77)
                         .overlay(GTGuiTextures.BOX_OVERLAY)
                         .addTooltipLine(IKey.lang("tja.machine.farming_station.harvest_area_box"))
                         .syncHandler("render_box"))
-                .child(new ToggleButton()
-                        .pos(151, 78)
-                        .overlay(GTGuiTextures.ITEM_VOID_OVERLAY)
-                        .addTooltip(false, IKey.lang("tja.machine.universal.toggle.item_voiding.disabled"))
-                        .addTooltip(true, IKey.lang("tja.machine.universal.toggle.item_voiding.enabled"))
-                        .syncHandler("item_voiding"))
                 .child(new ProgressWidget()
-                        .pos(77, 39)
+                        .pos(77, 37)
                         .size(22)
                         .texture(GTGuiTextures.PROGRESS_BAR_ARROW, 22)
                         .syncHandler("progress_1"));
