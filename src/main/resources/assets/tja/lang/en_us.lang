@@ -249,8 +249,8 @@ tja.machine.crafter.tooltip=§fClick§7 on recipe output slot to §aadd§7 to re
 
 tja.machine.farming_station.description=Plants and harvest in an area at 1 block iteration per tick for 1 harvester. §bAmount of Harvesters: %d.§7 Fortune can be applied on seed crops. Add tools for the §5Farming Station§7 to work,%n§aHoe: §7plants seeds and saplings. harvests seed crops.%n§aAxe: §7Chops down trees and leaves.%n§aShears: §7silk-touch harvest leaves and takes priority over axe.
 tja.machine.farming_station.fertilizer.tooltip=Has a §e%d%%§7 chance to apply fertilizer every block iteration.
-tja.machine.farming_station.tool_output.tooltip.enabled=Auto-output electric tools that have no power: §aTrue
-tja.machine.farming_station.tool_output.tooltip.disabled=Auto-output electric tools that have no power: §cFalse
+tja.machine.farming_station.tool_output.tooltip.enabled=Auto-output electric tools that have no power: §a[True]
+tja.machine.farming_station.tool_output.tooltip.disabled=Auto-output electric tools that have no power: §c[False]
 tja.machine.farming_station.harvest_area_box=Toggle to show the harvest area of this farming station in the world
 
 tja.multiblock.advanced_large_miner.description=More advanced version of §5Chunk Miner§7 with more stability and functions. §aMining level starts right below the miner. §eBlock filter checks on block. Ore dict filter checks on block drops. Both filter effects are combined, so set whitelist and blacklist carefully.
@@ -337,8 +337,8 @@ tja.machine.universal.toggle.fluid_voiding.disabled=Fluid Voiding: §c[False]
 tja.machine.universal.button.unavailable=Button Unavailable
 tja.machine.universal.button_item_output.unavailable=Auto Item Output Button Unavailable
 tja.machine.universal.button_fluid_output.unavailable=Auto Fluid Output Button Unavailable
-tja.machine.universal.button_void_items.unavailable=Void Items Button Unavailable
-tja.machine.universal.button_void_fluids.unavailable=Void Fluids Button Unavailable
+tja.machine.universal.button_void_items.unavailable=Item Voiding Button Unavailable
+tja.machine.universal.button_void_fluids.unavailable=Fluid Voiding Button Unavailable
 
 gregtech.multiblock.large_chemical_reactor.coil_bonus=Every coil after §6Cupronickel§7 reduces energy usage by §f5%%§7.
 

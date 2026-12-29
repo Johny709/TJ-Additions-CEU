@@ -139,7 +139,7 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
 
     @Override
     protected FluidTankList createImportFluidHandler() {
-        return this.waterTank == null ? super.createImportFluidHandler() : new FluidTankList(true, this.waterTank);
+        return new FluidTankList(true, this.waterTank);
     }
 
     @Override
@@ -155,6 +155,7 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
                 1.0 * this.workableHandler.getProgress() / this.workableHandler.getMaxProgress()));
         syncManager.syncValue("render_box", new BooleanSyncValue(() -> this.playersSeeBoundingBox.contains(data.getPlayer().getUniqueID()),
                 bool -> this.setPlayerToSeeBoundingBox(bool, data.getPlayer().getUniqueID())));
+        syncManager.syncValue("output_tools", new BooleanSyncValue(this.workableHandler::isOutputTools, this.workableHandler::setOutputTools));
         syncManager.registerSlotGroup(new SlotGroup("tool_input", 1, 1, true));
         syncManager.registerSlotGroup(new SlotGroup("fertilizer_input", 2, 2, true));
         syncManager.registerSlotGroup(new SlotGroup("seed_input", 2, 3, true));
@@ -193,6 +194,12 @@ public class MetaTileEntityFarmingStation extends TJATieredWorkableMetaTileEntit
                                         new ItemOverlayDrawable(TJAItemUtils.getItemStackFromName("minecraft:dye", 1, 15)))
                                 .slot(new ModularSlot(this.fertilizerInventory, i)
                                         .slotGroup("fertilizer_input"))))
+                .child(new ToggleButton()
+                        .pos(7, 77)
+                        .overlay(GTGuiTextures.ARROW_OUTPUT_OVERLAY)
+                        .addTooltip(false, IKey.lang("tja.machine.farming_station.tool_output.tooltip.disabled"))
+                        .addTooltip(true, IKey.lang("tja.machine.farming_station.tool_output.tooltip.enabled"))
+                        .syncHandler("output_tools"))
                 .child(new FluidSlot()
                         .pos(105, 77)
                         .tank(this.waterTank))
