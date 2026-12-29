@@ -4,6 +4,7 @@ import codechicken.lib.raytracer.CuboidRayTraceResult;
 import com.cleanroommc.modularui.api.drawable.IKey;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.UISettings;
+import com.cleanroommc.modularui.utils.Alignment;
 import com.cleanroommc.modularui.value.sync.BooleanSyncValue;
 import com.cleanroommc.modularui.value.sync.DoubleSyncValue;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
@@ -27,6 +28,7 @@ import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.items.ItemStackHandler;
 import tja.capability.IJEIRecipeUID;
+import tja.capability.TJADataCodes;
 import tja.capability.handler.IMachineHandler;
 
 import javax.annotation.Nonnull;
@@ -45,6 +47,8 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
     private boolean allowInputFromOutputSide;
     private boolean isItemAutoOutput;
     private boolean isFluidAutoOutput;
+    private boolean isVoidingItems;
+    private boolean isVoidingFluids;
 
     public TJATieredWorkableMetaTileEntity(ResourceLocation metaTileEntityId, int tier) {
         super(metaTileEntityId, tier);
@@ -80,23 +84,25 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
                 1.0 * this.getProgress() / this.getMaxProgress()));
         syncManager.syncValue("item_auto_output", new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput));
         syncManager.syncValue("fluid_auto_output", new BooleanSyncValue(this::isAutoOutputFluids, this::setFluidAutoOutput));
+        syncManager.syncValue("void_items", new BooleanSyncValue(this::isVoidingItems, this::setVoidingItems));
+        syncManager.syncValue("void_fluids", new BooleanSyncValue(this::isVoidingFluids, this::setVoidingFluids));
 
         return ModularPanel.defaultPanel(this.getMetaFullName() + ".gui", 200, 166)
                 .child(IKey.lang(this.getMetaFullName()).asWidget()
                         .pos(7, 5))
                 .child(Flow.col()
-                        .left(174)
-                        .bottom(7)
-                        .size(18, 54)
-                        .child(GTGuiTextures.GREGTECH_LOGO.asWidget()
-                                .bottom(0))
+                        .right(8).bottom(7)
+                        .size(18, 115)
+                        .mainAxisAlignment(Alignment.MainAxis.END)
+                        .crossAxisAlignment(Alignment.CrossAxis.START)
+                        .reverseLayout(true)
+                        .child(GTGuiTextures.GREGTECH_LOGO.asWidget())
                         .child(new ItemSlot()
-                                .bottom(22)
+                                .marginBottom(4)
                                 .background(GTGuiTextures.SLOT, GTGuiTextures.CHARGER_OVERLAY)
                                 .addTooltipLine(IKey.lang("gregtech.gui.charger_slot.tooltip"))
                                 .slot(this.chargerInventory, 0))
                         .childIf(this.exportFluids.getTanks() > 0, () -> new ToggleButton()
-                                .bottom(40)
                                 .overlay(GTGuiTextures.BUTTON_FLUID_OUTPUT)
                                 .addTooltip(false, IKey.lang("gregtech.gui.fluid_auto_output.tooltip.disabled"))
                                 .addTooltip(true, IKey.lang("gregtech.gui.fluid_auto_output.tooltip.enabled"))
@@ -104,11 +110,9 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
                                         .style(TextFormatting.GRAY))
                                 .syncHandler("fluid_auto_output"))
                         .childIf(this.exportFluids.getTanks() < 1, () -> new Widget<>()
-                                .bottom(40)
                                 .background(GTGuiTextures.SLOT, GTGuiTextures.BUTTON_X)
                                 .addTooltipLine(IKey.lang("tja.machine.universal.button_fluid_output.unavailable")))
                         .childIf(this.exportItems.getSlots() > 0, () -> new ToggleButton()
-                                .bottom(58)
                                 .overlay(GTGuiTextures.BUTTON_ITEM_OUTPUT)
                                 .addTooltip(false, IKey.lang("gregtech.gui.item_auto_output.tooltip.disabled"))
                                 .addTooltip(true, IKey.lang("gregtech.gui.item_auto_output.tooltip.enabled"))
@@ -116,9 +120,26 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
                                         .style(TextFormatting.GRAY))
                                 .syncHandler("item_auto_output"))
                         .childIf(this.exportItems.getSlots() < 1, () -> new Widget<>()
-                                .bottom(58)
                                 .background(GTGuiTextures.SLOT, GTGuiTextures.BUTTON_X)
-                                .addTooltipLine(IKey.lang("tja.machine.universal.button_item_output.unavailable"))))
+                                .addTooltipLine(IKey.lang("tja.machine.universal.button_item_output.unavailable")))
+                        .childIf(this.exportFluids.getTanks() > 0, () -> new ToggleButton()
+                                .marginBottom(4)
+                                .overlay(GTGuiTextures.FLUID_VOID_OVERLAY)
+                                .addTooltip(false, IKey.lang("tja.machine.universal.toggle.fluid_voiding.disabled"))
+                                .addTooltip(true, IKey.lang("tja.machine.universal.toggle.fluid_voiding.enabled"))
+                                .syncHandler("void_fluids"))
+                        .childIf(this.exportFluids.getTanks() < 1, () -> new Widget<>()
+                                .marginBottom(4)
+                                .background(GTGuiTextures.SLOT, GTGuiTextures.BUTTON_X)
+                                .addTooltipLine(IKey.lang("tja.machine.universal.button_void_fluids.unavailable")))
+                        .childIf(this.exportItems.getSlots() > 0, () -> new ToggleButton()
+                                .overlay(GTGuiTextures.ITEM_VOID_OVERLAY)
+                                .addTooltip(false, IKey.lang("tja.machine.universal.toggle.item_voiding.disabled"))
+                                .addTooltip(true, IKey.lang("tja.machine.universal.toggle.item_voiding.enabled"))
+                                .syncHandler("void_items"))
+                        .childIf(this.exportItems.getSlots() < 1, () -> new Widget<>()
+                                .background(GTGuiTextures.SLOT, GTGuiTextures.BUTTON_X)
+                                .addTooltipLine(IKey.lang("tja.machine.universal.button_void_items.unavailable"))))
                 .childIf(this.getMaxProgress() >= 0, () -> new ProgressWidget()
                         .leftRel(0.4f)
                         .topRelAnchor(0.25f, 0.5f)
@@ -174,6 +195,10 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
             this.setFluidAutoOutput(buf.readBoolean());
         } else if (dataId == GregtechDataCodes.UPDATE_IS_VOIDING) {
             this.setVoidingMode(buf.readInt());
+        } else if (dataId == TJADataCodes.VOIDING_ITEMS) {
+            this.setVoidingItems(buf.readBoolean());
+        } else if (dataId == TJADataCodes.VOIDING_FLUIDS) {
+            this.setVoidingFluids(buf.readBoolean());
         }
         this.scheduleRenderUpdate();
     }
@@ -186,6 +211,8 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
         buf.writeInt(this.outputFacing.getIndex());
         buf.writeBoolean(this.allowInputFromOutputSide);
         buf.writeInt(this.voidingMode.ordinal());
+        buf.writeBoolean(this.isVoidingItems);
+        buf.writeBoolean(this.isVoidingFluids);
     }
 
     @Override
@@ -196,6 +223,8 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
         this.outputFacing = EnumFacing.VALUES[buf.readInt()];
         this.allowInputFromOutputSide = buf.readBoolean();
         this.voidingMode = VoidingMode.values()[buf.readInt()];
+        this.isVoidingItems = buf.readBoolean();
+        this.isVoidingFluids = buf.readBoolean();
     }
 
     @Override
@@ -206,6 +235,8 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
         data.setBoolean("allowInputFromOutputSide", this.allowInputFromOutputSide);
         data.setInteger("outputFacing", this.outputFacing.getIndex());
         data.setInteger("voidingMode", this.voidingMode.ordinal());
+        data.setBoolean("voidingItems", this.isVoidingItems);
+        data.setBoolean("voidingFluids", this.isVoidingFluids);
         return data;
     }
 
@@ -217,6 +248,8 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
         this.allowInputFromOutputSide = data.getBoolean("allowInputFromOutputSide");
         this.outputFacing = EnumFacing.VALUES[data.getInteger("outputFacing")];
         this.voidingMode = VoidingMode.values()[data.getInteger("voidingMode")];
+        this.isVoidingItems = data.getBoolean("voidingItems");
+        this.isVoidingFluids = data.getBoolean("voidingFluids");
     }
 
     protected void setOutputFacing(EnumFacing outputFacing) {
@@ -230,8 +263,6 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
 
     protected void setItemAutoOutput(boolean isItemAutoOutput) {
         this.isItemAutoOutput = isItemAutoOutput;
-        final int voidingMode = this.isItemAutoOutput && this.isFluidAutoOutput ? 3 : this.isFluidAutoOutput ? 2 : this.isItemAutoOutput ? 1 : 0;
-        this.setVoidingMode(voidingMode);
         if (!this.getWorld().isRemote) {
             this.writeCustomData(GregtechDataCodes.UPDATE_AUTO_OUTPUT_ITEMS, buffer -> buffer.writeBoolean(isItemAutoOutput));
             this.markDirty();
@@ -240,10 +271,36 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
 
     protected void setFluidAutoOutput(boolean isFluidAutoOutput) {
         this.isFluidAutoOutput = isFluidAutoOutput;
-        final int voidingMode = this.isItemAutoOutput && this.isFluidAutoOutput ? 3 : this.isFluidAutoOutput ? 2 : this.isItemAutoOutput ? 1 : 0;
-        this.setVoidingMode(voidingMode);
         if (!this.getWorld().isRemote) {
             this.writeCustomData(GregtechDataCodes.UPDATE_AUTO_OUTPUT_FLUIDS, buffer -> buffer.writeBoolean(isFluidAutoOutput));
+            this.markDirty();
+        }
+    }
+
+    public void setVoidingItems(boolean isVoidingItems) {
+        this.isVoidingItems = isVoidingItems;
+        final int voidingMode = this.isVoidingItems && this.isVoidingFluids ? 3 : this.isVoidingFluids ? 2 : this.isVoidingItems ? 1 : 0;
+        this.setVoidingMode(voidingMode);
+        if (!this.getWorld().isRemote) {
+            this.writeCustomData(TJADataCodes.VOIDING_ITEMS, buffer -> buffer.writeBoolean(this.isVoidingItems));
+            this.markDirty();
+        }
+    }
+
+    public void setVoidingFluids(boolean isVoidingFluids) {
+        this.isVoidingFluids = isVoidingFluids;
+        final int voidingMode = this.isVoidingItems && this.isVoidingFluids ? 3 : this.isVoidingFluids ? 2 : this.isVoidingItems ? 1 : 0;
+        this.setVoidingMode(voidingMode);
+        if (!this.getWorld().isRemote) {
+            this.writeCustomData(TJADataCodes.VOIDING_FLUIDS, buffer -> buffer.writeBoolean(this.isVoidingFluids));
+            this.markDirty();
+        }
+    }
+
+    public void setVoidingMode(int voidingMode) {
+        this.voidingMode = VoidingMode.values()[voidingMode];
+        if (!this.getWorld().isRemote) {
+            this.writeCustomData(GregtechDataCodes.UPDATE_IS_VOIDING, buffer -> buffer.writeInt(this.voidingMode.ordinal()));
             this.markDirty();
         }
     }
@@ -278,6 +335,14 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
         return this.allowInputFromOutputSide;
     }
 
+    public boolean isVoidingItems() {
+        return this.isVoidingItems;
+    }
+
+    public boolean isVoidingFluids() {
+        return this.isVoidingFluids;
+    }
+
     public EnumFacing getOutputFacing() {
         return this.outputFacing;
     }
@@ -294,14 +359,6 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
     @Override
     public boolean isAutoOutputFluids() {
         return isFluidAutoOutput;
-    }
-
-    public void setVoidingMode(int voidingMode) {
-        this.voidingMode = VoidingMode.values()[voidingMode];
-        if (this.getWorld().isRemote) {
-            this.writeCustomData(GregtechDataCodes.UPDATE_IS_VOIDING, buffer -> buffer.writeInt(this.voidingMode.ordinal()));
-            this.markDirty();
-        }
     }
 
     @Override

@@ -96,7 +96,7 @@ public class MetaTileEntityNamingMachine extends TJATieredWorkableMetaTileEntity
                                 .slot(new ModularSlot(this.exportItems, i)
                                         .canPut(false))))
                 .child(new TextFieldWidget()
-                        .pos(7, 62)
+                        .pos(7, 61)
                         .size(162, 18)
                         .autoUpdateOnChange(true)
                         .value(new StringSyncValue(this::getName, this::setName)));

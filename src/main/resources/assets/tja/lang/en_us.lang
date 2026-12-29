@@ -332,8 +332,13 @@ tja.machine.universal.slot_amount.item=Set stack size in slot %s
 tja.machine.universal.slot_amount.fluid=Set fluid amount in slot %s
 tja.machine.universal.toggle.item_voiding.enabled=Item Voiding: §a[True]
 tja.machine.universal.toggle.item_voiding.disabled=Item Voiding: §c[False]
+tja.machine.universal.toggle.fluid_voiding.enabled=Fluid Voiding: §a[True]
+tja.machine.universal.toggle.fluid_voiding.disabled=Fluid Voiding: §c[False]
+tja.machine.universal.button.unavailable=Button Unavailable
 tja.machine.universal.button_item_output.unavailable=Auto Item Output Button Unavailable
 tja.machine.universal.button_fluid_output.unavailable=Auto Fluid Output Button Unavailable
+tja.machine.universal.button_void_items.unavailable=Void Items Button Unavailable
+tja.machine.universal.button_void_fluids.unavailable=Void Fluids Button Unavailable
 
 gregtech.multiblock.large_chemical_reactor.coil_bonus=Every coil after §6Cupronickel§7 reduces energy usage by §f5%%§7.
 
