@@ -8,6 +8,7 @@ public final class TJAMetaItems {
     public static MetaItem<?>.MetaValueItem CREATIVE_ENERGY_COVER;
     public static MetaItem<?>.MetaValueItem CREATIVE_ITEM_COVER;
     public static MetaItem<?>.MetaValueItem CREATIVE_FLUID_COVER;
+    public static MetaItem<?>.MetaValueItem VOID_ITEM_COVER;
 
     public static MetaItem<?>.MetaValueItem MIXED_METAL_INGOT;
     public static MetaItem<?>.MetaValueItem ADVANCED_ALLOY_PLATE;

@@ -47,6 +47,8 @@ public final class TJATextures {
     public static final TJASimpleOverlayRenderer NAME_TAG = new TJASimpleOverlayRenderer("minecraft", "items/name_tag");
     public static final TJASimpleOverlayRenderer FISHING_ROD = new TJASimpleOverlayRenderer("minecraft", "items/fishing_rod_uncast");
     public static final TJASimpleOverlayRenderer CRAFTER = new TJASimpleOverlayRenderer(TJA.MOD_ID, "blocks/overlay/crafter_overlay");
+    public static final TJASimpleOverlayRenderer OUTSIDE_OVERLAY_BASE = new TJASimpleOverlayRenderer(TJA.MOD_ID, "blocks/cover/outside_overlay_base");
+    public static final TJASimpleOverlayRenderer VOID_ITEM_COVER_OVERLAY = new TJASimpleOverlayRenderer(TJA.MOD_ID, "blocks/cover/void_item_cover_overlay");
     public static final TJAOrientedOverlayRenderer PRINTER_OVERLAY = new TJAOrientedOverlayRenderer(TJA.MOD_ID, "overlay/printer", TJAOverlayFace.FRONT);
 
     @SideOnly(Side.CLIENT)
