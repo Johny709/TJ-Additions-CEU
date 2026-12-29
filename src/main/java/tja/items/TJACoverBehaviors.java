@@ -13,6 +13,7 @@ public final class TJACoverBehaviors {
         CoverBehaviors.registerBehavior(resource("creative_item_cover"), TJAMetaItems.CREATIVE_ITEM_COVER, CoverCreativeItem::new);
         CoverBehaviors.registerBehavior(resource("creative_fluid_cover"), TJAMetaItems.CREATIVE_FLUID_COVER, CoverCreativeFluid::new);
         CoverBehaviors.registerBehavior(resource("void_item_cover"), TJAMetaItems.VOID_ITEM_COVER, VoidItemCover::new);
+        CoverBehaviors.registerBehavior(resource("advanced_void_item_cover"), TJAMetaItems.VOID_ADVANCED_ITEM_COVER, VoidAdvancedItemCover::new);
     }
 
     private static ResourceLocation resource(String path) {
