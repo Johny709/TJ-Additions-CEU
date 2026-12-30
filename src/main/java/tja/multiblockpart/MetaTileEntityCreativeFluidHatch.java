@@ -4,12 +4,10 @@ import codechicken.lib.render.CCRenderState;
 import codechicken.lib.render.pipeline.IVertexOperation;
 import codechicken.lib.vec.Matrix4;
 import com.cleanroommc.modularui.api.IPanelHandler;
-import com.cleanroommc.modularui.api.drawable.IKey;
 import com.cleanroommc.modularui.drawable.GuiTextures;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.UISettings;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
-import com.cleanroommc.modularui.widgets.TextWidget;
 import gregtech.api.GTValues;
 import gregtech.api.capability.impl.FluidTankList;
 import gregtech.api.capability.impl.GhostCircuitItemStackHandler;
@@ -40,8 +38,10 @@ import tja.TJAValues;
 import tja.integration.ae2.IFluidConfigSetter;
 import tja.mui.MUIUtils;
 import tja.mui.sync.SelectionWidgetGroupSH;
+import tja.mui.sync.TJALabelSH;
 import tja.mui.sync.TJAPhantomFluidSlotSH;
 import tja.mui.widget.SelectionWidgetGroup;
+import tja.mui.widget.TJALabelWidget;
 import tja.mui.widget.TJAPhantomFluidSlotWidget;
 import tja.textures.TJATextures;
 
@@ -121,6 +121,7 @@ public class MetaTileEntityCreativeFluidHatch extends MetaTileEntityMultiblockNo
 
     @Override
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
+        syncManager.syncValue("machine_label", new TJALabelSH());
         final SelectionWidgetGroupSH selectionWidgetGroupSH = new SelectionWidgetGroupSH();
         syncManager.syncValue("selection", selectionWidgetGroupSH);
 
@@ -132,8 +133,13 @@ public class MetaTileEntityCreativeFluidHatch extends MetaTileEntityMultiblockNo
                 fluidConfig.openPanel();
         });
         return ModularPanel.defaultPanel("creative_fluid_hatch.gui", 196, 184)
-                .child(new TextWidget<>(IKey.lang(this.getMetaFullName()))
-                        .pos(7, 5))
+                .child(new TJALabelWidget()
+                        .pos(7, -18)
+                        .size(162, 18)
+                        .background(GTGuiTextures.BUTTON)
+                        .setLocale(this.getMetaFullName())
+                        .setItemLabel(this.getStackForm())
+                        .syncHandler("machine_label"))
                 .child(new SelectionWidgetGroup()
                         .pos(43, 24)
                         .size(72, 72)

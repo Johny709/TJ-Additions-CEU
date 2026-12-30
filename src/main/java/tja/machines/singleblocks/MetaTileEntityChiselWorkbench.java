@@ -150,6 +150,11 @@ public class MetaTileEntityChiselWorkbench extends TJATieredWorkableMetaTileEnti
     }
 
     @Override
+    public String getRecipeUid() {
+        return "chisel.chiseling";
+    }
+
+    @Override
     protected int getProgress() {
         return this.workableHandler.getProgress();
     }

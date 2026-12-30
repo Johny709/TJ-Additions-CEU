@@ -36,6 +36,8 @@ import net.minecraftforge.common.capabilities.Capability;
 import tja.integration.ae2.ITIckSetter;
 import tja.mui.MUIUtils;
 import tja.mui.TJAGuiTextures;
+import tja.mui.sync.TJALabelSH;
+import tja.mui.widget.TJALabelWidget;
 import tja.textures.TJATextures;
 
 import javax.annotation.Nonnull;
@@ -77,6 +79,7 @@ public class VoidEnergyCover extends CoverBase implements ITickable, CoverWithUI
 
     @Override
     public ModularPanel buildUI(SidedPosGuiData data, PanelSyncManager syncManager, UISettings settings) {
+        syncManager.syncValue("machine_label", new TJALabelSH());
         final LongSyncValue energyStored = new LongSyncValue(this.energyContainer::getEnergyStored);
         syncManager.syncValue("energy_stored", energyStored);
         final LongSyncValue energyCapacity = new LongSyncValue(this.energyContainer::getEnergyCapacity);
@@ -96,6 +99,13 @@ public class VoidEnergyCover extends CoverBase implements ITickable, CoverWithUI
                 tickPanel.openPanel();
         }));
         return ModularPanel.defaultPanel(this.getPickItem().getDisplayName() + ".gui", 200, 169)
+                .child(new TJALabelWidget()
+                        .pos(7, -18)
+                        .size(162, 18)
+                        .background(GTGuiTextures.BUTTON)
+                        .setLocale(this.getName())
+                        .setItemLabel(this.getPickItem())
+                        .syncHandler("machine_label"))
                 .child(new ProgressWidget()
                         .pos(7,7)
                         .size(162, 54)
@@ -171,6 +181,10 @@ public class VoidEnergyCover extends CoverBase implements ITickable, CoverWithUI
         if (capability == GregtechTileCapabilities.CAPABILITY_WORKABLE)
             return GregtechTileCapabilities.CAPABILITY_WORKABLE.cast(this);
         return null;
+    }
+
+    public String getName() {
+        return "metaitem.void_energy_cover.name";
     }
 
     private void onReset(boolean reset) {

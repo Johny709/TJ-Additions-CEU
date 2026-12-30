@@ -42,7 +42,9 @@ import tja.integration.ae2.ITIckSetter;
 import tja.items.handlers.LargeItemStackHandler;
 import tja.mui.MUIUtils;
 import tja.mui.TJAGuiTextures;
+import tja.mui.sync.TJALabelSH;
 import tja.mui.sync.TJAPhantomItemSlotSH;
+import tja.mui.widget.TJALabelWidget;
 import tja.mui.widget.TJAPhantomItemSlotWidget;
 import tja.textures.TJATextures;
 import tja.util.map.Strategies;
@@ -88,6 +90,7 @@ public class VoidItemCover extends CoverBase implements ITickable, CoverWithUI, 
 
     @Override
     public ModularPanel buildUI(SidedPosGuiData data, PanelSyncManager syncManager, UISettings settings) {
+        syncManager.syncValue("machine_label", new TJALabelSH());
         syncManager.syncValue("working", new BooleanSyncValue(this::isWorkingEnabled, this::setWorkingEnabled));
         syncManager.syncValue("reset", new BooleanSyncValue(() -> false, this::onReset));
 
@@ -101,6 +104,13 @@ public class VoidItemCover extends CoverBase implements ITickable, CoverWithUI, 
                 tickPanel.openPanel();
         }));
         return ModularPanel.defaultPanel(this.getPickItem().getDisplayName() + ".gui", 200, 169)
+                .child(new TJALabelWidget()
+                        .pos(7, -18)
+                        .size(162, 18)
+                        .background(GTGuiTextures.BUTTON)
+                        .setLocale(this.getName())
+                        .setItemLabel(this.getPickItem())
+                        .syncHandler("machine_label"))
                 .childIf(this.slotAmount() == 9, () -> new Grid()
                         .pos(72, 8)
                         .size(54)
@@ -187,6 +197,10 @@ public class VoidItemCover extends CoverBase implements ITickable, CoverWithUI, 
         if (capability == GregtechTileCapabilities.CAPABILITY_WORKABLE)
             return GregtechTileCapabilities.CAPABILITY_WORKABLE.cast(this);
         return null;
+    }
+
+    public String getName() {
+        return "metaitem.void_item_cover.name";
     }
 
     protected int slotAmount() {

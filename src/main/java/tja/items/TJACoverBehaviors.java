@@ -8,10 +8,10 @@ import tja.items.covers.*;
 public final class TJACoverBehaviors {
 
     public static void init() {
-        CoverBehaviors.registerBehavior(resource("supra_solar_panel"), TJAMetaItems.SUPRA_SOLAR_PANEL, CoverSupraSolarPanel::new);
-        CoverBehaviors.registerBehavior(resource("creative_energy_cover"), TJAMetaItems.CREATIVE_ENERGY_COVER, CoverCreativeEnergy::new);
-        CoverBehaviors.registerBehavior(resource("creative_item_cover"), TJAMetaItems.CREATIVE_ITEM_COVER, CoverCreativeItem::new);
-        CoverBehaviors.registerBehavior(resource("creative_fluid_cover"), TJAMetaItems.CREATIVE_FLUID_COVER, CoverCreativeFluid::new);
+        CoverBehaviors.registerBehavior(resource("supra_solar_panel"), TJAMetaItems.SUPRA_SOLAR_PANEL, SupraSolarPanelCover::new);
+        CoverBehaviors.registerBehavior(resource("creative_energy_cover"), TJAMetaItems.CREATIVE_ENERGY_COVER, CreativeEnergyCover::new);
+        CoverBehaviors.registerBehavior(resource("creative_item_cover"), TJAMetaItems.CREATIVE_ITEM_COVER, CreativeItemCover::new);
+        CoverBehaviors.registerBehavior(resource("creative_fluid_cover"), TJAMetaItems.CREATIVE_FLUID_COVER, CreativeFluidCover::new);
         CoverBehaviors.registerBehavior(resource("void_item_cover"), TJAMetaItems.VOID_ITEM_COVER, VoidItemCover::new);
         CoverBehaviors.registerBehavior(resource("void_fluid_cover"), TJAMetaItems.VOID_FLUID_COVER, VoidFluidCover::new);
         CoverBehaviors.registerBehavior(resource("void_energy_cover"), TJAMetaItems.VOID_ENERGY_COVER, VoidEnergyCover::new);

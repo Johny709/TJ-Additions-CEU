@@ -41,8 +41,10 @@ import tja.integration.ae2.IFluidConfigSetter;
 import tja.integration.ae2.ITIckSetter;
 import tja.mui.MUIUtils;
 import tja.mui.sync.SelectionWidgetGroupSH;
+import tja.mui.sync.TJALabelSH;
 import tja.mui.sync.TJAPhantomFluidSlotSH;
 import tja.mui.widget.SelectionWidgetGroup;
+import tja.mui.widget.TJALabelWidget;
 import tja.mui.widget.TJAPhantomFluidSlotWidget;
 import tja.textures.TJATextures;
 
@@ -51,7 +53,7 @@ import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-public class CoverCreativeFluid extends CoverBase implements ITickable, CoverWithUI, IWorkable, ITIckSetter, IFluidConfigSetter {
+public class CreativeFluidCover extends CoverBase implements ITickable, CoverWithUI, IWorkable, ITIckSetter, IFluidConfigSetter {
 
     private final FluidTankList fluidFilter = new FluidTankList(true, IntStream.range(0, 9)
             .mapToObj(i -> new FluidTank(Integer.MAX_VALUE))
@@ -60,7 +62,7 @@ public class CoverCreativeFluid extends CoverBase implements ITickable, CoverWit
     private boolean isWorking;
     private int speed = 1;
 
-    public CoverCreativeFluid(@Nonnull CoverDefinition definition, @Nonnull CoverableView coverableView, @Nonnull EnumFacing attachedSide) {
+    public CreativeFluidCover(@Nonnull CoverDefinition definition, @Nonnull CoverableView coverableView, @Nonnull EnumFacing attachedSide) {
         super(definition, coverableView, attachedSide);
         this.fluidHandler = coverableView.getCapability(CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY, attachedSide);
     }
@@ -80,6 +82,7 @@ public class CoverCreativeFluid extends CoverBase implements ITickable, CoverWit
 
     @Override
     public ModularPanel buildUI(SidedPosGuiData guiData, PanelSyncManager syncManager, UISettings settings) {
+        syncManager.syncValue("machine_label", new TJALabelSH());
         syncManager.syncValue("is_working", new BooleanSyncValue(() -> this.isWorking, this::setWorking));
         final SelectionWidgetGroupSH selectionWidgetGroupSH = new SelectionWidgetGroupSH();
         syncManager.syncValue("selection", selectionWidgetGroupSH);
@@ -101,8 +104,13 @@ public class CoverCreativeFluid extends CoverBase implements ITickable, CoverWit
                 fluidConfig.openPanel();
         });
         return ModularPanel.defaultPanel("creative_fluid_cover_gui", 200, 187)
-                .child(IKey.str(this.getDefinition().getDropItemStack().getDisplayName()).asWidget()
-                        .pos(7, 5))
+                .child(new TJALabelWidget()
+                        .pos(7, -18)
+                        .size(162, 18)
+                        .background(GTGuiTextures.BUTTON)
+                        .setLocale("metaitem.creative_fluid_cover.name")
+                        .setItemLabel(this.getPickItem())
+                        .syncHandler("machine_label"))
                 .child(new SelectionWidgetGroup()
                         .pos(61, 25)
                         .size(54)

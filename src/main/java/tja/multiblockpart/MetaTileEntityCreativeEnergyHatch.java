@@ -37,6 +37,8 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import tja.TJAValues;
 import tja.mui.MUIUtils;
+import tja.mui.sync.TJALabelSH;
+import tja.mui.widget.TJALabelWidget;
 import tja.textures.TJATextures;
 
 import javax.annotation.Nonnull;
@@ -90,26 +92,34 @@ public class MetaTileEntityCreativeEnergyHatch extends MetaTileEntityMultiblockP
     }
 
     @Override
-    public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData metaTileEntityGuiData, PanelSyncManager panelSyncManager, UISettings uiSettings) {
-        panelSyncManager.syncValue("energy_bar", new DoubleSyncValue(() -> this.energyContainer.getEnergyCapacity() == 0 ? 0 :
+    public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData metaTileEntityGuiData, PanelSyncManager syncManager, UISettings settings) {
+        syncManager.syncValue("machine_label", new TJALabelSH());
+        syncManager.syncValue("energy_bar", new DoubleSyncValue(() -> this.energyContainer.getEnergyCapacity() == 0 ? 0 :
                 1.0 * this.energyContainer.getEnergyStored() / this.energyContainer.getEnergyCapacity()));
-        panelSyncManager.syncValue("energy_stored", new StringSyncValue(() -> String.valueOf(this.energyStored), this::setEnergyStored));
-        panelSyncManager.syncValue("input_voltage", new StringSyncValue(() -> String.valueOf(this.inputVoltage), this::setInputVoltage));
-        panelSyncManager.syncValue("input_amps", new StringSyncValue(() -> String.valueOf(this.inputAmps), this::setInputAmps));
-        panelSyncManager.syncValue("divide_2_energy", new InteractionSyncHandler()
+        syncManager.syncValue("energy_stored", new StringSyncValue(() -> String.valueOf(this.energyStored), this::setEnergyStored));
+        syncManager.syncValue("input_voltage", new StringSyncValue(() -> String.valueOf(this.inputVoltage), this::setInputVoltage));
+        syncManager.syncValue("input_amps", new StringSyncValue(() -> String.valueOf(this.inputAmps), this::setInputAmps));
+        syncManager.syncValue("divide_2_energy", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData -> this.setEnergyStored(String.valueOf((double) this.energyStored / 2))));
-        panelSyncManager.syncValue("multiply_2_energy", new InteractionSyncHandler()
+        syncManager.syncValue("multiply_2_energy", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData -> this.setEnergyStored(String.valueOf((double) this.energyStored * 2))));
-        panelSyncManager.syncValue("divide_2_voltage", new InteractionSyncHandler()
+        syncManager.syncValue("divide_2_voltage", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData -> this.setInputVoltage(String.valueOf(this.inputVoltage / 2))));
-        panelSyncManager.syncValue("multiply_2_voltage", new InteractionSyncHandler()
+        syncManager.syncValue("multiply_2_voltage", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData -> this.setInputVoltage(String.valueOf(this.inputVoltage * 2))));
-        panelSyncManager.syncValue("divide_2_amps", new InteractionSyncHandler()
+        syncManager.syncValue("divide_2_amps", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData -> this.setInputAmps(String.valueOf(this.inputAmps / 2))));
-        panelSyncManager.syncValue("multiply_2_amps", new InteractionSyncHandler()
+        syncManager.syncValue("multiply_2_amps", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData -> this.setInputAmps(String.valueOf(this.inputAmps * 2))));
 
         return ModularPanel.defaultPanel("creative_energy_hatch.gui", 196, 180)
+                .child(new TJALabelWidget()
+                        .pos(7, -18)
+                        .size(162, 18)
+                        .background(GTGuiTextures.BUTTON)
+                        .setLocale(this.getMetaFullName())
+                        .setItemLabel(this.getStackForm())
+                        .syncHandler("machine_label"))
                 .child(new ProgressWidget()
                         .pos(7, 7)
                         .size(180, 19)

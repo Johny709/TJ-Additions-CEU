@@ -11,6 +11,7 @@ import mezz.jei.Internal;
 import mezz.jei.runtime.JeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
+import net.minecraft.client.renderer.GlStateManager;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
@@ -24,29 +25,41 @@ import java.util.Collections;
 
 public class TJALabelWidget extends Widget<TJALabelWidget> implements Interactable {
 
-    private int color = 0x404040;
-    private int offsetX;
-    private int tickCounter;
-    private int hoverTicks;
+    private ItemStack itemLabel;
+    private FluidStack fluidLabel;
+    private String recipeUid;
+    private String locale;
     private boolean slideAtEnd;
     private boolean canSlide = true;
     private boolean centered = true;
-    private ItemStack itemLabel;
-    private FluidStack fluidLabel;
+    private int color = 0xAAAAAA;
+    private int offsetX;
+    private int tickCounter;
+    private int hoverTicks;
+
+    public TJALabelWidget setRecipeUid(String recipeUid) {
+        this.recipeUid = recipeUid;
+        return this.getThis();
+    }
+
+    public TJALabelWidget setLocale(String locale) {
+        this.locale = locale;
+        return this.getThis();
+    }
 
     public TJALabelWidget setItemLabel(ItemStack itemLabel) {
         this.itemLabel = itemLabel;
-        return this;
+        return this.getThis();
     }
 
     public TJALabelWidget setFluidLabel(FluidStack fluidLabel) {
         this.fluidLabel = fluidLabel;
-        return this;
+        return this.getThis();
     }
 
     public TJALabelWidget setColor(int color) {
         this.color = color;
-        return this;
+        return this.getThis();
     }
 
     /**
@@ -54,7 +67,7 @@ public class TJALabelWidget extends Widget<TJALabelWidget> implements Interactab
      */
     public TJALabelWidget setCanSlide(boolean canSlide) {
         this.canSlide = canSlide;
-        return this;
+        return this.getThis();
     }
 
     /**
@@ -62,7 +75,7 @@ public class TJALabelWidget extends Widget<TJALabelWidget> implements Interactab
      */
     public TJALabelWidget setCentered(boolean centered) {
         this.centered = centered;
-        return this;
+        return this.getThis();
     }
 
     @Override
@@ -113,14 +126,14 @@ public class TJALabelWidget extends Widget<TJALabelWidget> implements Interactab
         super.draw(context, widgetTheme);
         int widthApplied = 3;
         final Area area = this.getArea();
-        final String locale = this.getSyncHandler().getLocale();
+        final String locale = this.getSyncHandler().getLocale() != null ? this.getSyncHandler().getLocale() : this.locale;
         final FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
         if (this.itemLabel != null) {
-            TJAGuiUtils.drawItemStack(3, 2, this.itemLabel, 1);
+            TJAGuiUtils.drawItemStack(0, 0, this.itemLabel, 1);
             widthApplied += 16;
         }
         if (this.fluidLabel != null) {
-            TJAGuiUtils.drawFluidForGui(this.fluidLabel, this.fluidLabel.amount, this.fluidLabel.amount, 0, 0, 18, 18);
+            TJAGuiUtils.drawFluidForGui(this.fluidLabel, this.fluidLabel.amount, this.fluidLabel.amount, widthApplied, 0, 18, 18);
             widthApplied += 18;
         }
         if (locale != null) {
@@ -130,7 +143,10 @@ public class TJALabelWidget extends Widget<TJALabelWidget> implements Interactab
             length -= this.offsetX;
             if (length < 0)
                 this.slideAtEnd = true;
-            Stencil.apply(() -> fontRenderer.drawString(locale, finalX, 6, this.color), widthApplied, 0, area.width - 22, area.height, context);
+            Stencil.apply(widthApplied, 0, area.width - 22, area.height, context);
+            GlStateManager.enableTexture2D();
+            fontRenderer.drawStringWithShadow(locale1, finalX, 6, this.color);
+            Stencil.remove();
         }
     }
 
@@ -138,10 +154,12 @@ public class TJALabelWidget extends Widget<TJALabelWidget> implements Interactab
     @Override
     public Result onMousePressed(int mouseButton) {
         if (this.isBelowMouse() && TJAValues.isModLoaded(TJAValues.JEI_MOD_ID)) {
-            final String uuid = this.getSyncHandler().getRecipeUid();
-            final JeiRuntime jeiRuntime = Internal.getRuntime();
-            if (jeiRuntime != null && uuid != null && !uuid.isEmpty()) {
-                jeiRuntime.getRecipesGui().showCategories(Collections.singletonList(uuid));
+            final String uuid = this.getSyncHandler().getRecipeUid() != null ? this.getSyncHandler().getRecipeUid() : this.recipeUid;
+            if (uuid != null && !uuid.isEmpty()) {
+                final JeiRuntime jeiRuntime = Internal.getRuntime();
+                if (jeiRuntime != null) {
+                    jeiRuntime.getRecipesGui().showCategories(Collections.singletonList(uuid));
+                }
             }
         }
         return Result.IGNORE;

@@ -25,11 +25,11 @@ import tja.textures.TJATextures;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-public class CoverCreativeEnergy extends CoverBase implements ITickable {
+public class CreativeEnergyCover extends CoverBase implements ITickable {
 
     private IEnergyContainer energyContainer;
 
-    public CoverCreativeEnergy(@Nonnull CoverDefinition definition, @Nonnull CoverableView coverableView, @Nonnull EnumFacing attachedSide) {
+    public CreativeEnergyCover(@Nonnull CoverDefinition definition, @Nonnull CoverableView coverableView, @Nonnull EnumFacing attachedSide) {
         super(definition, coverableView, attachedSide);
     }
 

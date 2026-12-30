@@ -62,7 +62,7 @@ public class TJALabelSH extends SyncHandler {
         }
         if (this.localeSupplier != null) {
             final String locale = this.localeSupplier.get();
-            if (this.locale == null || !this.locale.equals(locale)) {
+            if (locale != null && !locale.equals(this.locale)) {
                 this.locale = locale;
                 this.syncToClient(2, buffer -> buffer.writeString(this.locale));
             }

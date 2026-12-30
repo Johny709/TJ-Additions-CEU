@@ -51,6 +51,8 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import tja.TJAValues;
 import tja.integration.ae2.ITIckSetter;
 import tja.mui.MUIUtils;
+import tja.mui.sync.TJALabelSH;
+import tja.mui.widget.TJALabelWidget;
 import tja.textures.TJATextures;
 
 import javax.annotation.Nonnull;
@@ -122,6 +124,7 @@ public class MetaTileEntitySuperFluidHatch extends MetaTileEntityMultiblockNotif
 
     @Override
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
+        syncManager.syncValue("machine_label", new TJALabelSH());
         final BooleanSyncValue workingEnabled = new BooleanSyncValue(this::isWorkingEnabled, this::setWorkingEnabled);
         syncManager.syncValue("working_enabled", workingEnabled);
 
@@ -138,8 +141,13 @@ public class MetaTileEntitySuperFluidHatch extends MetaTileEntityMultiblockNotif
                 tickPanel.openPanel();
         }));
         return ModularPanel.defaultPanel("super_fluid_hatch.gui", 200, 145 + offsetY)
-                .child(IKey.lang(this.getMetaFullName()).asWidget()
-                        .pos(7, 5))
+                .child(new TJALabelWidget()
+                        .pos(7, -18)
+                        .size(162, 18)
+                        .background(GTGuiTextures.BUTTON)
+                        .setLocale(this.getMetaFullName())
+                        .setItemLabel(this.getStackForm())
+                        .syncHandler("machine_label"))
                 .child(new Grid()
                         .pos(offsetX, 18)
                         .size(Math.min(184, 4 + 18 * (this.getTier() + 1)), Math.min(180, 18 * (this.getTier() + 1)))

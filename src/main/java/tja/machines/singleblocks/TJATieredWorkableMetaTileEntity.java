@@ -30,6 +30,8 @@ import net.minecraftforge.items.ItemStackHandler;
 import tja.capability.IJEIRecipeUID;
 import tja.capability.TJADataCodes;
 import tja.capability.handler.IMachineHandler;
+import tja.mui.sync.TJALabelSH;
+import tja.mui.widget.TJALabelWidget;
 
 import javax.annotation.Nonnull;
 
@@ -80,6 +82,7 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
 
     @Override
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
+        syncManager.syncValue("machine_label", new TJALabelSH(this::getRecipeUid));
         syncManager.syncValue("progress", new DoubleSyncValue(() -> this.getMaxProgress() == 0 ? 0 :
                 1.0 * this.getProgress() / this.getMaxProgress()));
         syncManager.syncValue("item_auto_output", new BooleanSyncValue(this::isAutoOutputItems, this::setItemAutoOutput));
@@ -88,8 +91,13 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
         syncManager.syncValue("void_fluids", new BooleanSyncValue(this::isVoidingFluids, this::setVoidingFluids));
 
         return ModularPanel.defaultPanel(this.getMetaFullName() + ".gui", 200, 166)
-                .child(IKey.lang(this.getMetaFullName()).asWidget()
-                        .pos(7, 5))
+                .child(new TJALabelWidget()
+                        .pos(7, -18)
+                        .size(162, 18)
+                        .background(GTGuiTextures.BUTTON)
+                        .setLocale(this.getMetaFullName())
+                        .setItemLabel(this.getStackForm())
+                        .syncHandler("machine_label"))
                 .child(Flow.col()
                         .right(8).bottom(7)
                         .size(18, 115)

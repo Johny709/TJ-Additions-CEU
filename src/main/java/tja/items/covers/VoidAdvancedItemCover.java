@@ -120,6 +120,11 @@ public class VoidAdvancedItemCover extends VoidItemCover implements IItemConfigS
     }
 
     @Override
+    public String getName() {
+        return "metaitem.void_advanced_item_cover.name";
+    }
+
+    @Override
     protected int slotAmount() {
         return 16;
     }

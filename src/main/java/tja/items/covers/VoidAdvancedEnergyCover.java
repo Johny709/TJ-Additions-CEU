@@ -121,6 +121,11 @@ public class VoidAdvancedEnergyCover extends VoidEnergyCover implements IThrough
     }
 
     @Override
+    public String getName() {
+        return "metaitem.void_advanced_item_cover.name";
+    }
+
+    @Override
     public void setThroughput(double throughput) {
         this.throughput = (long) Math.max(0, Math.min(Long.MAX_VALUE, throughput));
         this.markAsDirty();

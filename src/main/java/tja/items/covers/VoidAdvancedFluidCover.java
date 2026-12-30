@@ -127,9 +127,9 @@ public class VoidAdvancedFluidCover extends VoidFluidCover implements IFluidConf
         this.voidMode = VoidMode.values()[tagCompound.getInteger("voidMode")];
     }
 
-    private void onReset(boolean reset) {
-        this.tickTime = 1;
-        this.markAsDirty();
+    @Override
+    public String getName() {
+        return "metaitem.void_advanced_fluid_cover.name";
     }
 
     @Override

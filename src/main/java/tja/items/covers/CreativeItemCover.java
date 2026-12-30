@@ -38,8 +38,10 @@ import tja.integration.ae2.ITIckSetter;
 import tja.items.handlers.LargeItemStackHandler;
 import tja.mui.MUIUtils;
 import tja.mui.sync.SelectionWidgetGroupSH;
+import tja.mui.sync.TJALabelSH;
 import tja.mui.sync.TJAPhantomItemSlotSH;
 import tja.mui.widget.SelectionWidgetGroup;
+import tja.mui.widget.TJALabelWidget;
 import tja.mui.widget.TJAPhantomItemSlotWidget;
 import tja.textures.TJATextures;
 import tja.util.TJAItemUtils;
@@ -49,14 +51,14 @@ import javax.annotation.Nonnull;
 import java.util.regex.Pattern;
 
 
-public class CoverCreativeItem extends CoverBase implements ITickable, CoverWithUI, IWorkable, ITIckSetter, IItemConfigSetter {
+public class CreativeItemCover extends CoverBase implements ITickable, CoverWithUI, IWorkable, ITIckSetter, IItemConfigSetter {
 
     private final LargeItemStackHandler itemFilter = new LargeItemStackHandler(9, Integer.MAX_VALUE);
     private final IItemHandler itemHandler;
     private boolean isWorking;
     private int speed = 1;
 
-    public CoverCreativeItem(@Nonnull CoverDefinition definition, @Nonnull CoverableView coverableView, @Nonnull EnumFacing attachedSide) {
+    public CreativeItemCover(@Nonnull CoverDefinition definition, @Nonnull CoverableView coverableView, @Nonnull EnumFacing attachedSide) {
         super(definition, coverableView, attachedSide);
         this.itemHandler = coverableView.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, attachedSide);
     }
@@ -76,6 +78,7 @@ public class CoverCreativeItem extends CoverBase implements ITickable, CoverWith
 
     @Override
     public ModularPanel buildUI(SidedPosGuiData guiData, PanelSyncManager syncManager, UISettings settings) {
+        syncManager.syncValue("machine_label", new TJALabelSH());
         syncManager.syncValue("is_working", new BooleanSyncValue(() -> this.isWorking, this::setWorking));
         final SelectionWidgetGroupSH selectionWidgetGroupSH = new SelectionWidgetGroupSH();
         syncManager.syncValue("selection", selectionWidgetGroupSH);
@@ -97,6 +100,13 @@ public class CoverCreativeItem extends CoverBase implements ITickable, CoverWith
                 itemConfig.openPanel();
         });
         return ModularPanel.defaultPanel("creative_item_cover_gui", 200, 187)
+                .child(new TJALabelWidget()
+                        .pos(7, -18)
+                        .size(162, 18)
+                        .background(GTGuiTextures.BUTTON)
+                        .setLocale("metaitem.creative_item_cover.name")
+                        .setItemLabel(this.getPickItem())
+                        .syncHandler("machine_label"))
                 .child(new SelectionWidgetGroup()
                         .pos(61, 25)
                         .size(54)

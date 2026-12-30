@@ -47,8 +47,10 @@ import org.apache.commons.lang3.tuple.Triple;
 import tja.capability.handler.IRecipeMapProvider;
 import tja.mui.sync.GTCraftingRecipeTransferSH;
 import tja.mui.sync.SlotDisplayWidgetSH;
+import tja.mui.sync.TJALabelSH;
 import tja.mui.widget.GTCraftingRecipeTransferWidget;
 import tja.mui.widget.SlotDisplayWidget;
+import tja.mui.widget.TJALabelWidget;
 import tja.recipes.CountableIngredient;
 import tja.recipes.RecipeUtils;
 import tja.textures.TJATextures;
@@ -93,6 +95,7 @@ public class MetaTileEntityCrafterHatch extends MetaTileEntityMultiblockNotifiab
 
     @Override
     public @Nonnull ModularPanel buildUI(MetaTileEntityGuiData data, PanelSyncManager syncManager, UISettings settings) {
+        syncManager.syncValue("machine_label", new TJALabelSH());
         syncManager.syncValue("clear_recipe", new InteractionSyncHandler()
                 .setOnMousePressed(mouseData -> {
                     this.clearCraftingResult();
@@ -101,8 +104,13 @@ public class MetaTileEntityCrafterHatch extends MetaTileEntityMultiblockNotifiab
         syncManager.syncValue("recipe_transfer", new GTCraftingRecipeTransferSH(this::setCraftingResult));
 
         return ModularPanel.defaultPanel("crafter_hatch.gui", 176, 156)
-                .child(IKey.lang(this.getMetaFullName()).asWidget()
-                        .pos(7, 5))
+                .child(new TJALabelWidget()
+                        .pos(7, -18)
+                        .size(162, 18)
+                        .background(GTGuiTextures.BUTTON)
+                        .setLocale(this.getMetaFullName())
+                        .setItemLabel(this.getStackForm())
+                        .syncHandler("machine_label"))
                 .child(new Grid()
                         .pos(7, 14)
                         .size(54, 54)

@@ -25,14 +25,14 @@ import tja.textures.TJATextures;
 import javax.annotation.Nonnull;
 import javax.annotation.Nullable;
 
-public class CoverSupraSolarPanel extends CoverBase implements ITickable {
+public class SupraSolarPanelCover extends CoverBase implements ITickable {
 
     private final BlockPos.MutableBlockPos skyPos = new BlockPos.MutableBlockPos();
     private IEnergyContainer energyContainer;
     private boolean canSeeSky;
     private long amps;
 
-    public CoverSupraSolarPanel(@Nonnull CoverDefinition definition, @Nonnull CoverableView coverableView, @Nonnull EnumFacing attachedSide) {
+    public SupraSolarPanelCover(@Nonnull CoverDefinition definition, @Nonnull CoverableView coverableView, @Nonnull EnumFacing attachedSide) {
         super(definition, coverableView, attachedSide);
     }
 
