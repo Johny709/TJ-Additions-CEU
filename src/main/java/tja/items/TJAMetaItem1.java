@@ -17,6 +17,7 @@ public class TJAMetaItem1 extends StandardMetaItem {
         TJAMetaItems.VOID_ITEM_COVER = this.addItem(4, "void_item_cover").addComponents(new VoidItemCoverBehavior());
         TJAMetaItems.VOID_FLUID_COVER = this.addItem(5, "void_fluid_cover").addComponents(new VoidFluidCoverBehavior());
         TJAMetaItems.VOID_ADVANCED_ITEM_COVER = this.addItem(7, "void_advanced_item_cover").addComponents(new VoidAdvancedItemCoverBehavior());
+        TJAMetaItems.VOID_ADVANCED_FLUID_COVER = this.addItem(8, "void_advanced_fluid_cover").addComponents(new VoidAdvancedFluidCoverBehavior());
     }
 
     @Override
