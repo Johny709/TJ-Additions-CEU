@@ -9,6 +9,7 @@ public final class TJAMetaItems {
     public static MetaItem<?>.MetaValueItem CREATIVE_ITEM_COVER;
     public static MetaItem<?>.MetaValueItem CREATIVE_FLUID_COVER;
     public static MetaItem<?>.MetaValueItem VOID_ITEM_COVER;
+    public static MetaItem<?>.MetaValueItem VOID_FLUID_COVER;
     public static MetaItem<?>.MetaValueItem VOID_ADVANCED_ITEM_COVER;
 
     public static MetaItem<?>.MetaValueItem MIXED_METAL_INGOT;

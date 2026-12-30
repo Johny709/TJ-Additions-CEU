@@ -50,6 +50,7 @@ public final class TJATextures {
     public static final TJASimpleOverlayRenderer OUTSIDE_OVERLAY_BASE = new TJASimpleOverlayRenderer(TJA.MOD_ID, "blocks/cover/outside_overlay_base");
     public static final TJASimpleOverlayRenderer INSIDE_OVERLAY_BASE = new TJASimpleOverlayRenderer(TJA.MOD_ID, "blocks/cover/inside_overlay_base");
     public static final TJASimpleOverlayRenderer VOID_ITEM_COVER_OVERLAY = new TJASimpleOverlayRenderer(TJA.MOD_ID, "blocks/cover/void_item_cover_overlay");
+    public static final TJASimpleOverlayRenderer VOID_FLUID_COVER_OVERLAY = new TJASimpleOverlayRenderer(TJA.MOD_ID, "blocks/cover/void_fluid_cover_overlay");
     public static final TJAOrientedOverlayRenderer PRINTER_OVERLAY = new TJAOrientedOverlayRenderer(TJA.MOD_ID, "overlay/printer", TJAOverlayFace.FRONT);
 
     @SideOnly(Side.CLIENT)
