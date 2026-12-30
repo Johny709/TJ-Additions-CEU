@@ -14,6 +14,7 @@ public final class TJACoverBehaviors {
         CoverBehaviors.registerBehavior(resource("creative_fluid_cover"), TJAMetaItems.CREATIVE_FLUID_COVER, CoverCreativeFluid::new);
         CoverBehaviors.registerBehavior(resource("void_item_cover"), TJAMetaItems.VOID_ITEM_COVER, VoidItemCover::new);
         CoverBehaviors.registerBehavior(resource("void_fluid_cover"), TJAMetaItems.VOID_FLUID_COVER, VoidFluidCover::new);
+        CoverBehaviors.registerBehavior(resource("void_energy_cover"), TJAMetaItems.VOID_ENERGY_COVER, VoidEnergyCover::new);
         CoverBehaviors.registerBehavior(resource("advanced_void_item_cover"), TJAMetaItems.VOID_ADVANCED_ITEM_COVER, VoidAdvancedItemCover::new);
         CoverBehaviors.registerBehavior(resource("advanced_void_fluid_cover"), TJAMetaItems.VOID_ADVANCED_FLUID_COVER, VoidAdvancedFluidCover::new);
     }
