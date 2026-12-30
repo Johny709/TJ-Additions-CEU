@@ -17,6 +17,7 @@ import com.cleanroommc.modularui.widgets.layout.Grid;
 import com.cleanroommc.modularui.widgets.slot.FluidSlot;
 import com.cleanroommc.modularui.widgets.slot.ItemSlot;
 import com.cleanroommc.modularui.widgets.slot.SlotGroup;
+import gregtech.api.mui.GTGuiTextures;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
@@ -41,8 +42,10 @@ import tja.mui.MUIUtils;
 import tja.mui.TJAGuiTextures;
 import tja.mui.slot.TJAModularSlot;
 import tja.mui.sync.SelectionWidgetGroupSH;
+import tja.mui.sync.TJALabelSH;
 import tja.mui.sync.TJAPhantomAEFluidSlotSH;
 import tja.mui.widget.SelectionWidgetGroup;
+import tja.mui.widget.TJALabelWidget;
 import tja.mui.widget.TJAPhantomFluidSlotWidget;
 
 import javax.annotation.Nonnull;
@@ -95,14 +98,13 @@ public class BlockStockingFluidInterface extends BlockFluidInterface {
     }
 
     public static ModularPanel createFluidInterfaceGUI(PosGuiData data, PanelSyncManager syncManager, UISettings settings, ISuperFluidInterface iface) {
+        syncManager.syncValue("machine_label", new TJALabelSH());
         final StringSyncValue interfaceName = new StringSyncValue(iface::getCustomInventoryName);
         syncManager.syncValue("interface_name", interfaceName);
-        final BooleanSyncValue autoPullValue = new BooleanSyncValue(() -> iface.getDualityFluidInterface().getConfigManager()
-                .getSetting(Settings.BLOCK).ordinal() == 0, iface::setFluidAutoPull);
-        syncManager.syncValue("auto_pull", autoPullValue);
-        final BooleanSyncValue autoPushValue = new BooleanSyncValue(() -> iface.getDualityFluidInterface().getConfigManager()
-                .getSetting(Settings.STICKY_MODE).ordinal() == 0, iface::setFluidAutoPush);
-        syncManager.syncValue("auto_push", autoPushValue);
+        syncManager.syncValue("auto_pull", new BooleanSyncValue(() -> iface.getDualityFluidInterface().getConfigManager()
+                .getSetting(Settings.BLOCK).ordinal() == 0, iface::setFluidAutoPull));
+        syncManager.syncValue("auto_push", new BooleanSyncValue(() -> iface.getDualityFluidInterface().getConfigManager()
+                .getSetting(Settings.STICKY_MODE).ordinal() == 0, iface::setFluidAutoPush));
         final SelectionWidgetGroupSH selectionWidgetGroupSH2 = new SelectionWidgetGroupSH();
         syncManager.syncValue("selection_2", selectionWidgetGroupSH2);
 
@@ -124,6 +126,13 @@ public class BlockStockingFluidInterface extends BlockFluidInterface {
                 fluidConfig.openPanel();
         });
         return ModularPanel.defaultPanel("me.stocking_fluid_interface.gui", 176, 292)
+                .child(new TJALabelWidget()
+                        .pos(7, -18)
+                        .size(162, 18)
+                        .background(GTGuiTextures.BUTTON)
+                        .setLocale("item.me.part.stocking_fluid_interface.name")
+                        .setItemLabel(iface.getItemStackRepresentation())
+                        .syncHandler("machine_label"))
                 .child(new RichTextWidget()
                         .pos(7, 2)
                         .size(162, 18)
@@ -158,27 +167,24 @@ public class BlockStockingFluidInterface extends BlockFluidInterface {
                                 .slot(new TJAModularSlot(iface.getDualityFluidInterface().getInventoryByName("upgrades"), i)
                                         .slotGroup("upgrade_inventory"))))
                 .child(buttonArea
-                        .pos(-18, 8)
+                        .pos(-20, 8)
                         .size(18, 36)
                         .child(new ToggleButton()
+                                .marginTop(2)
                                 .size(16)
                                 .stateBackground(TJAGuiTextures.TOGGLE_AUTO_PULL)
-                                .syncHandler("auto_pull")
-                                .tooltipDynamic(richTooltip -> {
-                                    richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull"));
-                                    richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull.description")
-                                            .style(TextFormatting.GRAY));
-                                }))
+                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull"))
+                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull.description")
+                                        .style(TextFormatting.GRAY))
+                                .syncHandler("auto_pull"))
                         .child(new ToggleButton()
-                                .top(18)
+                                .marginTop(2)
                                 .size(16)
                                 .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
-                                .syncHandler("auto_push")
-                                .tooltipDynamic(richTooltip -> {
-                                    richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push"));
-                                    richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push.description")
-                                            .style(TextFormatting.GRAY));
-                                })))
+                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push"))
+                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push.description")
+                                        .style(TextFormatting.GRAY))
+                                .syncHandler("auto_push")))
                 .child(new ButtonWidget<>()
                         .left(154)
                         .size(22)

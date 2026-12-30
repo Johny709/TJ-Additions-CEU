@@ -21,6 +21,7 @@ import com.cleanroommc.modularui.widgets.*;
 import com.cleanroommc.modularui.widgets.layout.Flow;
 import com.cleanroommc.modularui.widgets.layout.Grid;
 import com.cleanroommc.modularui.widgets.slot.*;
+import gregtech.api.mui.GTGuiTextures;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
@@ -49,6 +50,7 @@ import tja.mui.TJAGuiTextures;
 import tja.mui.slot.TJAModularSlot;
 import tja.mui.sync.*;
 import tja.mui.widget.SelectionWidgetGroup;
+import tja.mui.widget.TJALabelWidget;
 import tja.mui.widget.TJAPhantomFluidSlotWidget;
 import tja.mui.widget.TJAPhantomItemSlotWidget;
 import tja.util.TJAUtility;
@@ -112,42 +114,36 @@ public class BlockSuperUltimateInterface extends BlockInterface {
     }
 
     public static ModularPanel createDualInterfaceGUI(PosGuiData data, PanelSyncManager syncManager, UISettings settings, ISuperDualInterface iface) {
+        syncManager.syncValue("machine_label", new TJALabelSH());
         final StringSyncValue interfaceName = new StringSyncValue(iface::getCustomInventoryName);
         syncManager.syncValue("interface_name", interfaceName);
-        final BooleanSyncValue blockingMode = new BooleanSyncValue(() ->
-                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.BLOCK).ordinal() == 0, iface::setBlockingMode);
-        syncManager.syncValue("blocking_mode", blockingMode);
-        final IntSyncValue lockCrafting = new IntSyncValue(() ->
+        syncManager.syncValue("blocking_mode", new BooleanSyncValue(() ->
+                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.BLOCK).ordinal() == 0, iface::setBlockingMode));
+        syncManager.syncValue("lock_crafting", new IntSyncValue(() ->
                 iface.getInterfaceDuality().getConfigManager().getSetting(Settings.UNLOCK).ordinal(),
-                i -> iface.setLockCrafting(LockCraftingMode.values()[i]));
-        syncManager.syncValue("lock_crafting", lockCrafting);
-        final BooleanSyncValue interfaceTerminal = new BooleanSyncValue(() ->
-                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.INTERFACE_TERMINAL).ordinal() != 0,
-                iface::setInterfaceTerminal);
-        syncManager.syncValue("interface_terminal", interfaceTerminal);
-        final BooleanSyncValue fluidPacket = new BooleanSyncValue(() ->
+                i -> iface.setLockCrafting(LockCraftingMode.values()[i])));
+        syncManager.syncValue("interface_terminal", new BooleanSyncValue(() ->
+                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.INTERFACE_TERMINAL).ordinal() == 0,
+                iface::setInterfaceTerminal));
+        syncManager.syncValue("fluid_packet", new BooleanSyncValue(() ->
                 iface.getInterfaceDuality().getConfigManager().getSetting(Settings.OPERATION_MODE).ordinal() == 0,
-                iface::setFluidPacket);
-        syncManager.syncValue("fluid_packet", fluidPacket);
-        final BooleanSyncValue splittingItemsFluids = new BooleanSyncValue(() ->
+                iface::setFluidPacket));
+        syncManager.syncValue("splitting_items_fluids", new BooleanSyncValue(() ->
                 iface.getInterfaceDuality().getConfigManager().getSetting(Settings.LEVEL_TYPE).ordinal() == 0,
-                iface::setSplittingItemsFluids);
-        syncManager.syncValue("splitting_items_fluids", splittingItemsFluids);
-        final IntSyncValue blockingModeEx = new IntSyncValue(() ->
+                iface::setSplittingItemsFluids));
+        syncManager.syncValue("blocking_mode_ex", new IntSyncValue(() ->
                 iface.getInterfaceDuality().getConfigManager().getSetting(Settings.CONDENSER_OUTPUT).ordinal(),
-                i -> iface.setBlockModeEx(CondenserOutput.values()[i]));
-        syncManager.syncValue("blocking_mode_ex", blockingModeEx);
+                i -> iface.setBlockModeEx(CondenserOutput.values()[i])));
         final IntSyncValue patternUpgrades = new IntSyncValue(() ->
                 ((DualitySuperInterface.DualityUpgradeInventory) iface.getInterfaceDuality().getInventoryByName("upgrades"))
                         .getInstalledUpgrades(Upgrades.PATTERN_EXPANSION));
         syncManager.syncValue("pattern_upgrades", patternUpgrades);
 
-        final BooleanSyncValue intelligentBlocking;
         if (TJAValues.isModLoaded(TJAValues.RANDOM_COMPLEMENT_MOD_ID)) {
-            intelligentBlocking = new BooleanSyncValue(() -> ((RCIConfigurableObject) iface.getInterfaceDuality()).r$getConfigManager()
-                    .getSetting(RCSettings.IntelligentBlocking).ordinal() == 0, iface::setIntelligentBlocking);
-            syncManager.syncValue("intelligent_blocking", intelligentBlocking);
-        } else intelligentBlocking = null;
+            syncManager.syncValue("intelligent_blocking", new BooleanSyncValue(() ->
+                    ((RCIConfigurableObject) iface.getInterfaceDuality()).r$getConfigManager().getSetting(RCSettings.IntelligentBlocking).ordinal() == 0,
+                    iface::setIntelligentBlocking));
+        }
 
         final BooleanSyncValue itemAutoPullValue = new BooleanSyncValue(() ->
                 iface.getInterfaceDuality().getConfigManager().getSetting(Settings.BLOCK).ordinal() == 0, iface::setItemAutoPull);
@@ -177,8 +173,12 @@ public class BlockSuperUltimateInterface extends BlockInterface {
         settings.getRecipeViewerSettings().addExclusionArea(patternUpgradeArea);
         final Flow itemUpgradeArea = Flow.row();
         settings.getRecipeViewerSettings().addExclusionArea(itemUpgradeArea);
+        final Flow itemButtonArea = Flow.col();
+        settings.getRecipeViewerSettings().addExclusionArea(itemButtonArea);
         final Flow fluidUpgradeArea = Flow.row();
         settings.getRecipeViewerSettings().addExclusionArea(fluidUpgradeArea);
+        final Flow fluidButtonArea = Flow.col();
+        settings.getRecipeViewerSettings().addExclusionArea(fluidButtonArea);
         final Flow tabArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(tabArea);
         final Flow buttonArea = Flow.col();
@@ -202,6 +202,13 @@ public class BlockSuperUltimateInterface extends BlockInterface {
                 fluidConfig.openPanel();
         });
         return ModularPanel.defaultPanel("me.super_ultimate_interface.gui", 176, 292)
+                .child(new TJALabelWidget()
+                        .pos(7, -18)
+                        .size(162, 18)
+                        .background(GTGuiTextures.BUTTON)
+                        .setLocale("item.me.part.super_ultimate_interface.name")
+                        .setItemLabel(iface.getItemStackRepresentation())
+                        .syncHandler("machine_label"))
                 .childIf(patternMultiTool.getValue() != -1, () ->
                         MUIUtils.createPatternMultiToolWidget(syncManager, settings, patternMultiTool.getKey()))
                 .child(new RichTextWidget()
@@ -277,132 +284,125 @@ public class BlockSuperUltimateInterface extends BlockInterface {
                                                 .slot(new TJAModularSlot(iface.getInterfaceDuality().getInventoryByName("upgrades"), i)
                                                         .slotGroup("item_upgrade_inventory"))))
                                 .child(buttonArea
-                                        .pos(-18, 8)
+                                        .pos(-20, 8)
                                         .size(18, 198)
                                         .child(new ToggleButton()
+                                                .marginTop(2)
                                                 .size(16)
-                                                .syncHandler("blocking_mode")
                                                 .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
-                                                .tooltipDynamic(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang("gui.tooltips.appliedenergistics2.InterfaceBlockingMode"));
-                                                    richTooltip.addLine(IKey.lang(blockingMode.getBoolValue() ?
-                                                                    "gui.tooltips.appliedenergistics2.Blocking" : "gui.tooltips.appliedenergistics2.NonBlocking")
-                                                            .style(TextFormatting.GRAY));
-                                                }))
+                                                .addTooltipLine(IKey.lang("gui.tooltips.appliedenergistics2.InterfaceBlockingMode"))
+                                                .addTooltip(false, IKey.lang("gui.tooltips.appliedenergistics2.NonBlocking")
+                                                        .style(TextFormatting.GRAY))
+                                                .addTooltip(true, IKey.lang("gui.tooltips.appliedenergistics2.Blocking")
+                                                        .style(TextFormatting.GRAY))
+                                                .syncHandler("blocking_mode"))
                                         .child(new CycleButtonWidget()
-                                                .top(18)
+                                                .marginTop(2)
                                                 .size(16)
                                                 .length(5)
-                                                .syncHandler("lock_crafting")
                                                 .stateBackground(TJAGuiTextures.CYCLE_LOCK_CRAFTING)
-                                                .tooltipDynamic(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang(TJAValues.LOCKING_MODE_TOOLTIP_TITLE[lockCrafting.getIntValue()]));
-                                                    richTooltip.addLine(IKey.lang(TJAValues.LOCKING_MODE_TOOLTIP_DESCRIPTION[lockCrafting.getIntValue()])
-                                                            .style(TextFormatting.GRAY));
-                                                }))
+                                                .addTooltipLine(IKey.lang("gui.tooltips.appliedenergistics2.LockCraftingMode"))
+                                                .addTooltip(0, IKey.lang("gui.tooltips.appliedenergistics2.LockCraftingModeNone")
+                                                        .style(TextFormatting.GRAY))
+                                                .addTooltip(1, IKey.lang("gui.tooltips.appliedenergistics2.LockCraftingUntilRedstonePulse")
+                                                        .style(TextFormatting.GRAY))
+                                                .addTooltip(2, IKey.lang("gui.tooltips.appliedenergistics2.LockCraftingWhileRedstoneHigh")
+                                                        .style(TextFormatting.GRAY))
+                                                .addTooltip(3, IKey.lang("gui.tooltips.appliedenergistics2.LockCraftingWhileRedstoneLow")
+                                                        .style(TextFormatting.GRAY))
+                                                .addTooltip(4, IKey.lang("gui.tooltips.appliedenergistics2.LockCraftingUntilResultReturned")
+                                                        .style(TextFormatting.GRAY))
+                                                .syncHandler("lock_crafting"))
                                         .child(new ToggleButton()
-                                                .top(36)
+                                                .marginTop(2)
                                                 .size(16)
-                                                .syncHandler("interface_terminal")
                                                 .stateBackground(TJAGuiTextures.TOGGLE_INTERFACE_TERMINAL)
-                                                .tooltipDynamic(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang("item.appliedenergistics2.multi_part.interface_terminal.name"));
-                                                    richTooltip.addLine(IKey.lang("gui.appliedenergistics2.InterfaceTerminalHint")
-                                                            .style(TextFormatting.GRAY));
-                                                }))
+                                                .addTooltipLine(IKey.lang("item.appliedenergistics2.multi_part.interface_terminal.name"))
+                                                .addTooltipLine(IKey.lang("gui.appliedenergistics2.InterfaceTerminalHint")
+                                                        .style(TextFormatting.GRAY))
+                                                .syncHandler("interface_terminal"))
                                         .childIf(TJAValues.isModLoaded(TJAValues.AE2FC_MOD_ID), () -> new ToggleButton()
-                                                .top(54)
+                                                .marginTop(2)
                                                 .size(16)
-                                                .syncHandler("fluid_packet")
                                                 .stateBackground(TJAGuiTextures.TOGGLE_SEND_FLUID)
-                                                .tooltipDynamic(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang(fluidPacket.getBoolValue() ?
-                                                            "ae2fc.tooltip.fake_packet" : "ae2fc.tooltip.real_fluid"));
-                                                    richTooltip.addLine(IKey.lang(fluidPacket.getBoolValue() ?
-                                                                    "ae2fc.tooltip.fake_packet.hint" : "ae2fc.tooltip.real_fluid.hint")
-                                                            .style(TextFormatting.GRAY));
-                                                }))
+                                                .addTooltip(false, IKey.lang("ae2fc.tooltip.real_fluid"))
+                                                .addTooltip(true, IKey.lang("ae2fc.tooltip.fake_packet"))
+                                                .addTooltip(false, IKey.lang("ae2fc.tooltip.real_fluid.hint")
+                                                        .style(TextFormatting.GRAY))
+                                                .addTooltip(true, IKey.lang("ae2fc.tooltip.fake_packet.hint")
+                                                        .style(TextFormatting.GRAY))
+                                                .syncHandler("fluid_packet"))
                                         .childIf(TJAValues.isModLoaded(TJAValues.AE2FC_MOD_ID), () -> new ToggleButton()
-                                                .top(72)
+                                                .marginTop(2)
                                                 .size(16)
-                                                .syncHandler("splitting_items_fluids")
                                                 .stateBackground(TJAGuiTextures.TOGGLE_SPLITTING_ITEMS_FLUIDS)
-                                                .tooltipDynamic(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang("ae2fc.tooltip.allow_splitting"));
-                                                    richTooltip.addLine(IKey.lang(splittingItemsFluids.getBoolValue() ?
-                                                                    "ae2fc.tooltip.prevent_splitting.hint" : "ae2fc.tooltip.allow_splitting.hint")
-                                                            .style(TextFormatting.GRAY));
-                                                }))
+                                                .addTooltipLine(IKey.lang("ae2fc.tooltip.allow_splitting"))
+                                                .addTooltip(false, IKey.lang("ae2fc.tooltip.allow_splitting.hint")
+                                                        .style(TextFormatting.GRAY))
+                                                .addTooltip(true, IKey.lang("ae2fc.tooltip.prevent_splitting.hint")
+                                                        .style(TextFormatting.GRAY))
+                                                .syncHandler("splitting_items_fluids"))
                                         .childIf(TJAValues.isModLoaded(TJAValues.AE2FC_MOD_ID), () -> new CycleButtonWidget()
-                                                .top(90)
+                                                .marginTop(2)
                                                 .size(16)
                                                 .length(3)
-                                                .syncHandler("blocking_mode_ex")
                                                 .stateBackground(TJAGuiTextures.CYCLE_BLOCKING_MODE_EX)
-                                                .tooltipDynamic(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang(blockingModeEx.getIntValue() == 0 ?
-                                                            "ae2fc.tooltip.block_all" : blockingModeEx.getIntValue() == 1 ?
-                                                            "ae2fc.tooltip.block_item" : "ae2fc.tooltip.block_fluid"));
-                                                    richTooltip.addLine(IKey.lang(blockingModeEx.getIntValue() == 0 ?
-                                                                    "ae2fc.tooltip.block_all.hint" : blockingModeEx.getIntValue() == 1 ?
-                                                                    "ae2fc.tooltip.block_item.hint" : "ae2fc.tooltip.block_fluid.hint")
-                                                            .style(TextFormatting.GRAY));
-                                                }))
+                                                .addTooltip(0, IKey.lang("ae2fc.tooltip.block_all"))
+                                                .addTooltip(1, IKey.lang("ae2fc.tooltip.block_item"))
+                                                .addTooltip(2, IKey.lang("ae2fc.tooltip.block_fluid"))
+                                                .addTooltip(0, IKey.lang("ae2fc.tooltip.block_all.hint")
+                                                        .style(TextFormatting.GRAY))
+                                                .addTooltip(1, IKey.lang("ae2fc.tooltip.block_item.hint")
+                                                        .style(TextFormatting.GRAY))
+                                                .addTooltip(2, IKey.lang("ae2fc.tooltip.block_fluid.hint")
+                                                        .style(TextFormatting.GRAY))
+                                                .syncHandler("blocking_mode_ex"))
                                         .childIf(TJAValues.isModLoaded(TJAValues.RANDOM_COMPLEMENT_MOD_ID), () -> new ToggleButton()
-                                                .top(108)
+                                                .marginTop(2)
                                                 .size(16)
-                                                .syncHandler("intelligent_blocking")
                                                 .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
-                                                .tooltipDynamic(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang("gui.intelligent_blocking.name"));
-                                                    richTooltip.addLine(IKey.lang(intelligentBlocking.getBoolValue() ?
-                                                                    "gui.intelligent_blocking.OPEN.text" : "gui.intelligent_blocking.CLOSE.text")
-                                                            .style(TextFormatting.GRAY));
-                                                }))
+                                                .addTooltipLine(IKey.lang("gui.intelligent_blocking.name"))
+                                                .addTooltip(false, IKey.lang("gui.intelligent_blocking.CLOSE.text")
+                                                        .style(TextFormatting.GRAY))
+                                                .addTooltip(true, IKey.lang("gui.intelligent_blocking.OPEN.text")
+                                                        .style(TextFormatting.GRAY))
+                                                .syncHandler("intelligent_blocking"))
                                         .childIf(TJAValues.isModLoaded(TJAValues.RANDOM_COMPLEMENT_MOD_ID), () -> new ButtonWidget<>()
-                                                .top(126)
+                                                .marginTop(2)
                                                 .size(16)
                                                 .background(TJAGuiTextures.AE2_MULTIPLY2_BUTTON)
-                                                .onMousePressed(mouseButton -> TJAUtility.changeInterfacePatternAmount(iface.getInterfaceDuality().getPatterns(), m -> m * 2,
-                                                        () -> TJAUtility.updatePatterns(iface.getInterfaceDuality().getPatterns())))
-                                                .tooltip(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang("gui.action.MULTIPLY_2.name"));
-                                                    richTooltip.addLine(IKey.lang("gui.pattern_term.auto_fill_pattern.MULTIPLY_2.text")
-                                                            .style(TextFormatting.GRAY));
-                                                }))
+                                                .onMousePressed(mouseButton -> TJAUtility.changeInterfacePatternAmount(iface.getInterfaceDuality().getPatterns(),
+                                                        m -> m * 2, () -> TJAUtility.updatePatterns(iface.getInterfaceDuality().getPatterns())))
+                                                .addTooltipLine(IKey.lang("gui.action.MULTIPLY_2.name"))
+                                                .addTooltipLine(IKey.lang("gui.pattern_term.auto_fill_pattern.MULTIPLY_2.text")
+                                                        .style(TextFormatting.GRAY)))
                                         .childIf(TJAValues.isModLoaded(TJAValues.RANDOM_COMPLEMENT_MOD_ID), () -> new ButtonWidget<>()
-                                                .top(144)
+                                                .marginTop(2)
                                                 .size(16)
                                                 .background(TJAGuiTextures.AE2_DIVIDE2_BUTTON)
-                                                .onMousePressed(mouseButton -> TJAUtility.changeInterfacePatternAmount(iface.getInterfaceDuality().getPatterns(), m -> m / 2,
-                                                        () -> TJAUtility.updatePatterns(iface.getInterfaceDuality().getPatterns())))
-                                                .tooltip(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang("gui.action.DIVIDE_2.name"));
-                                                    richTooltip.addLine(IKey.lang("gui.pattern_term.auto_fill_pattern.DIVIDE_2.text")
-                                                            .style(TextFormatting.GRAY));
-                                                }))
+                                                .onMousePressed(mouseButton -> TJAUtility.changeInterfacePatternAmount(iface.getInterfaceDuality().getPatterns(),
+                                                        m -> m / 2, () -> TJAUtility.updatePatterns(iface.getInterfaceDuality().getPatterns())))
+                                                .addTooltipLine(IKey.lang("gui.action.DIVIDE_2.name"))
+                                                .addTooltipLine(IKey.lang("gui.pattern_term.auto_fill_pattern.DIVIDE_2.text")
+                                                        .style(TextFormatting.GRAY)))
                                         .childIf(TJAValues.isModLoaded(TJAValues.RANDOM_COMPLEMENT_MOD_ID), () -> new ButtonWidget<>()
-                                                .top(162)
+                                                .marginTop(2)
                                                 .size(16)
                                                 .background(TJAGuiTextures.AE2_MULTIPLY3_BUTTON)
-                                                .onMousePressed(mouseButton -> TJAUtility.changeInterfacePatternAmount(iface.getInterfaceDuality().getPatterns(), m -> m * 3,
-                                                        () -> TJAUtility.updatePatterns(iface.getInterfaceDuality().getPatterns())))
-                                                .tooltip(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang("gui.action.MULTIPLY_3.name"));
-                                                    richTooltip.addLine(IKey.lang("gui.pattern_term.auto_fill_pattern.MULTIPLY_3.text")
-                                                            .style(TextFormatting.GRAY));
-                                                }))
+                                                .onMousePressed(mouseButton -> TJAUtility.changeInterfacePatternAmount(iface.getInterfaceDuality().getPatterns(),
+                                                        m -> m * 3, () -> TJAUtility.updatePatterns(iface.getInterfaceDuality().getPatterns())))
+                                                .addTooltipLine(IKey.lang("gui.action.MULTIPLY_3.name"))
+                                                .addTooltipLine(IKey.lang("gui.pattern_term.auto_fill_pattern.MULTIPLY_3.text")
+                                                        .style(TextFormatting.GRAY)))
                                         .childIf(TJAValues.isModLoaded(TJAValues.RANDOM_COMPLEMENT_MOD_ID), () -> new ButtonWidget<>()
-                                                .top(180)
+                                                .marginTop(2)
                                                 .size(16)
                                                 .background(TJAGuiTextures.AE2_DIVIDE3_BUTTON)
-                                                .onMousePressed(mouseButton -> TJAUtility.changeInterfacePatternAmount(iface.getInterfaceDuality().getPatterns(), m -> m / 3,
-                                                        () -> TJAUtility.updatePatterns(iface.getInterfaceDuality().getPatterns())))
-                                                .tooltip(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang("gui.action.DIVIDE_3.name"));
-                                                    richTooltip.addLine(IKey.lang("gui.pattern_term.auto_fill_pattern.DIVIDE_3.text")
-                                                            .style(TextFormatting.GRAY));
-                                                }))))
+                                                .onMousePressed(mouseButton -> TJAUtility.changeInterfacePatternAmount(iface.getInterfaceDuality().getPatterns(),
+                                                        m -> m / 3, () -> TJAUtility.updatePatterns(iface.getInterfaceDuality().getPatterns())))
+                                                .addTooltipLine(IKey.lang("gui.action.DIVIDE_3.name"))
+                                                .addTooltipLine(IKey.lang("gui.pattern_term.auto_fill_pattern.DIVIDE_3.text")
+                                                        .style(TextFormatting.GRAY)))))
                         .addPage(Flow.row()
                                 .child(IKey.lang("gui.appliedenergistics2.Config").asWidget()
                                         .pos(7, 23)
@@ -446,26 +446,29 @@ public class BlockSuperUltimateInterface extends BlockInterface {
                                         .left(209)
                                         .size(86, 194)
                                         .background(GuiTextures.MC_BACKGROUND))
-                                .child(new ToggleButton()
-                                        .pos(-18, 8)
-                                        .size(16)
-                                        .stateBackground(TJAGuiTextures.TOGGLE_AUTO_PULL)
-                                        .syncHandler("item_auto_pull")
-                                        .tooltipDynamic(richTooltip -> {
-                                            richTooltip.addLine(IKey.lang("tile.me.stocking_interface.auto_pull"));
-                                            richTooltip.addLine(IKey.lang("tile.me.stocking_interface.auto_pull.description")
-                                                    .style(TextFormatting.GRAY));
-                                        }))
-                                .child(new ToggleButton()
-                                        .pos(-18, 26)
-                                        .size(16)
-                                        .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
-                                        .syncHandler("item_auto_push")
-                                        .tooltipDynamic(richTooltip -> {
-                                            richTooltip.addLine(IKey.lang("tile.me.stocking_interface.auto_push"));
-                                            richTooltip.addLine(IKey.lang("tile.me.stocking_interface.auto_push.description")
-                                                    .style(TextFormatting.GRAY));
-                                        })))
+                                .child(itemButtonArea
+                                        .pos(-20, 8)
+                                        .size(18, 36)
+                                        .child(new ToggleButton()
+                                                .marginTop(2)
+                                                .size(16)
+                                                .stateBackground(TJAGuiTextures.TOGGLE_AUTO_PULL)
+                                                .syncHandler("item_auto_pull")
+                                                .tooltipDynamic(richTooltip -> {
+                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_interface.auto_pull"));
+                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_interface.auto_pull.description")
+                                                            .style(TextFormatting.GRAY));
+                                                }))
+                                        .child(new ToggleButton()
+                                                .marginTop(2)
+                                                .size(16)
+                                                .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
+                                                .syncHandler("item_auto_push")
+                                                .tooltipDynamic(richTooltip -> {
+                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_interface.auto_push"));
+                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_interface.auto_push.description")
+                                                            .style(TextFormatting.GRAY));
+                                                }))))
                         .addPage(Flow.row()
                                 .child(IKey.lang("gui.appliedenergistics2.Config").asWidget()
                                         .pos(7, 23)
@@ -505,26 +508,29 @@ public class BlockSuperUltimateInterface extends BlockInterface {
                                                 .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
                                                 .slot(new TJAModularSlot(iface.getDualityFluidInterface().getInventoryByName("upgrades"), i)
                                                         .slotGroup("fluid_upgrade_inventory"))))
-                                .child(new ToggleButton()
-                                        .pos(-18, 8)
-                                        .size(16)
-                                        .stateBackground(TJAGuiTextures.TOGGLE_AUTO_PULL)
-                                        .syncHandler("fluid_auto_pull")
-                                        .tooltipDynamic(richTooltip -> {
-                                            richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull"));
-                                            richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull.description")
-                                                    .style(TextFormatting.GRAY));
-                                        }))
-                                .child(new ToggleButton()
-                                        .pos(-18, 26)
-                                        .size(16)
-                                        .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
-                                        .syncHandler("fluid_auto_push")
-                                        .tooltipDynamic(richTooltip -> {
-                                            richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push"));
-                                            richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push.description")
-                                                    .style(TextFormatting.GRAY));
-                                        }))))
+                                .child(fluidButtonArea
+                                        .pos(-20, 8)
+                                        .size(18, 36)
+                                        .child(new ToggleButton()
+                                                .marginTop(2)
+                                                .size(16)
+                                                .stateBackground(TJAGuiTextures.TOGGLE_AUTO_PULL)
+                                                .syncHandler("fluid_auto_pull")
+                                                .tooltipDynamic(richTooltip -> {
+                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull"));
+                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull.description")
+                                                            .style(TextFormatting.GRAY));
+                                                }))
+                                        .child(new ToggleButton()
+                                                .marginTop(2)
+                                                .size(16)
+                                                .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
+                                                .syncHandler("fluid_auto_push")
+                                                .tooltipDynamic(richTooltip -> {
+                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push"));
+                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push.description")
+                                                            .style(TextFormatting.GRAY));
+                                                })))))
                 .child(SlotGroupWidget.playerInventory(7, true, (i, slot) -> {
                     if (i == patternMultiTool.getValue())
                         slot.setEnabled(false);
