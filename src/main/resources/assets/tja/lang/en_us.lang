@@ -312,7 +312,9 @@ tja.machine.universal.running=§aRunning.
 tja.machine.universal.ticks=Ticks: §b%s
 tja.machine.universal.eut=Using §c%s §fEU/t §a(%s§a)
 tja.machine.universal.ticks.operation=Ticks Per Operation
+tja.machine.universal.throughput.operation=Throughput Per Operation
 tja.machine.universal.configure.ticks_operation=Configure Ticks Per Operation
+tja.machine.universal.configure.throughput_operation=Configure Throughput
 tja.machine.universal.consuming=Consuming:
 tja.machine.universal.slots=Slots: §6%s§r
 tja.machine.universal.stack=Stack Size: §6%s§7 per slot
@@ -472,6 +474,9 @@ metaitem.plate.advanced_alloy.name=Advanced Alloy Plate
 metaitem.void_item_cover.name=Void Item Cover
 metaitem.void_fluid_cover.name=Void Fluid Cover
 metaitem.void_energy_cover.name=Void Energy Cover
+metaitem.void_advanced_item_cover.name=Advanced Void Item Cover
+metaitem.void_advanced_fluid_cover.name=Advanced Void Fluid Cover
+metaitem.void_advanced_energy_cover.name=Advanced Void Energy Cover
 
 metaitem.creative_energy_cover.set.energy_rate=Set Energy Rate
 metaitem.creative_energy_cover.set.voltage=Set Voltage
@@ -482,10 +487,9 @@ metaitem.creative_item_cover.tooltip.1=Provides unlimited §6items.§7 Put or dr
 metaitem.creative_fluid_cover.tooltip.1=Provides unlimited §bfluids.§7 Put or drag §bfluids§7 into slots to generate them. §bClick§7 on fluid slot to change fluid amount.
 
 metaitem.void_item_cover.description=Voids up to §62,147,483,647/t§7 of §6items§7 per slot. Put or drag §6items§7 into slots to void them.
-metaitem.void_advanced_item_cover.name=Advanced Void Item Cover
 metaitem.void_fluid_cover.description=Voids up to §b2,147,483,647L/t§7 of §bfluids§7 per slot. Put or drag §bfluids§7 into slots to void them.
-metaitem.void_advanced_fluid_cover.name=Advanced Void Fluid Cover
 metaitem.void_energy_cover.description=Voids up to §e9,223,372,036,854,775,807/t§7 of §eenergy.
+metaitem.void_energy_cover.throughput=Energy Throughput
 
 void_cover.mode.normal=Normal
 void_cover.mode.exact=Exact

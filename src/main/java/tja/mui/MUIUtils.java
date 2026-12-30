@@ -353,6 +353,98 @@ public final class MUIUtils {
                         .syncHandler("tick_divide_2"));
     }
 
+    public static ModularPanel createThroughputPanel(PanelSyncManager syncManager, IPanelHandler panelHandler, IThroughputSetter iface) {
+        syncManager.syncValue("throughput_add_1", new InteractionSyncHandler()
+                .setOnMousePressed(mouseData -> iface.setThroughput(iface.getThroughput() + 1.0)));
+        syncManager.syncValue("throughput_add_10", new InteractionSyncHandler()
+                .setOnMousePressed(mouseData -> iface.setThroughput(iface.getThroughput() + 10.0)));
+        syncManager.syncValue("throughput_add_100", new InteractionSyncHandler()
+                .setOnMousePressed(mouseData -> iface.setThroughput(iface.getThroughput() + 100.0)));
+        syncManager.syncValue("throughput_add_1000", new InteractionSyncHandler()
+                .setOnMousePressed(mouseData -> iface.setThroughput(iface.getThroughput() + 1000.0)));
+        syncManager.syncValue("throughput_multiply_2", new InteractionSyncHandler()
+                .setOnMousePressed(mouseData -> iface.setThroughput(iface.getThroughput() * 2.0)));
+        syncManager.syncValue("throughput_sub_1", new InteractionSyncHandler()
+                .setOnMousePressed(mouseData -> iface.setThroughput(iface.getThroughput() - 1.0)));
+        syncManager.syncValue("throughput_sub_10", new InteractionSyncHandler()
+                .setOnMousePressed(mouseData -> iface.setThroughput(iface.getThroughput() - 10.0)));
+        syncManager.syncValue("throughput_sub_100", new InteractionSyncHandler()
+                .setOnMousePressed(mouseData -> iface.setThroughput(iface.getThroughput() - 100.0)));
+        syncManager.syncValue("throughput_sub_1000", new InteractionSyncHandler()
+                .setOnMousePressed(mouseData -> iface.setThroughput(iface.getThroughput() - 1000.0)));
+        syncManager.syncValue("throughput_divide_2", new InteractionSyncHandler()
+                .setOnMousePressed(mouseData -> iface.setThroughput(iface.getThroughput() / 2.0)));
+
+        return ModularPanel.defaultPanel("throughput.panel", 198, 100)
+                .child(IKey.lang("tja.machine.universal.throughput.operation").asWidget()
+                        .pos(7, 7))
+                .child(new TextFieldWidget()
+                        .pos(27, 46)
+                        .size(141, 18)
+                        .setMaxLength(10)
+                        .autoUpdateOnChange(true)
+                        .setValidator(MUIUtils::numberValidatorLong)
+                        .setPattern(Pattern.compile("\\*?[0-9_]*\\*?"))
+                        .value(new StringSyncValue(() -> String.valueOf(iface.getThroughput()), s ->
+                                iface.setThroughput(Double.parseDouble(MUIUtils.numberValidatorLong(s))))))
+                .child(new ButtonWidget<>()
+                        .pos(182, 4)
+                        .size(12)
+                        .overlay(GuiTextures.CLOSE)
+                        .onMousePressed(mouseButton -> {
+                            panelHandler.closePanel();
+                            return true;
+                        }))
+                .child(new ButtonWidget<>()
+                        .pos(7, 20)
+                        .size(31, 20)
+                        .overlay(IKey.str("+1"))
+                        .syncHandler("throughput_add_1"))
+                .child(new ButtonWidget<>()
+                        .pos(43, 20)
+                        .size(38, 20)
+                        .overlay(IKey.str("+10"))
+                        .syncHandler("throughput_add_10"))
+                .child(new ButtonWidget<>()
+                        .pos(86, 20)
+                        .size(45, 20)
+                        .overlay(IKey.str("+100"))
+                        .syncHandler("throughput_add_100"))
+                .child(new ButtonWidget<>()
+                        .pos(136, 20)
+                        .size(52, 20)
+                        .overlay(IKey.str("+1000"))
+                        .syncHandler("throughput_add_1000"))
+                .child(new ButtonWidget<>()
+                        .pos(7, 46)
+                        .overlay(IKey.str("*2"))
+                        .syncHandler("throughput_multiply_2"))
+                .child(new ButtonWidget<>()
+                        .pos(7, 70)
+                        .size(31, 20)
+                        .overlay(IKey.str("-1"))
+                        .syncHandler("throughput_sub_1"))
+                .child(new ButtonWidget<>()
+                        .pos(43, 70)
+                        .size(38, 20)
+                        .overlay(IKey.str("-10"))
+                        .syncHandler("throughput_sub_10"))
+                .child(new ButtonWidget<>()
+                        .pos(86, 70)
+                        .size(45, 20)
+                        .overlay(IKey.str("-100"))
+                        .syncHandler("throughput_sub_100"))
+                .child(new ButtonWidget<>()
+                        .pos(136, 70)
+                        .size(52, 20)
+                        .overlay(IKey.str("-1000"))
+                        .syncHandler("throughtput_sub_1000"))
+                .child(new ButtonWidget<>()
+                        .pos(170, 46)
+                        .overlay(IKey.str("/2"))
+                        .syncHandler("throughput_divide_2"));
+    }
+
     public static ModularPanel createItemConfigPanel(PanelSyncManager syncManager,
                                                      IPanelHandler panelHandler,
                                                      IItemConfigSetter config,

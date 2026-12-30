@@ -17,6 +17,7 @@ public final class TJACoverBehaviors {
         CoverBehaviors.registerBehavior(resource("void_energy_cover"), TJAMetaItems.VOID_ENERGY_COVER, VoidEnergyCover::new);
         CoverBehaviors.registerBehavior(resource("advanced_void_item_cover"), TJAMetaItems.VOID_ADVANCED_ITEM_COVER, VoidAdvancedItemCover::new);
         CoverBehaviors.registerBehavior(resource("advanced_void_fluid_cover"), TJAMetaItems.VOID_ADVANCED_FLUID_COVER, VoidAdvancedFluidCover::new);
+        CoverBehaviors.registerBehavior(resource("advanced_void_energy_cover"), TJAMetaItems.VOID_ADVANCED_ENERGY_COVER, VoidAdvancedEnergyCover::new);
     }
 
     private static ResourceLocation resource(String path) {

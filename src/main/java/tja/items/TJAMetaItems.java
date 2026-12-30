@@ -13,6 +13,7 @@ public final class TJAMetaItems {
     public static MetaItem<?>.MetaValueItem VOID_ENERGY_COVER;
     public static MetaItem<?>.MetaValueItem VOID_ADVANCED_ITEM_COVER;
     public static MetaItem<?>.MetaValueItem VOID_ADVANCED_FLUID_COVER;
+    public static MetaItem<?>.MetaValueItem VOID_ADVANCED_ENERGY_COVER;
 
     public static MetaItem<?>.MetaValueItem MIXED_METAL_INGOT;
     public static MetaItem<?>.MetaValueItem ADVANCED_ALLOY_PLATE;
