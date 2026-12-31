@@ -6,8 +6,10 @@ import com.cleanroommc.modularui.factory.HandGuiData;
 import com.cleanroommc.modularui.screen.ModularPanel;
 import com.cleanroommc.modularui.screen.UISettings;
 import com.cleanroommc.modularui.value.sync.BooleanSyncValue;
+import com.cleanroommc.modularui.value.sync.InteractionSyncHandler;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.cleanroommc.modularui.value.sync.StringSyncValue;
+import com.cleanroommc.modularui.widgets.ButtonWidget;
 import com.cleanroommc.modularui.widgets.SlotGroupWidget;
 import com.cleanroommc.modularui.widgets.ToggleButton;
 import com.cleanroommc.modularui.widgets.textfield.TextFieldWidget;
@@ -32,6 +34,7 @@ import net.minecraftforge.fluids.capability.templates.FluidHandlerItemStack;
 import tja.TJA;
 import tja.integration.ae2.IThroughputSetter;
 import tja.mui.MUIUtils;
+import tja.mui.TJAGuiTextures;
 import tja.mui.sync.TJALabelSH;
 import tja.mui.widget.TJALabelWidget;
 
@@ -76,6 +79,8 @@ public class GaugeDropperBehavior implements IItemBehaviour, ItemUIFactory, IIte
                 return compound.getInteger("capacity");
             }
         };
+        syncManager.syncValue("reset", new InteractionSyncHandler()
+                .setOnMousePressed(mouseData -> throughput.setThroughput(1000)));
         final IPanelHandler throughputPanel = syncManager.syncedPanel("throughput.panel", true,
                 (panelBuilder, subPanel) -> MUIUtils.createThroughputPanel(panelBuilder, subPanel, throughput));
         syncManager.syncValue("throughput_open", new BooleanSyncValue(throughputPanel::isPanelOpen, value -> {
@@ -101,8 +106,13 @@ public class GaugeDropperBehavior implements IItemBehaviour, ItemUIFactory, IIte
                         .setPattern(Pattern.compile("\\*?[0-9_]*\\*?"))
                         .value(new StringSyncValue(() -> String.valueOf(throughput.getThroughput()),
                                 s -> throughput.setThroughput((int) Math.min(Integer.MAX_VALUE, Long.parseLong(MUIUtils.numberValidatorInt(s))))))
-                        .tooltipDynamic(richTooltip -> richTooltip.addLine(IKey.lang("gregtech.universal.tooltip.fluid_storage_capacity",
+                        .tooltipDynamic(richTooltip -> richTooltip.addLine(IKey.lang("tja.machine.universal.throughput.fluid",
                                 throughput.getThroughput()))))
+                .child(new ButtonWidget<>()
+                        .pos(151, 10)
+                        .overlay(TJAGuiTextures.TOGGLE_RESET_BUTTON)
+                        .addTooltipLine(IKey.lang("tja.machine.universal.reset"))
+                        .syncHandler("reset"))
                 .child(new ToggleButton()
                         .pos(151, 30)
                         .overlay(GTGuiTextures.FILTER_SETTINGS_OVERLAY)
@@ -113,6 +123,7 @@ public class GaugeDropperBehavior implements IItemBehaviour, ItemUIFactory, IIte
                         .size(162, 18)
                         .overlay(false, IKey.lang("tja.machine.universal.toggle.fluid_voiding.disabled"))
                         .overlay(true, IKey.lang("tja.machine.universal.toggle.fluid_voiding.enabled"))
+                        .addTooltipLine(IKey.lang("metaitem.void_plunger.mode.toggle"))
                         .syncHandler("voiding_mode"))
                 .child(SlotGroupWidget.playerInventory(7, true, (i, slot) -> {
                     if (data.getPlayer().inventory.getStackInSlot(i) == playerStack)
@@ -186,7 +197,10 @@ public class GaugeDropperBehavior implements IItemBehaviour, ItemUIFactory, IIte
 
     @Override
     public void addInformation(ItemStack itemStack, List<String> lines) {
+        lines.add(I18n.format("tja.machine.universal.throughput.fluid", itemStack.getOrCreateSubCompound("settings")
+                .getInteger("capacity")));
+        lines.add(I18n.format("metaitem.gauge_dropper.description"));
         lines.add(I18n.format("metaitem.void_plunger.mode", this.isVoiding(itemStack)));
-        lines.add(I18n.format("metaitem.void_plunger.mode.description"));
+        lines.add(I18n.format("metaitem.gauge_dropper.mode.description"));
     }
 }
