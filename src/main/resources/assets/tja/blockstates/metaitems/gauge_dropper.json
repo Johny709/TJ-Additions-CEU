@@ -1,0 +1,14 @@
+{
+  "forge_marker": 1,
+  "variants": {
+    "inventory": {
+      "model": "forge:forgebucket",
+      "textures": {
+        "base": "tja:items/metaitems/gauge_dropper/base",
+        "fluid": "tja:items/metaitems/gauge_dropper/overlay",
+        "cover": "tja:items/metaitems/gauge_dropper/base"
+      },
+      "transform": "forge:default-item"
+    }
+  }
+}

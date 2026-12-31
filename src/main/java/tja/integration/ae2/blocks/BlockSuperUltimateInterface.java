@@ -145,18 +145,14 @@ public class BlockSuperUltimateInterface extends BlockInterface {
                     iface::setIntelligentBlocking));
         }
 
-        final BooleanSyncValue itemAutoPullValue = new BooleanSyncValue(() ->
-                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.BLOCK).ordinal() == 0, iface::setItemAutoPull);
-        syncManager.syncValue("item_auto_pull", itemAutoPullValue);
-        final BooleanSyncValue itemAutoPushValue = new BooleanSyncValue(() ->
-                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.STICKY_MODE).ordinal() == 0, iface::setItemAutoPush);
-        syncManager.syncValue("item_auto_push", itemAutoPushValue);
-        final BooleanSyncValue fluidAutoPullValue = new BooleanSyncValue(() ->
-                iface.getDualityFluidInterface().getConfigManager().getSetting(Settings.BLOCK).ordinal() == 0, iface::setFluidAutoPull);
-        syncManager.syncValue("fluid_auto_pull", fluidAutoPullValue);
-        final BooleanSyncValue fluidAutoPushValue = new BooleanSyncValue(() ->
-                iface.getDualityFluidInterface().getConfigManager().getSetting(Settings.STICKY_MODE).ordinal() == 0, iface::setFluidAutoPush);
-        syncManager.syncValue("fluid_auto_push", fluidAutoPushValue);
+        syncManager.syncValue("item_auto_pull", new BooleanSyncValue(() ->
+                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.BLOCK).ordinal() == 0, iface::setItemAutoPull));
+        syncManager.syncValue("item_auto_push", new BooleanSyncValue(() ->
+                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.STICKY_MODE).ordinal() == 0, iface::setItemAutoPush));
+        syncManager.syncValue("fluid_auto_pull", new BooleanSyncValue(() ->
+                iface.getDualityFluidInterface().getConfigManager().getSetting(Settings.BLOCK).ordinal() == 0, iface::setFluidAutoPull));
+        syncManager.syncValue("fluid_auto_push", new BooleanSyncValue(() ->
+                iface.getDualityFluidInterface().getConfigManager().getSetting(Settings.STICKY_MODE).ordinal() == 0, iface::setFluidAutoPush));
         final PagedWidget.Controller controller = new PagedWidget.Controller();
         syncManager.syncValue("controller", new PagedWidgetSyncHandler(controller));
         final SelectionWidgetGroupSH selectionWidgetGroupSH = new SelectionWidgetGroupSH();

@@ -32,8 +32,6 @@ public final class TJAValues {
     public static final IFluidTank DUMMY_TANK = new FluidTank(0);
     public static final DecimalFormat thousandFormat = new DecimalFormat(",###");
     public static final DecimalFormat thousandTwoPlaceFormat = new DecimalFormat(",##0.00");
-    public static final String[] LOCKING_MODE_TOOLTIP_TITLE = new String[]{"gui.tooltips.appliedenergistics2.LockCraftingMode", "gui.tooltips.appliedenergistics2.LockCraftingMode", "gui.tooltips.appliedenergistics2.LockCraftingMode", "gui.tooltips.appliedenergistics2.LockCraftingMode", "gui.tooltips.appliedenergistics2.LockCraftingMode"};
-    public static final String[] LOCKING_MODE_TOOLTIP_DESCRIPTION = new String[]{"gui.tooltips.appliedenergistics2.LockCraftingModeNone", "gui.tooltips.appliedenergistics2.LockCraftingUntilRedstonePulse", "gui.tooltips.appliedenergistics2.LockCraftingWhileRedstoneHigh", "gui.tooltips.appliedenergistics2.LockCraftingWhileRedstoneLow", "gui.tooltips.appliedenergistics2.LockCraftingUntilResultReturned"};
     private static final ConcurrentMap<String, Boolean> IS_MOD_LOADED_CACHE = new ConcurrentHashMap<>();
 
     private TJAValues() {}

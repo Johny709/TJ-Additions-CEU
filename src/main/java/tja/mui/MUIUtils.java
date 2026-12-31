@@ -438,7 +438,7 @@ public final class MUIUtils {
                         .pos(136, 70)
                         .size(52, 20)
                         .overlay(IKey.str("-1000"))
-                        .syncHandler("throughtput_sub_1000"))
+                        .syncHandler("throughput_sub_1000"))
                 .child(new ButtonWidget<>()
                         .pos(170, 46)
                         .overlay(IKey.str("/2"))
