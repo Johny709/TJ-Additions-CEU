@@ -21,6 +21,7 @@ public class TJAMetaItem1 extends StandardMetaItem {
         TJAMetaItems.VOID_ADVANCED_FLUID_COVER = this.addItem(8, "void_advanced_fluid_cover").addComponents(new VoidAdvancedFluidCoverBehavior());
         TJAMetaItems.VOID_ADVANCED_ENERGY_COVER = this.addItem(9, "void_advanced_energy_cover").addComponents(new VoidAdvancedEnergyCoverBehavior());
         TJAMetaItems.GAUGE_DROPPER = this.addItem(10, "gauge_dropper").addComponents(new GaugeDropperBehavior());
+        TJAMetaItems.NBT_READER = this.addItem(11, "nbt_reader").addComponents(new NBTReaderBehavior());
     }
 
     @Override
