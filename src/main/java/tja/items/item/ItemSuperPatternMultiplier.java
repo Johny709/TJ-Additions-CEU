@@ -108,8 +108,8 @@ public class ItemSuperPatternMultiplier extends Item implements IGuiHolder<GuiDa
 
         return ModularPanel.defaultPanel("super_pattern_multiplier.gui", 176, 200)
                 .child(new TJALabelWidget()
-                        .pos(7, -18)
-                        .size(162, 18)
+                        .pos(7, -19)
+                        .size(162, 19)
                         .background(TJAGuiTextures.MACHINE_LABEL_2)
                         .setLocale("item.me.part.super_pattern_multiplier.name")
                         .setItemLabel(new ItemStack(this))

@@ -26,6 +26,7 @@ import tja.TJA;
 import tja.items.TJAMetaItems;
 import tja.items.handlers.FilteredItemStackHandler;
 import tja.mui.MUIUtils;
+import tja.mui.TJAGuiTextures;
 import tja.mui.slot.TJAModularSlot;
 import tja.mui.sync.TJALabelSH;
 import tja.mui.widget.TJALabelWidget;
@@ -124,9 +125,9 @@ public class NBTReaderBehavior implements IItemBehaviour, ItemUIFactory {
         syncManager.addCloseListener(player -> playerStack.getOrCreateSubCompound("NBTReader").merge(compound));
         return ModularPanel.defaultPanel("nbt_reader.gui", 200, 237)
                 .child(new TJALabelWidget()
-                        .pos(7, -18)
-                        .size(162, 18)
-                        .background(GTGuiTextures.BUTTON)
+                        .pos(7, -20)
+                        .size(162, 20)
+                        .background(TJAGuiTextures.MACHINE_LABEL)
                         .setLocale("metaitem.nbt_reader.name")
                         .setItemLabel(playerStack)
                         .syncHandler("item_label"))

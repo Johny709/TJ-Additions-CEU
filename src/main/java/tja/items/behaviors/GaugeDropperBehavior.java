@@ -46,16 +46,16 @@ public class GaugeDropperBehavior implements IItemBehaviour, ItemUIFactory, IIte
     private static final ResourceLocation OVERRIDE_KEY_LOCATION = new ResourceLocation(TJA.MOD_ID, "gauge_dropper_void");
 
     @Override
+    public void addPropertyOverride(@Nonnull Item item) {
+        item.addPropertyOverride(OVERRIDE_KEY_LOCATION, (stack, world, entity) ->
+                entity != null && this.isVoiding(stack) ? 1.0F : 0.0F);
+    }
+
+    @Override
     public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
         if (!world.isRemote)
             MetaItemGuiFactory.open(player, hand);
         return ActionResult.newResult(EnumActionResult.SUCCESS, player.getHeldItemMainhand());
-    }
-
-    @Override
-    public void addPropertyOverride(@Nonnull Item item) {
-        item.addPropertyOverride(OVERRIDE_KEY_LOCATION, (stack, world, entity) ->
-                entity != null && this.isVoiding(stack) ? 1.0F : 0.0F);
     }
 
     @Override
@@ -90,9 +90,9 @@ public class GaugeDropperBehavior implements IItemBehaviour, ItemUIFactory, IIte
         }));
         return ModularPanel.defaultPanel("guage_droppper.gui")
                 .child(new TJALabelWidget()
-                        .pos(7, -18)
-                        .size(162, 18)
-                        .background(GTGuiTextures.BUTTON)
+                        .pos(7, -20)
+                        .size(162, 20)
+                        .background(TJAGuiTextures.MACHINE_LABEL)
                         .setLocale("metaitem.gauge_dropper.name")
                         .setItemLabel(playerStack)
                         .syncHandler("item_label"))
