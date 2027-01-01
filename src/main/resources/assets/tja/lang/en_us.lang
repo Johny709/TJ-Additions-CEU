@@ -481,6 +481,7 @@ metaitem.void_advanced_energy_cover.name=Advanced Void Energy Cover
 metaitem.gauge_dropper.name=Gauge Dropper
 metaitem.nbt_reader.name=NBT Reader
 metaitem.void_plunger.name=Super & Void Plunger
+metaitem.toolbox.name=Toolbox
 
 metaitem.creative_energy_cover.set.energy_rate=Set Energy Rate
 metaitem.creative_energy_cover.set.voltage=Set Voltage
@@ -499,7 +500,7 @@ metaitem.gauge_dropper.mode.description=§fVoiding Mode §7will void the fluid o
 metaitem.nbt_reader.description=§fShift-Right-Click§7 on a tile entity to store NBT data. §fRight-Click§7 to view NBT data. §fShift-Right-Click§7 in air to clear tile entity data. Put item in slot to view it's NBT data.
 metaitem.nbt_reader.saved=Saved NBT data of %s.
 metaitem.nbt_reader.clear=Cleared NBT data of tile entity.
-metaitem.void_plunger.description=Right-Click to void items and fluids from GT Tile Entities. Right-Click to toggle Voiding Mode. Disabling Voiding Mode sends items to Player's Inventory
+metaitem.void_plunger.description=§fRight-Click§7 to void items and fluids from GT Tile Entities. §fRight-Click§7 to toggle Voiding Mode. Disabling Voiding Mode sends items to Player's Inventory
 metaitem.void_plunger.mode=Voiding: §e%s§r
 metaitem.void_plunger.mode.toggle=Toggle to set §fVoiding mode.
 metaitem.void_plunger.message.fail=Not a GT Tile Entity.
@@ -508,6 +509,7 @@ metaitem.void_plunger.message.void.item.input=Extracted item inputs:
 metaitem.void_plunger.message.void.fluid.input=Extracted fluid inputs:
 metaitem.void_plunger.message.void.item.output=Extracted item outputs:
 metaitem.void_plunger.message.void.fluid.output=Extracted fluid outputs:
+metaitem.toolbox.description=To store tools. Can be also used for fixing maintenance. §fRight-click§7 on controller with tools or tape inside.
 
 void_cover.mode.normal=Normal
 void_cover.mode.exact=Exact

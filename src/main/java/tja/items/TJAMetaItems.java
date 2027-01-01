@@ -17,6 +17,7 @@ public final class TJAMetaItems {
     public static MetaItem<?>.MetaValueItem GAUGE_DROPPER;
     public static MetaItem<?>.MetaValueItem NBT_READER;
     public static MetaItem<?>.MetaValueItem VOID_PLUNGER;
+    public static MetaItem<?>.MetaValueItem TOOLBOX;
 
     public static MetaItem<?>.MetaValueItem MIXED_METAL_INGOT;
     public static MetaItem<?>.MetaValueItem ADVANCED_ALLOY_PLATE;
