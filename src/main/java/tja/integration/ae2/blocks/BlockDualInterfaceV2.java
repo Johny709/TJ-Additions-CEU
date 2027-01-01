@@ -197,7 +197,8 @@ public class BlockDualInterfaceV2 extends BlockInterface {
                         .autoUpdate(true)
                         .textBuilder(richText -> richText.addLine(interfaceName.getStringValue())))
                 .child(tabArea
-                        .right(100).top(3)
+                        .pos(-28, 3)
+                        .coverChildren()
                         .child(new PageButton(0, controller)
                                 .tab(GuiTextures.TAB_LEFT, 0)
                                 .addTooltipLine(IKey.lang("tile.me.super_interface.name"))

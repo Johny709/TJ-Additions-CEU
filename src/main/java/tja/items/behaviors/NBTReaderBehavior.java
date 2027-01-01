@@ -15,16 +15,15 @@ import gregtech.api.mui.factory.MetaItemGuiFactory;
 import gregtech.common.mui.widget.ScrollableTextWidget;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.ActionResult;
-import net.minecraft.util.EnumActionResult;
-import net.minecraft.util.EnumFacing;
-import net.minecraft.util.EnumHand;
+import net.minecraft.util.*;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.text.TextComponentTranslation;
 import net.minecraft.world.World;
+import tja.TJA;
 import tja.items.TJAMetaItems;
 import tja.items.handlers.FilteredItemStackHandler;
 import tja.mui.slot.TJAModularSlot;
@@ -32,9 +31,20 @@ import tja.mui.sync.TJALabelSH;
 import tja.mui.widget.TJALabelWidget;
 import tja.util.references.ObjectReference;
 
+import javax.annotation.Nonnull;
 import java.util.List;
 
 public class NBTReaderBehavior implements IItemBehaviour, ItemUIFactory {
+
+    private static final ResourceLocation OVERRIDE_KEY_LOCATION = new ResourceLocation(TJA.MOD_ID, "nbt_reader");
+
+    @Override
+    public void addPropertyOverride(@Nonnull Item item) {
+        item.addPropertyOverride(OVERRIDE_KEY_LOCATION, (stack, world, entity) ->
+                entity != null && (stack.getOrCreateSubCompound("NBTReader").hasKey("TEName") ||
+                        stack.getOrCreateSubCompound("NBTReader").hasKey("NBTReaderSlot"))
+                        ? 1.0F : 0.0F);
+    }
 
     @Override
     public ActionResult<ItemStack> onItemRightClick(World world, EntityPlayer player, EnumHand hand) {
@@ -129,7 +139,7 @@ public class NBTReaderBehavior implements IItemBehaviour, ItemUIFactory {
                         .slot(new TJAModularSlot(largeItemStackHandler, 0)))
                 .child(new ScrollableTextWidget()
                         .pos(10, 7)
-                        .size(185, 140)
+                        .size(181, 140)
                         .autoUpdate(true)
                         .textBuilder(textBuilder -> textBuilder.add(emptySlot.getBoolValue() ? teData : itemData.getValue())))
                 .child(SlotGroupWidget.playerInventory(7, true, (i, slot) -> {

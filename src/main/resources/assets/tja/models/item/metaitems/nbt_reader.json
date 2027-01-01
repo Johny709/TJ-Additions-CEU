@@ -2,5 +2,19 @@
   "parent": "item/generated",
   "textures": {
     "layer0": "tja:items/metaitems/paper_punch_card/paper.punch.card.encoded"
-  }
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "tja:nbt_reader": 0
+      },
+      "model": "tja:item/metaitems/paper_punch_card/not_encoded"
+    },
+    {
+      "predicate": {
+        "tja:nbt_reader": 1
+      },
+      "model": "tja:item/metaitems/paper_punch_card/encoded"
+    }
+  ]
 }

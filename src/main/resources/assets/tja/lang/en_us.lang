@@ -498,6 +498,8 @@ metaitem.void_plunger.mode.toggle=Toggle to set §fVoiding mode.
 metaitem.gauge_dropper.description=Allows to control fluid pickup in precise amounts. §9Fluid throughput §7is limited by max capacity.
 metaitem.gauge_dropper.mode.description=§fVoiding Mode §7will void the fluid on pickup and it's not limited by max capacity.
 metaitem.nbt_reader.description=§fShift-Right-Click§7 on a tile entity to store NBT data. §fRight-Click§7 to view NBT data. §fShift-Right-Click§7 in air to clear tile entity data. Put item in slot to view it's NBT data.
+metaitem.nbt_reader.saved=Saved NBT data of %s.
+metaitem.nbt_reader.clear=Cleared NBT data of tile entity.
 
 void_cover.mode.normal=Normal
 void_cover.mode.exact=Exact
