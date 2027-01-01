@@ -16,7 +16,6 @@ import com.cleanroommc.modularui.value.sync.InteractionSyncHandler;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.cleanroommc.modularui.widget.scroll.VerticalScrollData;
 import com.cleanroommc.modularui.widgets.ButtonWidget;
-import com.cleanroommc.modularui.widgets.SlotGroupWidget;
 import com.cleanroommc.modularui.widgets.layout.Flow;
 import com.cleanroommc.modularui.widgets.layout.Grid;
 import com.cleanroommc.modularui.widgets.slot.ItemSlot;
@@ -187,11 +186,7 @@ public class ItemSuperPatternMultiplier extends Item implements IGuiHolder<GuiDa
                         .addTooltipLine(IKey.lang("nae2.pattern_multiplier.unencode.desc")
                                 .style(TextFormatting.GRAY))
                         .syncHandler("pattern_clear"))
-                .child(SlotGroupWidget.playerInventory(7, true, (i, slot) -> {
-                    if (data.getPlayer().inventory.getStackInSlot(i) == patternMultiTool)
-                        slot.setEnabled(false);
-                    return slot;
-                }));
+                .child(MUIUtils.createPlayerSlots(data.getPlayer(), patternMultiTool));
     }
 
     @Nonnull

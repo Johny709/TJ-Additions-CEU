@@ -4,6 +4,7 @@ import appeng.core.Api;
 import baubles.api.BaublesApi;
 import com.cleanroommc.modularui.api.IPanelHandler;
 import com.cleanroommc.modularui.api.drawable.IKey;
+import com.cleanroommc.modularui.api.widget.IWidget;
 import com.cleanroommc.modularui.drawable.GuiTextures;
 import com.cleanroommc.modularui.factory.PosGuiData;
 import com.cleanroommc.modularui.screen.ModularPanel;
@@ -17,6 +18,7 @@ import com.cleanroommc.modularui.widget.Widget;
 import com.cleanroommc.modularui.widget.scroll.HorizontalScrollData;
 import com.cleanroommc.modularui.widgets.ButtonWidget;
 import com.cleanroommc.modularui.widgets.RichTextWidget;
+import com.cleanroommc.modularui.widgets.SlotGroupWidget;
 import com.cleanroommc.modularui.widgets.TextWidget;
 import com.cleanroommc.modularui.widgets.layout.Flow;
 import com.cleanroommc.modularui.widgets.layout.Grid;
@@ -31,6 +33,7 @@ import gregtech.api.util.KeyUtil;
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenCustomHashMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
 import it.unimi.dsi.fastutil.objects.Object2ObjectMap;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -40,13 +43,13 @@ import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.items.IItemHandler;
 import net.minecraftforge.items.IItemHandlerModifiable;
-import org.apache.commons.lang3.tuple.Pair;
 import tja.TJAValues;
 import tja.capability.IRecipeInfo;
 import tja.integration.ae2.*;
 import tja.items.TJAAE2Items;
 import tja.items.handlers.FilteredItemStackHandler;
 import tja.mui.slot.TJAModularSlot;
+import tja.mui.slot.UnclickableItemSlot;
 import tja.mui.sync.SelectionWidgetGroupSH;
 import tja.util.Counter;
 import tja.util.TJAItemUtils;
@@ -54,10 +57,9 @@ import tja.util.TJAUtility;
 import tja.util.map.Strategies;
 
 import javax.annotation.Nonnull;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 import java.util.regex.Pattern;
+import java.util.stream.Collectors;
 
 public final class MUIUtils {
 
@@ -832,25 +834,24 @@ public final class MUIUtils {
                                 .syncHandler("pattern_clear"));
     }
 
-    public static Pair<ItemStack, Integer> getPatternMultiTool(PosGuiData data) {
+    public static ItemStack getPatternMultiTool(PosGuiData data) {
         return Optional.of(data.getPlayer().inventory.mainInventory)
                 .map(inventory -> {
                     final ItemStack multiPattern = TJAItemUtils.getItemStackFromName("nae2:pattern_multiplier");
                     final ItemStack multiPattern2 = TJAAE2Items.SUPER_PATTERN_MULTIPLIER.maybeStack(1).orElse(ItemStack.EMPTY);
-                    for (int i = 0; i < inventory.size(); i++) {
-                        final ItemStack stack = inventory.get(i);
+                    for (final ItemStack stack : inventory) {
                         if ((TJAValues.isModLoaded(TJAValues.NAE2_MOD_ID) && stack.isItemEqual(multiPattern)) || stack.isItemEqual(multiPattern2))
-                            return Pair.of(stack, i);
+                            return stack;
                     }
                     if (TJAValues.isModLoaded(TJAValues.BAUBLES_MOD_ID)) {
                         final IItemHandlerModifiable baubleSlots = BaublesApi.getBaublesHandler(data.getPlayer());
                         for (int i = 0; i < baubleSlots.getSlots(); i++) {
                             final ItemStack stack = baubleSlots.getStackInSlot(i);
                             if ((TJAValues.isModLoaded(TJAValues.NAE2_MOD_ID) && stack.isItemEqual(multiPattern)) || stack.isItemEqual(multiPattern2))
-                                return Pair.of(baubleSlots.getStackInSlot(i), Integer.MIN_VALUE);
+                                return baubleSlots.getStackInSlot(i);
                         }
                     }
-                    return Pair.of(ItemStack.EMPTY, -1);
+                    return ItemStack.EMPTY;
                 }).get();
     }
 
@@ -878,6 +879,19 @@ public final class MUIUtils {
                 itemHandler.setStackInSlot(compound.getInteger("Slot"), patternStack);
             }
         }
+    }
+
+    /**
+     * @param itemBlacklist prevents the slots from being interacted with if they contain the passed in {@link ItemStack}
+     * @return player slot group widget
+     */
+    public static IWidget createPlayerSlots(EntityPlayer player, ItemStack... itemBlacklist) {
+        final IdentityHashMap<ItemStack, ItemStack> stackIdentityHashMap = new IdentityHashMap<>(Arrays.stream(itemBlacklist)
+                .collect(Collectors.toMap(k -> k, v -> v)));
+        return SlotGroupWidget.playerInventory(7, true, (i, slot) -> {
+            final ItemStack stack = player.inventory.getStackInSlot(i);
+            return stack.isEmpty() || !stackIdentityHashMap.containsValue(stack) ? slot : new UnclickableItemSlot();
+        }).left(7);
     }
 
     public static String numberValidatorInt(String text) {

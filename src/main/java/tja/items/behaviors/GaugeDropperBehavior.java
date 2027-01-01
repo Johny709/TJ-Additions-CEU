@@ -10,7 +10,6 @@ import com.cleanroommc.modularui.value.sync.InteractionSyncHandler;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.cleanroommc.modularui.value.sync.StringSyncValue;
 import com.cleanroommc.modularui.widgets.ButtonWidget;
-import com.cleanroommc.modularui.widgets.SlotGroupWidget;
 import com.cleanroommc.modularui.widgets.ToggleButton;
 import com.cleanroommc.modularui.widgets.textfield.TextFieldWidget;
 import gregtech.api.items.gui.ItemUIFactory;
@@ -125,11 +124,7 @@ public class GaugeDropperBehavior implements IItemBehaviour, ItemUIFactory, IIte
                         .overlay(true, IKey.lang("tja.machine.universal.toggle.fluid_voiding.enabled"))
                         .addTooltipLine(IKey.lang("metaitem.void_plunger.mode.toggle"))
                         .syncHandler("voiding_mode"))
-                .child(SlotGroupWidget.playerInventory(7, true, (i, slot) -> {
-                    if (data.getPlayer().inventory.getStackInSlot(i) == playerStack)
-                        slot.setEnabled(false);
-                    return slot;
-                }));
+                .child(MUIUtils.createPlayerSlots(data.getPlayer(), playerStack));
     }
 
     @Override

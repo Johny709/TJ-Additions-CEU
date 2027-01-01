@@ -38,7 +38,6 @@ import net.minecraft.world.World;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
-import org.apache.commons.lang3.tuple.Pair;
 import tja.TJA;
 import tja.TJAValues;
 import tja.integration.ae2.ISuperInterface;
@@ -146,7 +145,7 @@ public class BlockSuperInterface extends BlockInterface {
         final Flow buttonArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(buttonArea);
 
-        final Pair<ItemStack, Integer> patternMultiTool = MUIUtils.getPatternMultiTool(data);
+        final ItemStack patternMultiTool = MUIUtils.getPatternMultiTool(data);
         final IPanelHandler prioritySettings = syncManager.syncedPanel("me.interface.priority.panel", true,
                 (panelBuilder, subPanel) -> MUIUtils.createPriorityPanel(panelBuilder, subPanel, iface));
         final IPanelHandler itemConfig = syncManager.syncedPanel("item_config.panel", true,
@@ -163,8 +162,7 @@ public class BlockSuperInterface extends BlockInterface {
                         .setLocale("item.me.part.super_interface.name")
                         .setItemLabel(iface.getItemStackRepresentation())
                         .syncHandler("machine_label"))
-                .childIf(patternMultiTool.getValue() != -1, () ->
-                        MUIUtils.createPatternMultiToolWidget(syncManager, settings, patternMultiTool.getKey()))
+                .childIf(!patternMultiTool.isEmpty(), () -> MUIUtils.createPatternMultiToolWidget(syncManager, settings, patternMultiTool))
                 .child(new RichTextWidget()
                         .pos(7, 2)
                         .size(162, 18)
@@ -340,10 +338,6 @@ public class BlockSuperInterface extends BlockInterface {
                             } else prioritySettings.openPanel();
                             return true;
                         }))
-                .child(SlotGroupWidget.playerInventory(7, true, (i, slot) -> {
-                    if (i == patternMultiTool.getValue())
-                        slot.setEnabled(false);
-                    return slot;
-                }));
+                .child(MUIUtils.createPlayerSlots(data.getPlayer(), patternMultiTool));
     }
 }

@@ -6,7 +6,6 @@ import com.cleanroommc.modularui.screen.UISettings;
 import com.cleanroommc.modularui.value.sync.BooleanSyncValue;
 import com.cleanroommc.modularui.value.sync.PanelSyncManager;
 import com.cleanroommc.modularui.widget.Widget;
-import com.cleanroommc.modularui.widgets.SlotGroupWidget;
 import com.cleanroommc.modularui.widgets.slot.ItemSlot;
 import gregtech.api.items.gui.ItemUIFactory;
 import gregtech.api.items.metaitem.stats.IItemBehaviour;
@@ -26,6 +25,7 @@ import net.minecraft.world.World;
 import tja.TJA;
 import tja.items.TJAMetaItems;
 import tja.items.handlers.FilteredItemStackHandler;
+import tja.mui.MUIUtils;
 import tja.mui.slot.TJAModularSlot;
 import tja.mui.sync.TJALabelSH;
 import tja.mui.widget.TJALabelWidget;
@@ -142,11 +142,7 @@ public class NBTReaderBehavior implements IItemBehaviour, ItemUIFactory {
                         .size(181, 140)
                         .autoUpdate(true)
                         .textBuilder(textBuilder -> textBuilder.add(emptySlot.getBoolValue() ? teData : itemData.getValue())))
-                .child(SlotGroupWidget.playerInventory(7, true, (i, slot) -> {
-                    if (data.getPlayer().inventory.getStackInSlot(i) == playerStack)
-                        slot.setEnabled(false);
-                    return slot;
-                }).left(7));
+                .child(MUIUtils.createPlayerSlots(data.getPlayer(), playerStack));
     }
 
     @Override
