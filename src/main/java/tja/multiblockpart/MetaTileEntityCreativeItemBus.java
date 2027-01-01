@@ -36,6 +36,7 @@ import tja.TJAValues;
 import tja.integration.ae2.IItemConfigSetter;
 import tja.items.handlers.NotifiableLargeItemStackHandler;
 import tja.mui.MUIUtils;
+import tja.mui.TJAGuiTextures;
 import tja.mui.sync.SelectionWidgetGroupSH;
 import tja.mui.sync.TJALabelSH;
 import tja.mui.sync.TJAPhantomItemSlotSH;
@@ -115,9 +116,9 @@ public class MetaTileEntityCreativeItemBus extends MetaTileEntityMultiblockNotif
         });
         return ModularPanel.defaultPanel("creative_item_bus.gui", 196, 184)
                 .child(new TJALabelWidget()
-                        .pos(7, -18)
-                        .size(162, 18)
-                        .background(GTGuiTextures.BUTTON)
+                        .pos(7, -20)
+                        .size(162, 20)
+                        .background(TJAGuiTextures.MACHINE_LABEL)
                         .setLocale(this.getMetaFullName())
                         .setItemLabel(this.getStackForm())
                         .syncHandler("machine_label"))

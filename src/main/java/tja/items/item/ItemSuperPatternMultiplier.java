@@ -39,6 +39,8 @@ import tja.items.handlers.FilteredItemStackHandler;
 import tja.mui.MUIUtils;
 import tja.mui.TJAGuiTextures;
 import tja.mui.slot.TJAModularSlot;
+import tja.mui.sync.TJALabelSH;
+import tja.mui.widget.TJALabelWidget;
 import tja.util.TJAItemUtils;
 import tja.util.TJAUtility;
 
@@ -50,6 +52,8 @@ public class ItemSuperPatternMultiplier extends Item implements IGuiHolder<GuiDa
 
     @Override
     public ModularPanel buildUI(GuiData data, PanelSyncManager syncManager, UISettings settings) {
+        syncManager.syncValue("machine_label", new TJALabelSH());
+
         final ItemStack patternMultiTool = data.getMainHandItem();
         final NBTTagCompound compound = TJAItemUtils.getCompoundFromStack(patternMultiTool);
         final NBTTagCompound invTag = compound.getCompoundTag("inv");
@@ -103,6 +107,13 @@ public class ItemSuperPatternMultiplier extends Item implements IGuiHolder<GuiDa
         });
 
         return ModularPanel.defaultPanel("super_pattern_multiplier.gui", 176, 200)
+                .child(new TJALabelWidget()
+                        .pos(7, -18)
+                        .size(162, 18)
+                        .background(TJAGuiTextures.MACHINE_LABEL_2)
+                        .setLocale("item.me.part.super_pattern_multiplier.name")
+                        .setItemLabel(new ItemStack(this))
+                        .syncHandler("machine_label"))
                 .child(new Grid()
                         .pos(7, 7)
                         .size(166, 72)

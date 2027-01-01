@@ -15,7 +15,6 @@ import com.cleanroommc.modularui.widgets.*;
 import com.cleanroommc.modularui.widgets.layout.Flow;
 import com.cleanroommc.modularui.widgets.layout.Grid;
 import com.cleanroommc.modularui.widgets.slot.*;
-import gregtech.api.mui.GTGuiTextures;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
@@ -107,34 +106,17 @@ public class BlockStockingDualInterface extends BlockInterface {
         syncManager.syncValue("machine_label", new TJALabelSH());
         final StringSyncValue interfaceName = new StringSyncValue(iface::getCustomInventoryName);
         syncManager.syncValue("interface_name", interfaceName);
-        final BooleanSyncValue itemAutoPullValue = new BooleanSyncValue(() ->
-                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.BLOCK).ordinal() == 0, iface::setItemAutoPull);
-        syncManager.syncValue("item_auto_pull", itemAutoPullValue);;
-        syncManager.syncValue("item_auto_push", new BooleanSyncValue(() ->
-                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.STICKY_MODE).ordinal() == 0, iface::setItemAutoPush));
-        syncManager.syncValue("fluid_auto_pull", new BooleanSyncValue(() ->
-                iface.getDualityFluidInterface().getConfigManager().getSetting(Settings.BLOCK).ordinal() == 0, iface::setFluidAutoPull));
-        syncManager.syncValue("fluid_auto_push", new BooleanSyncValue(() ->
-                iface.getDualityFluidInterface().getConfigManager().getSetting(Settings.STICKY_MODE).ordinal() == 0, iface::setFluidAutoPush));
-        final PagedWidget.Controller controller = new PagedWidget.Controller();
-        syncManager.syncValue("controller", new PagedWidgetSyncHandler(controller));
         final SelectionWidgetGroupSH selectionWidgetGroupSH = new SelectionWidgetGroupSH();
         syncManager.syncValue("selection", selectionWidgetGroupSH);
         final SelectionWidgetGroupSH selectionWidgetGroupSH2 = new SelectionWidgetGroupSH();
         syncManager.syncValue("selection_2", selectionWidgetGroupSH2);
+        final PagedWidget.Controller controller = new PagedWidget.Controller();
+        syncManager.syncValue("controller", new PagedWidgetSyncHandler(controller));
 
         syncManager.registerSlotGroup(new SlotGroup("item_upgrade_inventory", 1, 1, true));
         syncManager.registerSlotGroup(new SlotGroup("fluid_upgrade_inventory", 1, 1, true));
         syncManager.registerSlotGroup(new SlotGroup("storage_inventory", 9, 2, true));
 
-        final Flow itemUpgradeArea = Flow.col();
-        settings.getRecipeViewerSettings().addExclusionArea(itemUpgradeArea);
-        final Flow itemButtonArea = Flow.col();
-        settings.getRecipeViewerSettings().addExclusionArea(itemButtonArea);
-        final Flow fluidUpgradeArea = Flow.col();
-        settings.getRecipeViewerSettings().addExclusionArea(fluidUpgradeArea);
-        final Flow fluidButtonArea = Flow.col();
-        settings.getRecipeViewerSettings().addExclusionArea(fluidButtonArea);
         final Flow tabArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(tabArea);
 
@@ -156,9 +138,9 @@ public class BlockStockingDualInterface extends BlockInterface {
         });
         return ModularPanel.defaultPanel("me.stocking_dual_interface.gui", 176, 292)
                 .child(new TJALabelWidget()
-                        .pos(7, -18)
-                        .size(162, 18)
-                        .background(GTGuiTextures.BUTTON)
+                        .pos(7, -19)
+                        .size(162, 19)
+                        .background(TJAGuiTextures.MACHINE_LABEL_2)
                         .setLocale("item.me.part.stocking_dual_interface.name")
                         .setItemLabel(iface.getItemStackRepresentation())
                         .syncHandler("machine_label"))
@@ -202,108 +184,136 @@ public class BlockStockingDualInterface extends BlockInterface {
                                 .overlay(iface.getFluidTabTexture())))
                 .child(new PagedWidget<>()
                         .controller(controller)
-                        .addPage(Flow.row()
-                                .child(IKey.lang("gui.appliedenergistics2.Config").asWidget()
-                                        .pos(7, 23)
-                                        .size(162, 8))
-                                .child(IKey.lang("gui.appliedenergistics2.StoredItems").asWidget()
-                                        .pos(7, 109)
-                                        .size(162, 8))
-                                .child(IKey.lang("container.inventory").asWidget()
-                                        .pos(7, 198)
-                                        .size(162, 8))
-                                .child(new SelectionWidgetGroup()
-                                        .pos(7, 34)
-                                        .size(162, iface.getInterfaceDuality().getConfig().getSlots() * 18 / 9)
-                                        .gridOfSizeWidth(iface.getInterfaceDuality().getConfig().getSlots(), 9, (x, y, i) -> new TJAPhantomItemSlotWidget()
-                                                .background(TJAGuiTextures.SLOT_DOWN)
-                                                .syncHandler(new TJAPhantomItemSlotSH(iface.getInterfaceDuality().getConfig(), i)))
-                                        .syncHandler("selection"))
-                                .child(new Grid()
-                                        .pos(7,121)
-                                        .size(162, iface.getInterfaceDuality().getStorage().getSlots() * 18 / 9)
-                                        .gridOfSizeWidth(iface.getInterfaceDuality().getStorage().getSlots(), 9, (x, y, i) -> new ItemSlot()
-                                                .slot(new TJAModularSlot(iface.getInterfaceDuality().getStorage(), i)
-                                                        .slotGroup("storage_inventory"))))
-                                .child(itemUpgradeArea
-                                        .left(179)
-                                        .size(32, 194)
-                                        .background(GuiTextures.MC_BACKGROUND)
-                                        .children(10, i -> new ItemSlot()
-                                                .marginTop(i == 0 ? 7 : 0)
-                                                .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
-                                                .slot(new TJAModularSlot(iface.getInterfaceDuality().getInventoryByName("upgrades"), i)
-                                                        .slotGroup("item_upgrade_inventory"))))
-                                .child(itemButtonArea
-                                        .pos(-20, 60)
-                                        .coverChildren()
-                                        .child(new ToggleButton()
-                                                .marginTop(2)
-                                                .size(16)
-                                                .stateBackground(TJAGuiTextures.TOGGLE_AUTO_PULL)
-                                                .addTooltipLine(IKey.lang("tile.me.stocking_interface.auto_pull"))
-                                                .addTooltipLine(IKey.lang("tile.me.stocking_interface.auto_pull.description")
-                                                        .style(TextFormatting.GRAY))
-                                                .syncHandler("item_auto_pull"))
-                                        .child(new ToggleButton()
-                                                .marginTop(2)
-                                                .size(16)
-                                                .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
-                                                .addTooltipLine(IKey.lang("tile.me.stocking_interface.auto_push"))
-                                                .addTooltipLine(IKey.lang("tile.me.stocking_interface.auto_push.description")
-                                                        .style(TextFormatting.GRAY))
-                                                .syncHandler("item_auto_push"))))
-                        .addPage(Flow.row()
-                                .child(IKey.lang("gui.appliedenergistics2.Config").asWidget()
-                                        .pos(7, 23)
-                                        .size(162, 8))
-                                .child(IKey.lang("gui.appliedenergistics2.StoredFluids").asWidget()
-                                        .pos(7, 109)
-                                        .size(162, 8))
-                                .child(IKey.lang("container.inventory").asWidget()
-                                        .pos(7, 198)
-                                        .size(162, 8))
-                                .child(new SelectionWidgetGroup()
-                                        .pos(7, 34)
-                                        .size(162, iface.getDualityFluidInterface().getConfig().getSlots() * 18 / 9)
-                                        .gridOfSizeWidth(iface.getDualityFluidInterface().getConfig().getSlots(), 9, (x, y, i) -> new TJAPhantomFluidSlotWidget()
-                                                .background(TJAGuiTextures.SLOT_DOWN)
-                                                .syncHandler(new TJAPhantomAEFluidSlotSH(iface.getDualityFluidInterface().getConfig(), i)))
-                                        .syncHandler("selection_2"))
-                                .child(new Grid()
-                                        .pos(7,121)
-                                        .size(162, iface.getDualityFluidInterface().getTanks().getSlots() * 18 / 9)
-                                        .gridOfSizeWidth(iface.getDualityFluidInterface().getTanks().getSlots(), 9, (x, y, i) -> new FluidSlot()
-                                                .background(GuiTextures.SLOT_ITEM)
-                                                .syncHandler((IMultiFluidTankHandler) iface.getDualityFluidInterface().getTanks(), i)))
-                                .child(fluidUpgradeArea
-                                        .left(179)
-                                        .size(32, 86)
-                                        .background(GuiTextures.MC_BACKGROUND)
-                                        .children(4, i -> new ItemSlot()
-                                                .marginTop(i == 0 ? 7 : 0)
-                                                .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
-                                                .slot(new TJAModularSlot(iface.getDualityFluidInterface().getInventoryByName("upgrades"), i)
-                                                        .slotGroup("fluid_upgrade_inventory"))))
-                                .child(fluidButtonArea
-                                        .pos(-20, 60)
-                                        .coverChildren()
-                                        .child(new ToggleButton()
-                                                .marginTop(2)
-                                                .size(16)
-                                                .stateBackground(TJAGuiTextures.TOGGLE_AUTO_PULL)
-                                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull"))
-                                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull.description")
-                                                        .style(TextFormatting.GRAY))
-                                                .syncHandler("fluid_auto_pull"))
-                                        .child(new ToggleButton()
-                                                .marginTop(2)
-                                                .size(16)
-                                                .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
-                                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push"))
-                                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push.description")
-                                                        .style(TextFormatting.GRAY))
-                                                .syncHandler("fluid_auto_push")))))
+                        .addPage(createStockingTab(data, syncManager, settings, iface))
+                        .addPage(createFluidStockingTab(data, syncManager, settings, iface)))
                 .bindPlayerInventory();
+    }
+
+    private static Flow createStockingTab(PosGuiData data, PanelSyncManager syncManager, UISettings settings, ISuperDualInterface iface) {
+        syncManager.syncValue("item_auto_pull", new BooleanSyncValue(() ->
+                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.BLOCK).ordinal() == 0, iface::setItemAutoPull));
+        syncManager.syncValue("item_auto_push", new BooleanSyncValue(() ->
+                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.STICKY_MODE).ordinal() == 0, iface::setItemAutoPush));
+
+        final Flow itemUpgradeArea = Flow.col();
+        settings.getRecipeViewerSettings().addExclusionArea(itemUpgradeArea);
+        final Flow itemButtonArea = Flow.col();
+        settings.getRecipeViewerSettings().addExclusionArea(itemButtonArea);
+
+        return Flow.row()
+                .child(IKey.lang("gui.appliedenergistics2.Config").asWidget()
+                        .pos(7, 23)
+                        .size(162, 8))
+                .child(IKey.lang("gui.appliedenergistics2.StoredItems").asWidget()
+                        .pos(7, 109)
+                        .size(162, 8))
+                .child(IKey.lang("container.inventory").asWidget()
+                        .pos(7, 198)
+                        .size(162, 8))
+                .child(new SelectionWidgetGroup()
+                        .pos(7, 34)
+                        .size(162, iface.getInterfaceDuality().getConfig().getSlots() * 18 / 9)
+                        .gridOfSizeWidth(iface.getInterfaceDuality().getConfig().getSlots(), 9, (x, y, i) -> new TJAPhantomItemSlotWidget()
+                                .background(TJAGuiTextures.SLOT_DOWN)
+                                .syncHandler(new TJAPhantomItemSlotSH(iface.getInterfaceDuality().getConfig(), i)))
+                        .syncHandler("selection"))
+                .child(new Grid()
+                        .pos(7,121)
+                        .size(162, iface.getInterfaceDuality().getStorage().getSlots() * 18 / 9)
+                        .gridOfSizeWidth(iface.getInterfaceDuality().getStorage().getSlots(), 9, (x, y, i) -> new ItemSlot()
+                                .slot(new TJAModularSlot(iface.getInterfaceDuality().getStorage(), i)
+                                        .slotGroup("storage_inventory"))))
+                .child(itemUpgradeArea
+                        .left(179)
+                        .size(32, 194)
+                        .background(GuiTextures.MC_BACKGROUND)
+                        .children(10, i -> new ItemSlot()
+                                .marginTop(i == 0 ? 7 : 0)
+                                .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
+                                .slot(new TJAModularSlot(iface.getInterfaceDuality().getInventoryByName("upgrades"), i)
+                                        .slotGroup("item_upgrade_inventory"))))
+                .child(itemButtonArea
+                        .pos(-20, 60)
+                        .coverChildren()
+                        .child(new ToggleButton()
+                                .marginTop(2)
+                                .size(16)
+                                .stateBackground(TJAGuiTextures.TOGGLE_AUTO_PULL)
+                                .addTooltipLine(IKey.lang("tile.me.stocking_interface.auto_pull"))
+                                .addTooltipLine(IKey.lang("tile.me.stocking_interface.auto_pull.description")
+                                        .style(TextFormatting.GRAY))
+                                .syncHandler("item_auto_pull"))
+                        .child(new ToggleButton()
+                                .marginTop(2)
+                                .size(16)
+                                .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
+                                .addTooltipLine(IKey.lang("tile.me.stocking_interface.auto_push"))
+                                .addTooltipLine(IKey.lang("tile.me.stocking_interface.auto_push.description")
+                                        .style(TextFormatting.GRAY))
+                                .syncHandler("item_auto_push")));
+    }
+
+    private static Flow createFluidStockingTab(PosGuiData data, PanelSyncManager syncManager, UISettings settings, ISuperDualInterface iface) {
+        syncManager.syncValue("fluid_auto_pull", new BooleanSyncValue(() ->
+                iface.getDualityFluidInterface().getConfigManager().getSetting(Settings.BLOCK).ordinal() == 0, iface::setFluidAutoPull));
+        syncManager.syncValue("fluid_auto_push", new BooleanSyncValue(() ->
+                iface.getDualityFluidInterface().getConfigManager().getSetting(Settings.STICKY_MODE).ordinal() == 0, iface::setFluidAutoPush));
+
+        final Flow fluidUpgradeArea = Flow.col();
+        settings.getRecipeViewerSettings().addExclusionArea(fluidUpgradeArea);
+        final Flow fluidButtonArea = Flow.col();
+        settings.getRecipeViewerSettings().addExclusionArea(fluidButtonArea);
+
+        return Flow.row()
+                .child(IKey.lang("gui.appliedenergistics2.Config").asWidget()
+                        .pos(7, 23)
+                        .size(162, 8))
+                .child(IKey.lang("gui.appliedenergistics2.StoredFluids").asWidget()
+                        .pos(7, 109)
+                        .size(162, 8))
+                .child(IKey.lang("container.inventory").asWidget()
+                        .pos(7, 198)
+                        .size(162, 8))
+                .child(new SelectionWidgetGroup()
+                        .pos(7, 34)
+                        .size(162, iface.getDualityFluidInterface().getConfig().getSlots() * 18 / 9)
+                        .gridOfSizeWidth(iface.getDualityFluidInterface().getConfig().getSlots(), 9, (x, y, i) -> new TJAPhantomFluidSlotWidget()
+                                .background(TJAGuiTextures.SLOT_DOWN)
+                                .syncHandler(new TJAPhantomAEFluidSlotSH(iface.getDualityFluidInterface().getConfig(), i)))
+                        .syncHandler("selection_2"))
+                .child(new Grid()
+                        .pos(7,121)
+                        .size(162, iface.getDualityFluidInterface().getTanks().getSlots() * 18 / 9)
+                        .gridOfSizeWidth(iface.getDualityFluidInterface().getTanks().getSlots(), 9, (x, y, i) -> new FluidSlot()
+                                .background(GuiTextures.SLOT_ITEM)
+                                .syncHandler((IMultiFluidTankHandler) iface.getDualityFluidInterface().getTanks(), i)))
+                .child(fluidUpgradeArea
+                        .left(179)
+                        .size(32, 86)
+                        .background(GuiTextures.MC_BACKGROUND)
+                        .children(4, i -> new ItemSlot()
+                                .marginTop(i == 0 ? 7 : 0)
+                                .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
+                                .slot(new TJAModularSlot(iface.getDualityFluidInterface().getInventoryByName("upgrades"), i)
+                                        .slotGroup("fluid_upgrade_inventory"))))
+                .child(fluidButtonArea
+                        .pos(-20, 60)
+                        .coverChildren()
+                        .child(new ToggleButton()
+                                .marginTop(2)
+                                .size(16)
+                                .stateBackground(TJAGuiTextures.TOGGLE_AUTO_PULL)
+                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull"))
+                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull.description")
+                                        .style(TextFormatting.GRAY))
+                                .syncHandler("fluid_auto_pull"))
+                        .child(new ToggleButton()
+                                .marginTop(2)
+                                .size(16)
+                                .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
+                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push"))
+                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push.description")
+                                        .style(TextFormatting.GRAY))
+                                .syncHandler("fluid_auto_push")));
     }
 }

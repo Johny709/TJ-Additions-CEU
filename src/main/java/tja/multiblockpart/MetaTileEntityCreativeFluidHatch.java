@@ -37,6 +37,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import tja.TJAValues;
 import tja.integration.ae2.IFluidConfigSetter;
 import tja.mui.MUIUtils;
+import tja.mui.TJAGuiTextures;
 import tja.mui.sync.SelectionWidgetGroupSH;
 import tja.mui.sync.TJALabelSH;
 import tja.mui.sync.TJAPhantomFluidSlotSH;
@@ -134,9 +135,9 @@ public class MetaTileEntityCreativeFluidHatch extends MetaTileEntityMultiblockNo
         });
         return ModularPanel.defaultPanel("creative_fluid_hatch.gui", 196, 184)
                 .child(new TJALabelWidget()
-                        .pos(7, -18)
-                        .size(162, 18)
-                        .background(GTGuiTextures.BUTTON)
+                        .pos(7, -20)
+                        .size(162, 20)
+                        .background(TJAGuiTextures.MACHINE_LABEL)
                         .setLocale(this.getMetaFullName())
                         .setItemLabel(this.getStackForm())
                         .syncHandler("machine_label"))

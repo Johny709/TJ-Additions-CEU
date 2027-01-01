@@ -18,7 +18,6 @@ import com.cleanroommc.modularui.widgets.layout.Grid;
 import com.cleanroommc.modularui.widgets.slot.FluidSlot;
 import com.cleanroommc.modularui.widgets.slot.ItemSlot;
 import com.cleanroommc.modularui.widgets.slot.SlotGroup;
-import gregtech.api.mui.GTGuiTextures;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
@@ -119,9 +118,9 @@ public class BlockSuperFluidInterface extends BlockFluidInterface {
         });
         return ModularPanel.defaultPanel("me.super_fluid_interface.gui", 176, 292)
                 .child(new TJALabelWidget()
-                        .pos(7, -18)
-                        .size(162, 18)
-                        .background(GTGuiTextures.BUTTON)
+                        .pos(7, -19)
+                        .size(162, 19)
+                        .background(TJAGuiTextures.MACHINE_LABEL_2)
                         .setLocale("item.me.part.super_fluid_interface.name")
                         .setItemLabel(iface.getItemStackRepresentation())
                         .syncHandler("machine_label"))

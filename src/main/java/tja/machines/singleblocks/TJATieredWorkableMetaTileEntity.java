@@ -30,6 +30,7 @@ import net.minecraftforge.items.ItemStackHandler;
 import tja.capability.IJEIRecipeUID;
 import tja.capability.TJADataCodes;
 import tja.capability.handler.IMachineHandler;
+import tja.mui.TJAGuiTextures;
 import tja.mui.sync.TJALabelSH;
 import tja.mui.widget.TJALabelWidget;
 
@@ -92,9 +93,9 @@ public abstract class TJATieredWorkableMetaTileEntity extends TJATieredMetaTileE
 
         return ModularPanel.defaultPanel(this.getMetaFullName() + ".gui", 200, 166)
                 .child(new TJALabelWidget()
-                        .pos(7, -18)
-                        .size(162, 18)
-                        .background(GTGuiTextures.BUTTON)
+                        .pos(7, -20)
+                        .size(162, 20)
+                        .background(TJAGuiTextures.MACHINE_LABEL)
                         .setLocale(this.getMetaFullName())
                         .setItemLabel(this.getStackForm())
                         .syncHandler("machine_label"))

@@ -37,6 +37,7 @@ import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
 import tja.TJAValues;
 import tja.mui.MUIUtils;
+import tja.mui.TJAGuiTextures;
 import tja.mui.sync.TJALabelSH;
 import tja.mui.widget.TJALabelWidget;
 import tja.textures.TJATextures;
@@ -114,9 +115,9 @@ public class MetaTileEntityCreativeEnergyHatch extends MetaTileEntityMultiblockP
 
         return ModularPanel.defaultPanel("creative_energy_hatch.gui", 196, 180)
                 .child(new TJALabelWidget()
-                        .pos(7, -18)
-                        .size(162, 18)
-                        .background(GTGuiTextures.BUTTON)
+                        .pos(7, -20)
+                        .size(162, 20)
+                        .background(TJAGuiTextures.MACHINE_LABEL)
                         .setLocale(this.getMetaFullName())
                         .setItemLabel(this.getStackForm())
                         .syncHandler("machine_label"))

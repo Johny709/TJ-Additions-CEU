@@ -18,7 +18,9 @@ public final class TJAGuiTextures {
     public static final UITexture SELECTION_BOX = UITexture.builder().location(resource("textures/gui/base/select_box"))
             .imageSize(16, 16).adaptable(1).build();
     public static final UITexture MACHINE_LABEL = UITexture.builder().location(resource("textures/gui/base/machine_label"))
-            .imageSize(18, 18).adaptable(1).build();
+            .imageSize(18, 18).adaptable(2).canApplyTheme().build();
+    public static final UITexture MACHINE_LABEL_2 = UITexture.builder().location(resource("textures/gui/base/machine_label_2"))
+            .imageSize(18, 18).adaptable(3).canApplyTheme().build();
 
     public static final UITexture BASIC_BAR = UITexture.builder().location(resource("textures/gui/bar/basic_bar"))
             .imageSize(16, 16).adaptable(1).build();

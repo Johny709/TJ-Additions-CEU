@@ -59,6 +59,7 @@ import tja.TJAValues;
 import tja.integration.ae2.ITIckSetter;
 import tja.items.handlers.NotifiableLargeItemStackHandler;
 import tja.mui.MUIUtils;
+import tja.mui.TJAGuiTextures;
 import tja.mui.sync.TJALabelSH;
 import tja.mui.widget.TJALabelWidget;
 import tja.textures.TJATextures;
@@ -161,9 +162,9 @@ public class MetaTileEntitySuperItemBus extends MetaTileEntityMultiblockNotifiab
         }));
         return ModularPanel.defaultPanel("super_bus.gui", 200, 145 + offsetY)
                 .child(new TJALabelWidget()
-                        .marginBottom(18)
-                        .size(162, 18)
-                        .background(GTGuiTextures.BUTTON)
+                        .pos(7, -20)
+                        .size(162, 20)
+                        .background(TJAGuiTextures.MACHINE_LABEL)
                         .setLocale(this.getMetaFullName())
                         .setItemLabel(this.getStackForm())
                         .syncHandler("machine_label"))

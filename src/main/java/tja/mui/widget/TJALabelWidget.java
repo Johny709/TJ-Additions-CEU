@@ -129,7 +129,7 @@ public class TJALabelWidget extends Widget<TJALabelWidget> implements Interactab
         final String locale = this.getSyncHandler().getLocale() != null ? this.getSyncHandler().getLocale() : this.locale;
         final FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
         if (this.itemLabel != null) {
-            TJAGuiUtils.drawItemStack(0, 0, this.itemLabel, 1);
+            TJAGuiUtils.drawItemStack(2, 2, this.itemLabel, 1);
             widthApplied += 16;
         }
         if (this.fluidLabel != null) {
@@ -145,7 +145,7 @@ public class TJALabelWidget extends Widget<TJALabelWidget> implements Interactab
                 this.slideAtEnd = true;
             Stencil.apply(widthApplied, 0, area.width - 22, area.height, context);
             GlStateManager.enableTexture2D();
-            fontRenderer.drawStringWithShadow(locale1, finalX, 6, this.color);
+            fontRenderer.drawStringWithShadow(locale1, finalX, 7, this.color);
             Stencil.remove();
         }
     }

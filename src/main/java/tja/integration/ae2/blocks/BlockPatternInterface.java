@@ -24,7 +24,6 @@ import com.cleanroommc.modularui.widgets.layout.Flow;
 import com.cleanroommc.modularui.widgets.layout.Grid;
 import com.cleanroommc.modularui.widgets.slot.ItemSlot;
 import com.cleanroommc.modularui.widgets.slot.SlotGroup;
-import gregtech.api.mui.GTGuiTextures;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.client.util.ITooltipFlag;
@@ -147,9 +146,9 @@ public class BlockPatternInterface extends BlockInterface {
                 (panelBuilder, subPanel) -> MUIUtils.createPriorityPanel(panelBuilder, subPanel, iface));
         return ModularPanel.defaultPanel("me.pattern_interface.gui", 176, 292)
                 .child(new TJALabelWidget()
-                        .pos(7, -18)
-                        .size(162, 18)
-                        .background(GTGuiTextures.BUTTON)
+                        .pos(7, -19)
+                        .size(162, 19)
+                        .background(TJAGuiTextures.MACHINE_LABEL_2)
                         .setLocale("item.me.part.pattern_interface.name")
                         .setItemLabel(iface.getItemStackRepresentation())
                         .syncHandler("machine_label"))

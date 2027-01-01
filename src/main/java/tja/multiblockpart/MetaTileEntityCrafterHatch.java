@@ -45,6 +45,7 @@ import net.minecraftforge.items.ItemStackHandler;
 import org.apache.commons.lang3.tuple.ImmutableTriple;
 import org.apache.commons.lang3.tuple.Triple;
 import tja.capability.handler.IRecipeMapProvider;
+import tja.mui.TJAGuiTextures;
 import tja.mui.sync.GTCraftingRecipeTransferSH;
 import tja.mui.sync.SlotDisplayWidgetSH;
 import tja.mui.sync.TJALabelSH;
@@ -105,9 +106,9 @@ public class MetaTileEntityCrafterHatch extends MetaTileEntityMultiblockNotifiab
 
         return ModularPanel.defaultPanel("crafter_hatch.gui", 176, 156)
                 .child(new TJALabelWidget()
-                        .pos(7, -18)
-                        .size(162, 18)
-                        .background(GTGuiTextures.BUTTON)
+                        .pos(7, -20)
+                        .size(162, 20)
+                        .background(TJAGuiTextures.MACHINE_LABEL)
                         .setLocale(this.getMetaFullName())
                         .setItemLabel(this.getStackForm())
                         .syncHandler("machine_label"))

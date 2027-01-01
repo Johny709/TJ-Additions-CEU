@@ -51,6 +51,7 @@ import net.minecraftforge.fml.relauncher.SideOnly;
 import tja.TJAValues;
 import tja.integration.ae2.ITIckSetter;
 import tja.mui.MUIUtils;
+import tja.mui.TJAGuiTextures;
 import tja.mui.sync.TJALabelSH;
 import tja.mui.widget.TJALabelWidget;
 import tja.textures.TJATextures;
@@ -142,9 +143,9 @@ public class MetaTileEntitySuperFluidHatch extends MetaTileEntityMultiblockNotif
         }));
         return ModularPanel.defaultPanel("super_fluid_hatch.gui", 200, 145 + offsetY)
                 .child(new TJALabelWidget()
-                        .pos(7, -18)
-                        .size(162, 18)
-                        .background(GTGuiTextures.BUTTON)
+                        .pos(7, -20)
+                        .size(162, 20)
+                        .background(TJAGuiTextures.MACHINE_LABEL)
                         .setLocale(this.getMetaFullName())
                         .setItemLabel(this.getStackForm())
                         .syncHandler("machine_label"))
