@@ -123,10 +123,10 @@ public class BlockSuperDualInterface extends BlockInterface {
                 iface.getInterfaceDuality().getConfigManager().getSetting(Settings.UNLOCK).ordinal(),
                 i -> iface.setLockCrafting(LockCraftingMode.values()[i])));
         syncManager.syncValue("interface_terminal", new BooleanSyncValue(() ->
-                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.INTERFACE_TERMINAL).ordinal() == 0,
+                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.INTERFACE_TERMINAL).ordinal() != 0,
                 iface::setInterfaceTerminal));
         syncManager.syncValue("fluid_packet", new BooleanSyncValue(() ->
-                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.OPERATION_MODE).ordinal() == 0,
+                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.OPERATION_MODE).ordinal() != 0,
                 iface::setFluidPacket));
         syncManager.syncValue("splitting_items_fluids", new BooleanSyncValue(() ->
                 iface.getInterfaceDuality().getConfigManager().getSetting(Settings.LEVEL_TYPE).ordinal() == 0,

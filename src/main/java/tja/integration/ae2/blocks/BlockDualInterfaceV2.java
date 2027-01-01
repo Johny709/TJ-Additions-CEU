@@ -126,9 +126,9 @@ public class BlockDualInterfaceV2 extends BlockInterface {
         syncManager.syncValue("lock_crafting", new IntSyncValue(() ->
                 iface.getInterfaceDuality().getConfigManager().getSetting(Settings.UNLOCK).ordinal(), i -> iface.setLockCrafting(LockCraftingMode.values()[i])));
         syncManager.syncValue("interface_terminal", new BooleanSyncValue(() ->
-                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.INTERFACE_TERMINAL).ordinal() == 0, iface::setInterfaceTerminal));
+                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.INTERFACE_TERMINAL).ordinal() != 0, iface::setInterfaceTerminal));
         syncManager.syncValue("fluid_packet", new BooleanSyncValue(() ->
-                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.OPERATION_MODE).ordinal() == 0, iface::setFluidPacket));
+                iface.getInterfaceDuality().getConfigManager().getSetting(Settings.OPERATION_MODE).ordinal() != 0, iface::setFluidPacket));
         syncManager.syncValue("splitting_items_fluids", new BooleanSyncValue(() ->
                 iface.getInterfaceDuality().getConfigManager().getSetting(Settings.LEVEL_TYPE).ordinal() == 0, iface::setSplittingItemsFluids));
         syncManager.syncValue("blocking_mode_ex", new IntSyncValue(() ->

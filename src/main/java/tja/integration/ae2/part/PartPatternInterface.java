@@ -110,13 +110,13 @@ public class PartPatternInterface extends PartInterface implements IGuiHolder<Si
 
     @Override
     public void setInterfaceTerminal(boolean interfaceTerminal) {
-        this.getInterfaceDuality().getConfigManager().putSetting(Settings.INTERFACE_TERMINAL, interfaceTerminal ? YesNo.YES : YesNo.NO);
+        this.getInterfaceDuality().getConfigManager().putSetting(Settings.INTERFACE_TERMINAL, interfaceTerminal ? YesNo.NO : YesNo.YES);
         this.getTile().markDirty();
     }
 
     @Override
     public void setFluidPacket(boolean fluidPacket) {
-        this.getInterfaceDuality().getConfigManager().putSetting(Settings.OPERATION_MODE, fluidPacket ? OperationMode.FILL : OperationMode.EMPTY);
+        this.getInterfaceDuality().getConfigManager().putSetting(Settings.OPERATION_MODE, fluidPacket ? OperationMode.EMPTY : OperationMode.FILL);
         ObfuscationReflectionHelper.setPrivateValue(DualityInterface.class, this.getInterfaceDuality(), fluidPacket, "fluidPacket");
         this.getTile().markDirty();
     }

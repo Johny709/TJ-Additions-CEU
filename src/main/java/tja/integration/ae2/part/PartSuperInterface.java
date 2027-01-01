@@ -117,7 +117,7 @@ public class PartSuperInterface extends PartInterface implements IGuiHolder<Side
 
     @Override
     public void setFluidPacket(boolean fluidPacket) {
-        this.getInterfaceDuality().getConfigManager().putSetting(Settings.OPERATION_MODE, fluidPacket ? OperationMode.FILL : OperationMode.EMPTY);
+        this.getInterfaceDuality().getConfigManager().putSetting(Settings.OPERATION_MODE, fluidPacket ? OperationMode.EMPTY : OperationMode.FILL);
         ObfuscationReflectionHelper.setPrivateValue(DualityInterface.class, this.getInterfaceDuality(), fluidPacket, "fluidPacket");
         this.getTile().markDirty();
     }
