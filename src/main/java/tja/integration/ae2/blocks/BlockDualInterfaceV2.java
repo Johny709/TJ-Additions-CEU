@@ -157,9 +157,9 @@ public class BlockDualInterfaceV2 extends BlockInterface {
         syncManager.registerSlotGroup(new SlotGroup("fluid_upgrade_inventory", 1, 1, true));
         syncManager.registerSlotGroup(new SlotGroup("storage_inventory", 9, 2, true));
 
-        final Flow itemUpgradeArea = Flow.row();
+        final Flow itemUpgradeArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(itemUpgradeArea);
-        final Flow fluidUpgradeArea = Flow.row();
+        final Flow fluidUpgradeArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(fluidUpgradeArea);
         final Flow tabArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(tabArea);
@@ -245,16 +245,16 @@ public class BlockDualInterfaceV2 extends BlockInterface {
                                                         .slotGroup("pattern_inventory"))))
                                 .child(itemUpgradeArea
                                         .left(179)
-                                        .size(32, 194)
+                                        .size(32, 86)
                                         .background(GuiTextures.MC_BACKGROUND)
                                         .children(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots(), i -> new ItemSlot()
-                                                .pos(7, 7 + (18 * i))
+                                                .marginTop(i == 0 ? 7 : 0)
                                                 .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
                                                 .slot(new TJAModularSlot(iface.getInterfaceDuality().getInventoryByName("upgrades"), i)
                                                         .slotGroup("item_upgrade_inventory"))))
                                 .child(buttonArea
                                         .pos(-20, 60)
-                                        .size(18, 198)
+                                        .coverChildren()
                                         .child(new ToggleButton()
                                                 .marginTop(2)
                                                 .size(16)
@@ -401,7 +401,7 @@ public class BlockDualInterfaceV2 extends BlockInterface {
                                         .size(32, 86)
                                         .background(GuiTextures.MC_BACKGROUND)
                                         .children(iface.getDualityFluidInterface().getInventoryByName("upgrades").getSlots(), i -> new ItemSlot()
-                                                .pos(7, 7 + (18 * i))
+                                                .marginTop(i == 0 ? 7 : 0)
                                                 .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
                                                 .slot(new TJAModularSlot(iface.getDualityFluidInterface().getInventoryByName("upgrades"), i)
                                                         .slotGroup("fluid_upgrade_inventory"))))))

@@ -141,7 +141,7 @@ public class BlockSuperInterface extends BlockInterface {
         syncManager.registerSlotGroup(new SlotGroup("upgrade_inventory", 1, 1, true));
         syncManager.registerSlotGroup(new SlotGroup("storage_inventory", 9, 2, true));
 
-        final Flow upgradeArea = Flow.row();
+        final Flow upgradeArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(upgradeArea);
         final Flow buttonArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(buttonArea);
@@ -205,13 +205,13 @@ public class BlockSuperInterface extends BlockInterface {
                         .size(32, 194)
                         .background(GuiTextures.MC_BACKGROUND)
                         .children(10, i -> new ItemSlot()
-                                .pos(7, 7 + (18 * i))
+                                .marginTop(i == 0 ? 7 : 0)
                                 .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
                                 .slot(new TJAModularSlot(iface.getInterfaceDuality().getInventoryByName("upgrades"), i)
                                         .slotGroup("upgrade_inventory"))))
                 .child(buttonArea
                         .pos(-20, 8)
-                        .size(18, 198)
+                        .coverChildren()
                         .child(new ToggleButton()
                                 .marginTop(2)
                                 .size(16)

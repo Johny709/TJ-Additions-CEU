@@ -106,7 +106,7 @@ public class BlockSuperFluidInterface extends BlockFluidInterface {
 
         syncManager.registerSlotGroup(new SlotGroup("upgrade_inventory", 1, 1, true));
 
-        final Flow upgradeArea = Flow.row();
+        final Flow upgradeArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(upgradeArea);
 
         final IPanelHandler prioritySettings = syncManager.syncedPanel("me.interface.priority.panel", true,
@@ -155,7 +155,7 @@ public class BlockSuperFluidInterface extends BlockFluidInterface {
                         .size(32, 86)
                         .background(GuiTextures.MC_BACKGROUND)
                         .children(4, i -> new ItemSlot()
-                                .pos(7, 7 + (18 * i))
+                                .marginTop(i == 0 ? 7 : 0)
                                 .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
                                 .slot(new TJAModularSlot(iface.getDualityFluidInterface().getInventoryByName("upgrades"), i)
                                         .slotGroup("upgrade_inventory"))))

@@ -165,13 +165,13 @@ public class BlockSuperUltimateInterface extends BlockInterface {
         syncManager.registerSlotGroup(new SlotGroup("fluid_upgrade_inventory", 1, 1, true));
         syncManager.registerSlotGroup(new SlotGroup("storage_inventory", 9, 2, true));
 
-        final Flow patternUpgradeArea = Flow.row();
+        final Flow patternUpgradeArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(patternUpgradeArea);
-        final Flow itemUpgradeArea = Flow.row();
+        final Flow itemUpgradeArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(itemUpgradeArea);
         final Flow itemButtonArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(itemButtonArea);
-        final Flow fluidUpgradeArea = Flow.row();
+        final Flow fluidUpgradeArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(fluidUpgradeArea);
         final Flow fluidButtonArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(fluidButtonArea);
@@ -235,7 +235,8 @@ public class BlockSuperUltimateInterface extends BlockInterface {
                             return true;
                         }))
                 .child(tabArea
-                        .left(100).top(3)
+                        .right(-28).top(3)
+                        .coverChildren()
                         .child(new PageButton(0, controller)
                                 .tab(GuiTextures.TAB_RIGHT, 0)
                                 .addTooltipLine(IKey.lang("tile.me.pattern_interface.name"))
@@ -268,20 +269,20 @@ public class BlockSuperUltimateInterface extends BlockInterface {
                                 .child(patternUpgradeArea
                                         .left(209)
                                         .size(86, 194)
-                                        .background(GuiTextures.MC_BACKGROUND))
-                                .child(new Grid()
-                                        .pos(216, 7)
-                                        .size(76, 180)
-                                        .scrollable(new VerticalScrollData() {{
-                                            this.setScrollSize(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots() * 18 / 4);
-                                        }})
-                                        .gridOfSizeWidth(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots(), 4, (x, y, i) -> new ItemSlot()
-                                                .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
-                                                .slot(new TJAModularSlot(iface.getInterfaceDuality().getInventoryByName("upgrades"), i)
-                                                        .slotGroup("item_upgrade_inventory"))))
+                                        .background(GuiTextures.MC_BACKGROUND)
+                                        .child(new Grid()
+                                                .margin(7)
+                                                .size(76, 180)
+                                                .scrollable(new VerticalScrollData() {{
+                                                    this.setScrollSize(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots() * 18 / 4);
+                                                }})
+                                                .gridOfSizeWidth(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots(), 4, (x, y, i) -> new ItemSlot()
+                                                        .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
+                                                        .slot(new TJAModularSlot(iface.getInterfaceDuality().getInventoryByName("upgrades"), i)
+                                                                .slotGroup("item_upgrade_inventory")))))
                                 .child(buttonArea
                                         .pos(-20, 8)
-                                        .size(18, 198)
+                                        .coverChildren()
                                         .child(new ToggleButton()
                                                 .marginTop(2)
                                                 .size(16)
@@ -428,43 +429,39 @@ public class BlockSuperUltimateInterface extends BlockInterface {
                                         .gridOfSizeWidth(iface.getInterfaceDuality().getStorage().getSlots(), 9, (x, y, i) -> new ItemSlot()
                                                 .slot(new TJAModularSlot(iface.getInterfaceDuality().getStorage(), i)
                                                         .slotGroup("storage_inventory"))))
-                                .child(new Grid()
-                                        .pos(216, 7)
-                                        .size(76, 180)
-                                        .scrollable(new VerticalScrollData() {{
-                                            this.setScrollSize(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots() * 18 / 4);
-                                        }})
-                                        .gridOfSizeWidth(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots(), 4, (x, y, i) -> new ItemSlot()
-                                                .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
-                                                .slot(new TJAModularSlot(iface.getInterfaceDuality().getInventoryByName("upgrades"), i)
-                                                        .slotGroup("item_upgrade_inventory"))))
                                 .child(itemUpgradeArea
                                         .left(209)
                                         .size(86, 194)
-                                        .background(GuiTextures.MC_BACKGROUND))
+                                        .background(GuiTextures.MC_BACKGROUND)
+                                        .child(new Grid()
+                                                .margin(7)
+                                                .size(76, 180)
+                                                .scrollable(new VerticalScrollData() {{
+                                                    this.setScrollSize(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots() * 18 / 4);
+                                                }})
+                                                .gridOfSizeWidth(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots(), 4, (x, y, i) -> new ItemSlot()
+                                                        .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
+                                                        .slot(new TJAModularSlot(iface.getInterfaceDuality().getInventoryByName("upgrades"), i)
+                                                                .slotGroup("item_upgrade_inventory")))))
                                 .child(itemButtonArea
                                         .pos(-20, 8)
-                                        .size(18, 36)
+                                        .coverChildren()
                                         .child(new ToggleButton()
                                                 .marginTop(2)
                                                 .size(16)
                                                 .stateBackground(TJAGuiTextures.TOGGLE_AUTO_PULL)
-                                                .syncHandler("item_auto_pull")
-                                                .tooltipDynamic(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_interface.auto_pull"));
-                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_interface.auto_pull.description")
-                                                            .style(TextFormatting.GRAY));
-                                                }))
+                                                .addTooltipLine(IKey.lang("tile.me.stocking_interface.auto_pull"))
+                                                .addTooltipLine(IKey.lang("tile.me.stocking_interface.auto_pull.description")
+                                                        .style(TextFormatting.GRAY))
+                                                .syncHandler("item_auto_pull"))
                                         .child(new ToggleButton()
                                                 .marginTop(2)
                                                 .size(16)
                                                 .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
-                                                .syncHandler("item_auto_push")
-                                                .tooltipDynamic(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_interface.auto_push"));
-                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_interface.auto_push.description")
-                                                            .style(TextFormatting.GRAY));
-                                                }))))
+                                                .addTooltipLine(IKey.lang("tile.me.stocking_interface.auto_push"))
+                                                .addTooltipLine(IKey.lang("tile.me.stocking_interface.auto_push.description")
+                                                        .style(TextFormatting.GRAY))
+                                                .syncHandler("item_auto_push"))))
                         .addPage(Flow.row()
                                 .child(IKey.lang("gui.appliedenergistics2.Config").asWidget()
                                         .pos(7, 23)
@@ -497,36 +494,31 @@ public class BlockSuperUltimateInterface extends BlockInterface {
                                 .child(fluidUpgradeArea
                                         .left(209)
                                         .size(32, 86)
-                                        .background(GuiTextures.MC_BACKGROUND))
-                                .child(Flow.col()
-                                        .pos(216, 7)
+                                        .background(GuiTextures.MC_BACKGROUND)
                                         .children(4, i -> new ItemSlot()
+                                                .marginTop(i == 0 ? 7 : 0)
                                                 .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
                                                 .slot(new TJAModularSlot(iface.getDualityFluidInterface().getInventoryByName("upgrades"), i)
                                                         .slotGroup("fluid_upgrade_inventory"))))
                                 .child(fluidButtonArea
                                         .pos(-20, 8)
-                                        .size(18, 36)
+                                        .coverChildren()
                                         .child(new ToggleButton()
                                                 .marginTop(2)
                                                 .size(16)
                                                 .stateBackground(TJAGuiTextures.TOGGLE_AUTO_PULL)
-                                                .syncHandler("fluid_auto_pull")
-                                                .tooltipDynamic(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull"));
-                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull.description")
-                                                            .style(TextFormatting.GRAY));
-                                                }))
+                                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull"))
+                                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_pull.description")
+                                                        .style(TextFormatting.GRAY))
+                                                .syncHandler("fluid_auto_pull"))
                                         .child(new ToggleButton()
                                                 .marginTop(2)
                                                 .size(16)
                                                 .stateBackground(TJAGuiTextures.TOGGLE_BLOCKING_MODE)
-                                                .syncHandler("fluid_auto_push")
-                                                .tooltipDynamic(richTooltip -> {
-                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push"));
-                                                    richTooltip.addLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push.description")
-                                                            .style(TextFormatting.GRAY));
-                                                })))))
+                                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push"))
+                                                .addTooltipLine(IKey.lang("tile.me.stocking_fluid_interface.auto_push.description")
+                                                        .style(TextFormatting.GRAY))
+                                                .syncHandler("fluid_auto_push")))))
                 .child(SlotGroupWidget.playerInventory(7, true, (i, slot) -> {
                     if (i == patternMultiTool.getValue())
                         slot.setEnabled(false);

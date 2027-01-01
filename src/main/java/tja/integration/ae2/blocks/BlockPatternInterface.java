@@ -139,8 +139,8 @@ public class BlockPatternInterface extends BlockInterface {
         syncManager.registerSlotGroup(new SlotGroup("upgrade_inventory", 2, 1, true));
         syncManager.registerSlotGroup(new SlotGroup("storage_inventory", 9, 2, true));
 
-        final Widget<?> upgradeBackground = new Widget<>();
-        settings.getRecipeViewerSettings().addExclusionArea(upgradeBackground);
+        final Flow upgradeArea = Flow.col();
+        settings.getRecipeViewerSettings().addExclusionArea(upgradeArea);
         final Flow buttonArea = Flow.col();
         settings.getRecipeViewerSettings().addExclusionArea(buttonArea);
 
@@ -182,23 +182,23 @@ public class BlockPatternInterface extends BlockInterface {
                                 .setEnabledIf(itemSlot -> i / 9 <= patternUpgrades.getIntValue())
                                 .slot(new TJAModularSlot(iface.getInterfaceDuality().getPatterns(), i)
                                         .slotGroup("pattern_inventory"))))
-                .child(upgradeBackground
+                .child(upgradeArea
                         .left(179)
                         .size(50, 194)
-                        .background(GuiTextures.MC_BACKGROUND))
-                .child(new Grid()
-                        .pos(186, 7)
-                        .size(40, 180)
-                        .scrollable(new VerticalScrollData() {{
-                            this.setScrollSize(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots() * 18 / 2);
-                        }})
-                        .gridOfSizeWidth(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots(), 2, (x, y, i) -> new ItemSlot()
-                                .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
-                                .slot(new TJAModularSlot(iface.getInterfaceDuality().getInventoryByName("upgrades"), i)
-                                        .slotGroup("upgrade_inventory"))))
+                        .background(GuiTextures.MC_BACKGROUND)
+                        .child(new Grid()
+                                .margin(7)
+                                .size(40, 180)
+                                .scrollable(new VerticalScrollData() {{
+                                    this.setScrollSize(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots() * 18 / 2);
+                                }})
+                                .gridOfSizeWidth(iface.getInterfaceDuality().getInventoryByName("upgrades").getSlots(), 2, (x, y, i) -> new ItemSlot()
+                                        .background(GuiTextures.SLOT_ITEM, TJAGuiTextures.UPGRADE_OVERLAY)
+                                        .slot(new TJAModularSlot(iface.getInterfaceDuality().getInventoryByName("upgrades"), i)
+                                                .slotGroup("upgrade_inventory")))))
                 .child(buttonArea
                         .pos(-20, 8)
-                        .size(18, 198)
+                        .coverChildren()
                         .child(new ToggleButton()
                                 .marginTop(2)
                                 .size(16)
